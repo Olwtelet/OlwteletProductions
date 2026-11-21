@@ -1,0 +1,132 @@
+{
+  "generator": "scripts/audio/compose.mjs",
+  "description": "Trilhas de fundo originais das paginas de projeto; o site toca de loopStart a loopEnd (segundos no arquivo decodificado).",
+  "sampleRate": 44100,
+  "channels": 2,
+  "bitrateKbps": 128,
+  "marginSeconds": 2,
+  "reference": {
+    "file": "public/assets/sounds/project.mp3",
+    "lufs": -11.84,
+    "targetLufs": -12.5,
+    "wavCeilingDbfs": -1.8,
+    "note": "loudness BS.1770-4 do arquivo decodificado no Chrome, mono tocado nos dois canais",
+    "decoded": {
+      "project": {
+        "lufs": -11.84,
+        "samplePeakDbfs": -0.83,
+        "lufsSmallSpeakerProxy": -16.52
+      },
+      "other": {
+        "lufs": -17.13,
+        "samplePeakDbfs": -5.11,
+        "lufsSmallSpeakerProxy": -20.99
+      },
+      "grid": {
+        "lufs": -17.37,
+        "samplePeakDbfs": -2.82,
+        "lufsSmallSpeakerProxy": -30.73
+      }
+    }
+  },
+  "tracks": {
+    "filmes-hd-online-gratis": {
+      "title": "Filmes HD Online Grátis",
+      "src": "/assets/sounds/projects/filmes-hd-online-gratis.mp3",
+      "periodSeconds": 90,
+      "marginSeconds": 2,
+      "loopStart": 2,
+      "loopEnd": 92,
+      "loopStartSample": 88200,
+      "loopEndSample": 4057200,
+      "fileSeconds": 94,
+      "key": "Fá menor (cor dórica)",
+      "meter": "4/4",
+      "bpm": 64,
+      "bars": 24,
+      "form": "A (1-8) A' (9-16) B (17-24)",
+      "harmony": "Fm9 | Fm9 | Bb9 | Bb9 | Dbmaj9 | Dbmaj9 | C7sus4(9) | C7(b9) | Fm9 | Fm9 | Bb9 | Bb13 | Gbmaj9 | Gbmaj9 | Gm7b5 | C7(b9b13) | Abmaj9 | Abmaj9 | Dbmaj9(#11) | Dbmaj9(#11) | Bbm9 | Eb13 | Db6/9 | C7sus4(9)",
+      "scoreEventsPerSecond": 1.22,
+      "scoreEventsPerSecondBySection": {
+        "A (1-8)": 1.03,
+        "A' (9-16)": 1.37,
+        "B (17-24)": 1.27
+      },
+      "wav": {
+        "lufs": -12.5,
+        "samplePeakDbfs": -1.8,
+        "sha256": "9baa1660920786adbb613418e379d232e413b3e078e77b4279a508f2c2659326",
+        "masterLimiterMaxGainReductionDb": 0.76,
+        "masterLimiterTimeAbove05dBPercent": 1.44
+      },
+      "encodedFromWavSha256": "0b699c567a76bf10d0e034decd8869281eec825db4a7b92295f779d5f04bcb3f",
+      "mp3Sha256": "6471494ccdf692a3e885971093f318cff9533f75eb458b7d377c7ee710bff6e4",
+      "decoded": {
+        "lufs": -12.57,
+        "samplePeakDbfs": -1.67,
+        "samplePeakWholeFileDbfs": -1.67,
+        "lufsThroughSite10kLowpass": -12.55,
+        "lufsThroughModal300Lowpass": -13.63,
+        "lufsSmallSpeakerProxy": -14.62,
+        "lra": 3,
+        "seamLoudnessStepLu": 1.2,
+        "bytes": 1501631,
+        "seconds": 94,
+        "codecDelaySamples": 529,
+        "seamPass": true,
+        "clicksInLoop": 0,
+        "rollsComplete": true,
+        "mp3Sha256": "6471494ccdf692a3e885971093f318cff9533f75eb458b7d377c7ee710bff6e4"
+      }
+    },
+    "veil": {
+      "title": "Veil",
+      "src": "/assets/sounds/projects/veil.mp3",
+      "periodSeconds": 80,
+      "marginSeconds": 2,
+      "loopStart": 2,
+      "loopEnd": 82,
+      "loopStartSample": 88200,
+      "loopEndSample": 3616200,
+      "fileSeconds": 84,
+      "key": "Ré lídio (trecho em tons inteiros sobre Dó e Si bemol)",
+      "meter": "5/4",
+      "bpm": 90,
+      "bars": 24,
+      "form": "I grade (1-6) II rotação (7-12) III tensão (13-18) IV dissolução (19-24)",
+      "scoreEventsPerSecond": 1.13,
+      "scoreEventsPerSecondBySection": {
+        "I (1-6)": 0.5,
+        "II (7-12)": 0.95,
+        "III (13-18)": 2.6,
+        "IV (19-24)": 0.45
+      },
+      "wav": {
+        "lufs": -12.5,
+        "samplePeakDbfs": -1.8,
+        "sha256": "e6be2ebba62e47b2874c7c7b391e8297939b4d90a5980bc723b28e56fea44e98",
+        "masterLimiterMaxGainReductionDb": 1.38,
+        "masterLimiterTimeAbove05dBPercent": 2.48
+      },
+      "encodedFromWavSha256": "52a751e0f53cb036b608f1caedb39903e7bf80f9c0f5ca12b825e12595a11df6",
+      "mp3Sha256": "0a03a90600b311cd84978e30102ef58e48ee4a5f4120bfed385cd359e93618fa",
+      "decoded": {
+        "lufs": -12.57,
+        "samplePeakDbfs": -1.66,
+        "samplePeakWholeFileDbfs": -1.66,
+        "lufsThroughSite10kLowpass": -12.55,
+        "lufsThroughModal300Lowpass": -13.54,
+        "lufsSmallSpeakerProxy": -15.05,
+        "lra": 5.8,
+        "seamLoudnessStepLu": -0.9,
+        "bytes": 1342337,
+        "seconds": 84,
+        "codecDelaySamples": 529,
+        "seamPass": true,
+        "clicksInLoop": 0,
+        "rollsComplete": true,
+        "mp3Sha256": "0a03a90600b311cd84978e30102ef58e48ee4a5f4120bfed385cd359e93618fa"
+      }
+    }
+  }
+}
