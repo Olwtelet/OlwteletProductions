@@ -1,0 +1,3457 @@
+{
+ "base": "http://localhost:3000",
+ "build": "g58POH8g15R_f45FLB4Cq",
+ "at": "2026-11-21T21:53:32.010Z",
+ "views": {
+  "desktop": {
+   "home": {
+    "route": "/",
+    "images": [],
+    "canvas": 1,
+    "gridImages": [],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/assets/images/particle.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 39492
+     },
+     {
+      "url": "/assets/intro/set5/1.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15160
+     },
+     {
+      "url": "/assets/intro/set5/2.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15810
+     },
+     {
+      "url": "/assets/intro/set1/3.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14590
+     },
+     {
+      "url": "/assets/intro/set4/0.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19226
+     },
+     {
+      "url": "/assets/intro/set6/4.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 29076
+     },
+     {
+      "url": "/assets/intro/set4/5.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19434
+     },
+     {
+      "url": "/assets/intro/set6/6.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 29610
+     },
+     {
+      "url": "/assets/intro/set5/7.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 18372
+     },
+     {
+      "url": "/assets/intro/set1/8.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15678
+     },
+     {
+      "url": "/assets/intro/set2/9.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12310
+     },
+     {
+      "url": "/assets/intro/set4/10.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19312
+     },
+     {
+      "url": "/assets/intro/set1/11.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16350
+     },
+     {
+      "url": "/assets/intro/set1/13.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16288
+     },
+     {
+      "url": "/assets/intro/set3/14.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16938
+     },
+     {
+      "url": "/assets/intro/set5/12.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19280
+     },
+     {
+      "url": "/assets/intro/set4/15.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19500
+     },
+     {
+      "url": "/assets/intro/set1/17.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16062
+     },
+     {
+      "url": "/assets/intro/set1/16.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16218
+     },
+     {
+      "url": "/assets/intro/set6/18.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 29572
+     },
+     {
+      "url": "/assets/intro/set2/19.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 10824
+     },
+     {
+      "url": "/assets/intro/set4/20.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19306
+     },
+     {
+      "url": "/assets/intro/set4/21.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19274
+     },
+     {
+      "url": "/assets/intro/set1/22.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14656
+     },
+     {
+      "url": "/assets/intro/set3/23.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13950
+     },
+     {
+      "url": "/assets/intro/set3/24.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13604
+     },
+     {
+      "url": "/assets/workgrid/media-alpha-atlas-0.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 26114
+     },
+     {
+      "url": "/assets/workgrid/media-rgb-atlas-0.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 41663
+     },
+     {
+      "url": "/assets/workgrid/label-atlas-0.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 81118
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/apple-icon.png?apple-icon.0i0h-kzf7fiaq.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 0,
+     "broken": 0,
+     "imageResponses": 32,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "filmes": {
+    "route": "/projetos/filmes-hd-online-gratis",
+    "images": [
+     {
+      "where": "Zlj6EW_HeroContainer",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&fit=max&q=75&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&fit=max&q=75&auto=format 1x, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2048x1280",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Programação em modo de cenas, com sessões exibidas",
+      "src": "/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Página de uma sessão: imagem do filme, data da pró",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Ficha técnica do filme, em blocos",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Leituras: notas curtas sobre cenas do filme",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Bloco \"Na sala\": dia, horário, sala no Discord e c",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Versão para celular: sessão em destaque",
+      "src": "/projects/filmes-hd-online-gratis/m-home.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/m-home.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "780x1688",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Versão para celular: bloco \"Na sala\"",
+      "src": "/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "780x1688",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Rodapé com a programação por RSS, a navegação e os",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 412809
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 202753
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 219092
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 157618
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 209341
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/m-home.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 199633
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 145451
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 178189
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&fit=max&q=75&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 9,
+     "broken": 0,
+     "imageResponses": 11,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "veil": {
+    "route": "/projetos/veil",
+    "images": [
+     {
+      "where": "Zlj6EW_HeroContainer",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&fit=max&q=75&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&fit=max&q=75&auto=format 1x, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2048x1152",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&fit=max&q=75&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 1,
+     "broken": 0,
+     "imageResponses": 3,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "studio": {
+    "route": "/companhia/estudio",
+    "images": [
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: ficha técnica",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: programação",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: leituras",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página Sobre",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: ficha técnica",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: programação",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: leituras",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página Sobre",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "ZFj0_q_AboutColumnImage",
+      "alt": "Filmes HD Online Grátis",
+      "src": "/projects/filmes-hd-online-gratis/d-home.jpg",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=640&auto=format 640w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=828&auto=format 828w, /api/img?src=%2Fprojects",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "1440x900",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "ZFj0_q_AboutColumnImage",
+      "alt": "Veil: composição de apresentação",
+      "src": "/projects/veil/veil-apresentacao.jpg",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=640&auto=format 640w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=828&auto=format 828w, /api/img?src=%2Fprojects%2Fveil%2Fveil-a",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "1440x810",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "jeFhNa_Logo",
+      "alt": "Olwtelet Productions",
+      "src": "/brand/olwtelet-mark-white.svg",
+      "currentSrc": "http://localhost:3000/brand/olwtelet-mark-white.svg",
+      "srcset": "/brand/olwtelet-mark-white.svg 1x, /brand/olwtelet-mark-white.svg 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "120x150",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0001.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11426
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0004.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12178
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0002.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11754
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0003.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11964
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0005.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12326
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0006.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12644
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0007.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12850
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0008.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12962
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0009.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13110
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0010.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13324
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0011.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13518
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0012.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13656
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0013.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13876
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0014.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14038
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0016.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14224
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0015.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14188
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0017.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14370
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0018.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14428
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0020.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14654
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0019.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14474
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0022.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15026
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0021.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14842
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0023.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15148
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0024.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15128
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0025.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15192
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0026.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15148
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0027.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15218
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0028.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15258
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0029.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15192
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0030.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15170
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0031.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15110
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0032.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15100
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0033.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15024
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0034.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14966
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0035.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14884
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0036.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14840
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0038.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14598
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0039.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14398
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0040.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14224
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0041.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14108
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0042.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13912
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0043.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13642
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0044.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13488
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0045.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13186
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0046.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12976
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0047.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12742
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0037.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14716
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0048.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12560
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0049.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12410
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0050.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12304
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/assets/images/particle.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 39492
+     },
+     {
+      "url": "/assets/about/team/olwtelet-depth-256.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 3780
+     },
+     {
+      "url": "/assets/about/team/olwtelet-colour-256.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 2404
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/brand/olwtelet-mark-white.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 16,
+     "broken": 0,
+     "imageResponses": 65,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "process": {
+    "route": "/companhia/processo",
+    "images": [
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página de sessão",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: rodapé com RSS",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página inicial",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página de sessão",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: rodapé com RSS",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página inicial",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mar",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 11,
+     "broken": 0,
+     "imageResponses": 8,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "contact": {
+    "route": "/contato",
+    "images": [
+     {
+      "where": "krtVhq_TileMedia",
+      "alt": "",
+      "src": "/brand/footer-mark-porcelain.png",
+      "currentSrc": "http://localhost:3000/brand/footer-mark-porcelain.png",
+      "srcset": "",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "440x890",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "krtVhq_TileMedia",
+      "alt": "",
+      "src": "/projects/veil/veil-apresentacao.jpg",
+      "currentSrc": "http://localhost:3000/projects/veil/veil-apresentacao.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/brand/footer-mark-porcelain.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 25414
+     },
+     {
+      "url": "/projects/veil/veil-apresentacao.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 75252
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 2,
+     "broken": 0,
+     "imageResponses": 4,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "privacy": {
+    "route": "/politica-de-privacidade",
+    "images": [
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 1,
+     "broken": 0,
+     "imageResponses": 3,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "novidades": {
+    "route": "/novidades",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 64vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "921x576",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format 768w, /api/img?src=%2Fprojects",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "748x421",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 3,
+     "broken": 0,
+     "imageResponses": 6,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "post-filmes": {
+    "route": "/novidades/filmes-hd-online-gratis-no-ar",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 92vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "1324x828",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Programação em modo de cenas, com sessões exibidas",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=768&fit=max&auto=format ",
+      "sizes": "(min-width: 1024px) min(59vw, 1160px), 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "849x531",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página de uma sessão: imagem do filme, data da pró",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=768&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=768&fit=max&auto=format 768w, /api",
+      "sizes": "(min-width: 1024px) min(49vw, 612px), 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "612x382",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PairImages",
+      "alt": "Versão para celular: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=780&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 20vw, 45vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "288x623",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PairImages",
+      "alt": "Versão para celular: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=780&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=768&fit=max&auto=format 768w",
+      "sizes": "(min-width: 1024px) 20vw, 45vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "288x623",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=768&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 6,
+     "broken": 0,
+     "imageResponses": 9,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "post-veil": {
+    "route": "/novidades/veil-em-desenvolvimento",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format 768w, /api/img?src=%2Fprojects",
+      "sizes": "(min-width: 1024px) 92vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "1324x745",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=1920&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mar",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "330x667",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=1920&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 2,
+     "broken": 0,
+     "imageResponses": 5,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   }
+  },
+  "mobile": {
+   "home": {
+    "route": "/",
+    "images": [],
+    "canvas": 1,
+    "gridImages": [],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/assets/images/particle.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 39492
+     },
+     {
+      "url": "/assets/intro/mobile/set2/0.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 9074
+     },
+     {
+      "url": "/assets/intro/mobile/set1/1.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15946
+     },
+     {
+      "url": "/assets/intro/mobile/set3/2.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 34954
+     },
+     {
+      "url": "/assets/intro/mobile/set3/3.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 35194
+     },
+     {
+      "url": "/assets/intro/mobile/set2/4.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11330
+     },
+     {
+      "url": "/assets/intro/mobile/set2/5.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11800
+     },
+     {
+      "url": "/assets/intro/mobile/set2/6.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12156
+     },
+     {
+      "url": "/assets/intro/mobile/set3/7.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 36106
+     },
+     {
+      "url": "/assets/intro/mobile/set2/8.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13592
+     },
+     {
+      "url": "/assets/intro/mobile/set3/9.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 34864
+     },
+     {
+      "url": "/assets/intro/mobile/set3/10.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 33358
+     },
+     {
+      "url": "/assets/intro/mobile/set3/11.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 30402
+     },
+     {
+      "url": "/assets/intro/mobile/set1/12.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 19058
+     },
+     {
+      "url": "/assets/intro/mobile/set2/14.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15166
+     },
+     {
+      "url": "/assets/intro/mobile/set3/13.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 30456
+     },
+     {
+      "url": "/assets/intro/mobile/set2/15.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15356
+     },
+     {
+      "url": "/assets/intro/mobile/set2/16.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14964
+     },
+     {
+      "url": "/assets/intro/mobile/set1/17.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 18756
+     },
+     {
+      "url": "/assets/intro/mobile/set3/19.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 36102
+     },
+     {
+      "url": "/assets/intro/mobile/set3/18.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 36154
+     },
+     {
+      "url": "/assets/intro/mobile/set2/20.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11662
+     },
+     {
+      "url": "/assets/intro/mobile/set1/21.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 17478
+     },
+     {
+      "url": "/assets/intro/mobile/set3/22.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 35648
+     },
+     {
+      "url": "/assets/intro/mobile/set3/23.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 35318
+     },
+     {
+      "url": "/assets/intro/mobile/set1/24.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 16322
+     },
+     {
+      "url": "/assets/workgrid/media-rgb-atlas-0.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 41663
+     },
+     {
+      "url": "/assets/workgrid/media-alpha-atlas-0.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 26114
+     },
+     {
+      "url": "/assets/workgrid/label-atlas-0.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": 81118
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/apple-icon.png?apple-icon.0i0h-kzf7fiaq.png",
+      "status": 200,
+      "type": "image/png",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 0,
+     "broken": 0,
+     "imageResponses": 32,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "filmes": {
+    "route": "/projetos/filmes-hd-online-gratis",
+    "images": [
+     {
+      "where": "Zlj6EW_HeroContainer",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=2048&fit=max&q=75&auto=format 1x, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "1200x750",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Programação em modo de cenas, com sessões exibidas",
+      "src": "/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Página de uma sessão: imagem do filme, data da pró",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Ficha técnica do filme, em blocos",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Leituras: notas curtas sobre cenas do filme",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Bloco \"Na sala\": dia, horário, sala no Discord e c",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Versão para celular: sessão em destaque",
+      "src": "/projects/filmes-hd-online-gratis/m-home.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/m-home.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "780x1688",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Versão para celular: bloco \"Na sala\"",
+      "src": "/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "780x1688",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "I6Y0ba_MediaContainer",
+      "alt": "Rodapé com a programação por RSS, a navegação e os",
+      "src": "/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "currentSrc": "http://localhost:3000/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "srcset": "",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-programacao.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 412809
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 202753
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-18.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 157618
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-50.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 219092
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-70.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 209341
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/m-home.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 199633
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/m-sessao-70.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 145451
+     },
+     {
+      "url": "/projects/filmes-hd-online-gratis/d-sessao-86.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 178189
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&q=75&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 9,
+     "broken": 0,
+     "imageResponses": 11,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "veil": {
+    "route": "/projetos/veil",
+    "images": [
+     {
+      "where": "Zlj6EW_HeroContainer",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=2048&fit=max&q=75&auto=format 1x, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "1200x675",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&q=75&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 1,
+     "broken": 0,
+     "imageResponses": 3,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "studio": {
+    "route": "/companhia/estudio",
+    "images": [
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: ficha técnica",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: programação",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: leituras",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página Sobre",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: ficha técnica",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: programação",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: leituras",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página Sobre",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "ZFj0_q_AboutColumnImage",
+      "alt": "Filmes HD Online Grátis",
+      "src": "/projects/filmes-hd-online-gratis/d-home.jpg",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=828&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=640&auto=format 640w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=828&auto=format 828w, /api/img?src=%2Fprojects",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "390x243",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "ZFj0_q_AboutColumnImage",
+      "alt": "Veil: composição de apresentação",
+      "src": "/projects/veil/veil-apresentacao.jpg",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=828&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=640&auto=format 640w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=828&auto=format 828w, /api/img?src=%2Fprojects%2Fveil%2Fveil-a",
+      "sizes": null,
+      "loading": "auto",
+      "complete": true,
+      "natural": "390x219",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "jeFhNa_Logo",
+      "alt": "Olwtelet Productions",
+      "src": "/brand/olwtelet-mark-white.svg",
+      "currentSrc": "http://localhost:3000/brand/olwtelet-mark-white.svg",
+      "srcset": "/brand/olwtelet-mark-white.svg 1x, /brand/olwtelet-mark-white.svg 2x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "120x150",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=828&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=828&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-18.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home-drag.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0001.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11426
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0003.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11964
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0004.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12178
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0002.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 11754
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0005.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12326
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0006.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12644
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0007.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12850
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0008.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12962
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0009.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13110
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0010.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13324
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0011.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13518
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0012.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13656
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0013.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13876
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0014.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14038
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0015.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14188
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0016.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14224
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0017.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14370
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0018.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14428
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0020.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14654
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0019.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14474
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0021.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14842
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0024.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15128
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0023.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15148
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0022.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15026
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0025.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15192
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0026.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15148
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0027.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15218
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0028.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15258
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0029.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15192
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0030.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15170
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0031.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15110
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0032.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15100
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0033.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 15024
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0034.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14966
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0035.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14884
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0036.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14840
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0037.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14716
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0038.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14598
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0039.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14398
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0040.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14224
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0041.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 14108
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0042.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13912
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0043.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13642
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0044.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13488
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0045.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 13186
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0046.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12976
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0047.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12742
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0048.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12560
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0049.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12410
+     },
+     {
+      "url": "/assets/about/sequence/olwtelet-mark-0050.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 12304
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/assets/images/particle.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 39492
+     },
+     {
+      "url": "/assets/about/team/olwtelet-depth-256.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 3780
+     },
+     {
+      "url": "/assets/about/team/olwtelet-colour-256.webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 2404
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/brand/olwtelet-mark-white.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sobre.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-50.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 16,
+     "broken": 0,
+     "imageResponses": 65,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "process": {
+    "route": "/companhia/processo",
+    "images": [
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página de sessão",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: rodapé com RSS",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página inicial",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página de sessão",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Veil: composição de apresentação",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1350",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: rodapé com RSS",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "_4bdVMa_ScrollingCarouselItem",
+      "alt": "Filmes HD Online Grátis: página inicial",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format 1x",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": true,
+      "natural": "2400x1500",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-70.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao-86.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=3840&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 11,
+     "broken": 0,
+     "imageResponses": 8,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "contact": {
+    "route": "/contato",
+    "images": [
+     {
+      "where": "krtVhq_TileMedia",
+      "alt": "",
+      "src": "/brand/footer-mark-porcelain.png",
+      "currentSrc": "",
+      "srcset": "",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": false,
+      "natural": "0x0",
+      "decode": "not displayed",
+      "broken": false,
+      "hiddenByLayout": true
+     },
+     {
+      "where": "krtVhq_TileMedia",
+      "alt": "",
+      "src": "/projects/veil/veil-apresentacao.jpg",
+      "currentSrc": "",
+      "srcset": "",
+      "sizes": null,
+      "loading": "lazy",
+      "complete": false,
+      "natural": "0x0",
+      "decode": "not displayed",
+      "broken": false,
+      "hiddenByLayout": true
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 2,
+     "broken": 0,
+     "imageResponses": 2,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "privacy": {
+    "route": "/politica-de-privacidade",
+    "images": [
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mark-sign",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-signal.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 1,
+     "broken": 0,
+     "imageResponses": 3,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "novidades": {
+    "route": "/novidades",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 64vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "390x243",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format 768w, /api/img?src=%2Fprojects",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "390x219",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mar",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 3,
+     "broken": 0,
+     "imageResponses": 4,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "post-filmes": {
+    "route": "/novidades/filmes-hd-online-gratis-no-ar",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página inicial do Filmes HD Online Grátis com a se",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 92vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "390x243",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Programação em modo de cenas, com sessões exibidas",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=768&fit=max&auto=format ",
+      "sizes": "(min-width: 1024px) min(59vw, 1160px), 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "390x243",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Página de uma sessão: imagem do filme, data da pró",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=768&fit=max&auto=format 768w, /api",
+      "sizes": "(min-width: 1024px) min(49vw, 612px), 100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "390x243",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PairImages",
+      "alt": "Versão para celular: sessão em destaque",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=780&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=768&fit=max&auto=format 768w, /api/img",
+      "sizes": "(min-width: 1024px) 20vw, 45vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "175x379",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "QXiGaW_PairImages",
+      "alt": "Versão para celular: bloco \"Na sala\"",
+      "src": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=780&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=768&fit=max&auto=format 768w",
+      "sizes": "(min-width: 1024px) 20vw, 45vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "175x379",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mar",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-programacao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-sessao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-home.jpg&w=480&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fm-sessao-70.jpg&w=480&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 6,
+     "broken": 0,
+     "imageResponses": 8,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   },
+   "post-veil": {
+    "route": "/novidades/veil-em-desenvolvimento",
+    "images": [
+     {
+      "where": "QXiGaW_PlateInner",
+      "alt": "Composição tipográfica de apresentação do Veil (nã",
+      "src": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1440&fit=max&auto=format",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1080&fit=max&auto=format",
+      "srcset": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=480&fit=max&auto=format 480w, /api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=768&fit=max&auto=format 768w, /api/img?src=%2Fprojects",
+      "sizes": "(min-width: 1024px) 92vw, 100vw",
+      "loading": "eager",
+      "complete": true,
+      "natural": "390x219",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     },
+     {
+      "where": "tUdqrq_MainImage",
+      "alt": "",
+      "src": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=3840&fit=max&q=75&fm=webp",
+      "currentSrc": "http://localhost:3000/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "srcset": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=640&fit=max&q=75&fm=webp 640w, /api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=750&fit=max&q=75&fm=webp 750w, /api/img?src=%2Fbrand%2Ffooter-mar",
+      "sizes": "100vw",
+      "loading": "lazy",
+      "complete": true,
+      "natural": "207x419",
+      "decode": "ok",
+      "broken": false,
+      "hiddenByLayout": false
+     }
+    ],
+    "responses": [
+     {
+      "url": "/api/img?src=%2Fprojects%2Fveil%2Fveil-apresentacao.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     },
+     {
+      "url": "/icon.svg?icon.1inz07-xs8ex7.svg",
+      "status": 200,
+      "type": "image/svg+xml",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fbrand%2Ffooter-mark-porcelain.png&w=828&fit=max&q=75&fm=webp",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": null
+     },
+     {
+      "url": "/api/img?src=%2Fprojects%2Ffilmes-hd-online-gratis%2Fd-home.jpg&w=1080&fit=max&auto=format",
+      "status": 200,
+      "type": "image/avif",
+      "bytes": null
+     }
+    ],
+    "failedRequests": [],
+    "summary": {
+     "imgElements": 2,
+     "broken": 0,
+     "imageResponses": 4,
+     "errorResponses": 0,
+     "failedRequests": 0
+    }
+   }
+  }
+ }
+}

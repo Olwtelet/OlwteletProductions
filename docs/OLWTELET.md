@@ -25,8 +25,9 @@ evidências, os scripts e o espelho de mídia da réplica ficam no histórico do
 | `scripts/brand/build-content.mjs` | gera `src/content/{projects,home,pages,settings,taxonomies,page-themes}.json` a partir de brand.ts |
 | `scripts/brand/build-brand-assets.mjs` | gera logos, ícones, Open Graph, quadros da intro, modelo de partículas, sequência e máscaras do Sobre, atlas e `src/content/blueprint.json`, imagens dos projetos |
 
-Header, rodapé, relógio, grid, lista, filtros, case, Sobre, contato, metadados, JSON-LD, sitemap e manifest leem
-esses dados (direto ou pelos JSON gerados).
+Header, rodapé, grid, lista, filtros, case, Companhia, contato, metadados, JSON-LD, sitemap e manifest leem esses
+dados (direto ou pelos JSON gerados). Novidades lê `src/content/novidades.ts`, e os fatos dos projetos vêm de
+`brand.ts`.
 
 ## O que mudou
 
@@ -82,20 +83,23 @@ os da réplica e se encostavam:
 - **Botão grade/lista**: em exatamente 1024 px (iPad na horizontal) ele segue a orientação horizontal das faixas CSS.
   O destaque branco não sai mais da pílula.
 
-**Projetos**:
-- `/projects/filmes-hd-online-gratis`: case no mesmo sistema editorial, com "VER O SITE" para o endereço público,
+**Projetos** (URLs em português desde 21/11/2026; as antigas em inglês redirecionam):
+- `/projetos/filmes-hd-online-gratis`: case no mesmo sistema editorial, com "VER O SITE" para o endereço público,
   capturas reais e nota de data das capturas.
-- `/projects/veil`: apresentação tipográfica marcada "Em desenvolvimento", sem link, sem captura, sem botão de jogar.
+- `/projetos/veil`: apresentação tipográfica marcada "Em desenvolvimento", sem link, sem captura, sem botão de jogar.
 - Os 140 projetos antigos, as rotas de vagas, as páginas de políticas antigas e o espelho de mídia (`public/remote`,
   ~1,9 GB) saíram. As URLs antigas respondem 404.
 
-**Sobre**: Estúdio (`/about/studio`) e Processo (`/about/process`). Estúdio traz o texto-base do proprietário, as
+**Companhia** (antes "Sobre"): Estúdio (`/companhia/estudio`) e Processo (`/companhia/processo`). Estúdio traz o texto-base do proprietário, as
 linhas dos dois projetos, a apresentação do criador, o painel de partículas com o símbolo, o bloco de Brasília e os
 contatos. Processo conta o processo do proprietário: os projetos nascem de uma epifania e, quando ela se mostra
 promissora, entram em análise e desenvolvimento. São três etapas, cada uma com um diagrama próprio (segunda rodada do
 proprietário, 18/11/2026, abaixo), sem métodos, equipe, clientes ou serviços.
 
-**Contato**: assuntos "Projetos e parcerias", "Veil" (e-mail com assunto) e "Outros assuntos" (e-mail e LinkedIn).
+**Novidades** (`/novidades`, desde 21/11/2026): a publicação da Olwtelet Productions sobre os projetos, aberta pelo
+botão do cabeçalho.
+
+**Contato** (`/contato`, na navegação inferior): assuntos "Projetos e parcerias", "Veil" (e-mail com assunto) e "Outros assuntos" (e-mail e LinkedIn).
 O formulário aceita nomes com acento, tem empresa opcional e informa a falha de envio com o e-mail, sem sucesso
 simulado.
 
@@ -152,6 +156,9 @@ Abaixo de 360 px, o rodapé e os contatos de Estúdio receberam um ajuste local 
   1440, 390 e 2560 px).
 
 ### 2. Som ligado por padrão
+
+> **Substituído em 21/11/2026**: o controle de som e a escolha salva não existem mais. O som fica sempre habilitado, e
+> cada projeto tem uma trilha própria. Ver "Companhia, Novidades, URLs em português e trilhas dos projetos".
 
 - **Estado**: sem escolha salva, o som está ligado ("Som [LIG]"). A escolha do visitante fica em `localStorage`
   (`olwtelet:sound`, `src/lib/soundPref.ts`) e é respeitada em toda a navegação e nas próximas visitas. A política de
@@ -1192,6 +1199,287 @@ e 6 vezes mais lenta, em desktop e celular:
   - nenhum `itemscope` no site;
   - nenhum erro de hidratação.
 
+## Companhia, Novidades, URLs em português e trilhas dos projetos (21/11/2026)
+
+Pedido do proprietário, em seis partes:
+- "Sobre" passa a ser "Companhia";
+- o cabeçalho fica só com a marca e o botão Novidades;
+- o som fica sempre habilitado, com uma trilha própria para cada projeto;
+- as URLs públicas passam ao português;
+- "Vamos conversar" dá lugar a Novidades, uma seção editorial nova;
+- a validação e a entrega.
+
+Tudo o que já estava aprovado foi mantido, inclusive o título fixo da aba e as imagens na Vercel.
+
+### 1. Companhia
+
+- **Navegação inferior**: "Projetos / Companhia / Contato". O item leva direto a `/companhia/estudio`, sem passar pelo
+  redirecionamento de `/companhia`.
+- **Subseções**: Estúdio e Processo mantêm conteúdo, visual e narrativa (Epifania → Análise → Desenvolvimento).
+- **O que ficou "sobre"**: as preposições ("sobre o projeto", "sobre os filmes") e os rótulos de seção que não nomeiam a
+  área. São eles:
+  - o "Sobre" que abre o texto de apresentação em Estúdio, mantido porque o pedido preserva o conteúdo de Estúdio;
+  - o "SOBRE" da descrição de cada projeto;
+  - o "SOBRE" da política.
+- **Ids internos**: os registros de conteúdo e o código continuam usando `studio` e `process`. A URL é traduzida por um
+  mapa (`ABOUT_SECTIONS` em `src/lib/theme.ts`).
+
+### 2. Cabeçalho
+
+- **Saíram**:
+  - o controle de som;
+  - a descrição "Estúdio independente em Brasília…";
+  - a localização com o relógio.
+- **Arquivos removidos com eles**: os componentes, os estilos, `src/lib/time.ts` e os campos `clockLabel` e `timeZone`.
+  `BRAND.tagline` continua em `brand.ts` como fato da marca, sem uso no cabeçalho.
+- **O que ficou**: a marca à esquerda e o botão Novidades à direita.
+  - No desktop, o botão ocupa as duas últimas colunas da grade, alinhado ao fim. A posição antiga (`9 / span 2` numa
+    grade de 8 colunas) dependia de colunas implícitas além da borda.
+  - No celular, continua centrado na altura da marca, à direita.
+  - Nada invisível ocupa a grade: medido em 1440 e 390 px, só o link da marca e o botão ocupam espaço ou recebem foco.
+- **O botão**:
+  - é um link de página, com a transição, o som de clique e `aria-current="page"` em Novidades;
+  - em Novidades vira um contorno na cor da página;
+  - o "Contato" continua na navegação inferior, com o formulário.
+- **Navegação inferior**: "Companhia" é mais largo que "Sobre". Em 320 e 390 px os rótulos se encostavam: a pílula
+  fixa com `left: 50%` só podia ocupar metade da tela. Agora a largura segue o conteúdo (`max-content`). A partir de
+  768 px o resultado é o mesmo de antes.
+
+### 3. Som sempre habilitado
+
+- **Sem controle e sem preferência**: o site não tem mais controle de som nem preferência salva. Um "desligado" salvo
+  pela versão anterior (`olwtelet:sound`) é apagado no primeiro carregamento. A política de privacidade foi atualizada.
+- **Bloqueio do navegador**: é respeitado. O contexto de áudio é criado ao carregar e só é retomado por uma ativação real
+  do usuário: clique, toque ou tecla, menos Esc. Nenhuma flag ou permissão artificial é usada.
+- **Orquestração**: estava dentro do componente visual do cabeçalho (`useSoundToggle` no `Sound`). Agora fica em
+  `src/components/providers/SoundDirector.tsx`, montado uma vez pelo próprio `SoundProvider`. O motor continua único por
+  documento.
+  - **Trilha por página**:
+
+    | Página | Trilha |
+    |---|---|
+    | home | `grid` |
+    | `/projetos/<uid>` | a composição do projeto |
+    | Companhia e índice de Novidades | `other` |
+    | publicação de Novidades | a composição do seu projeto |
+    | contato, política e 404 | mantêm o que toca |
+
+  - **Passagens**:
+    - um fade de igual potência com a automação do relógio de áudio, que segue numa aba oculta e não tem ruído de
+      degraus;
+    - a trilha que sai desaparece em 1,2 s, e a que entra aparece assim que é decodificada;
+    - a sobreposição só existe nessa janela: duas trilhas no máximo, e uma terceira troca corta a mais antiga em 80 ms.
+  - **Downloads atrasados**: cada pedido recebe um número de geração. Uma trilha que termina de baixar ou de decodificar
+    depois de um pedido mais novo é descartada antes de existir qualquer fonte, então nunca toca a música da página
+    anterior.
+  - **Memória**: as composições decodificadas (cerca de 30 MB cada) são liberadas quando deixam de tocar. Os bytes
+    ficam em cache.
+  - **Vídeo com som e contato**: o vídeo com som continua silenciando a trilha (`clickOnly`). O contato abaixa a trilha
+    a 300 Hz.
+- **Modulação original**: a do site original (velocidade por arraste e roda, eco pela rolagem) continua nas três trilhas
+  originais. As composições tocam como foram escritas, porque uma mudança de velocidade alteraria o tom e o andamento.
+- **Ressalva de acessibilidade (WCAG 1.4.2)**: sem controle no site, quem quiser silenciar depende do volume do sistema
+  ou do mute da aba do navegador. Isso acontece porque o áudio começa no primeiro clique em qualquer lugar, não num
+  botão de tocar. O controle saiu a pedido.
+
+### 4. Trilhas dos projetos
+
+- **Arquivos**: `public/assets/sounds/projects/filmes-hd-online-gratis.mp3` (1,50 MB) e `veil.mp3` (1,34 MB).
+  - Formato: MP3 de 128 kbps, estéreo, 44,1 kHz.
+  - Substituem, nas páginas de projeto, o `project.mp3` compartilhado. Ele continua como reserva, para o caso de uma
+    composição não carregar.
+- **Autoria, origem e licença**:
+  - **Origem**: composições originais feitas para a Olwtelet Productions, sintetizadas por `scripts/audio/compose.mjs` a
+    partir de partituras escritas como dados no próprio código.
+  - **Sem material de terceiros**: nenhuma amostra, gravação, soundfont, preset ou trecho de filmes, jogos ou outros
+    sites, e nada foi baixado.
+  - **Codificação**: pelo codificador Media Foundation do próprio Windows.
+  - **Determinismo**: os hashes ficam em `scripts/audio/tracks.json`.
+  - **Licença**: o `LICENSE` do repositório.
+
+  A descrição completa está em `scripts/audio/README.md`.
+- **Filmes HD Online Grátis**:
+  - **Tonalidade e andamento**: Fá menor com cor dórica, 64 bpm, 4/4 com suingue leve.
+  - **Forma**: 24 compassos (A A' B, 90 s).
+  - **Instrumentos**: piano elétrico FM, pad de fita, pulso grave de batimento cardíaco, e uma palheta em quatro frases
+    curtas, com silêncio entre elas.
+  - **Textura e espaço**: textura discreta de fita e vinil, eco de fita e sala média.
+  - **Volta do loop**: cai no meio de uma frase, numa dominante suspensa que se resolve no recomeço.
+- **Veil**:
+  - **Tonalidade e andamento**: Ré lídio com harmonia quartal e um trecho em tons inteiros, 90 bpm, 5/4.
+  - **Forma**: 24 compassos (80 s), em quatro seções: grade, rotação, tensão e dissolução.
+  - **Material**: um motivo de quatro notas, transformado ao longo da peça (rotação, inversão, retrógrado, aumentação e uma
+    versão em tons inteiros).
+  - **Instrumentos e espaço**: sinos de vidro, cordas pinçadas, drones e ar, numa sala grande.
+  - **O "véu"**: a 4ª aumentada (Sol♯) fica suspensa até o recomeço.
+- **Distinção**: as duas diferem em tonalidade e modo, harmonia, andamento e compasso, ritmo, timbres, espaço e forma.
+  Os perfis de classe de altura têm correlação de -0,49. Nenhuma é variação de velocidade, tom ou volume da outra.
+- **Loops sem emenda**:
+  - **Como funciona**: o MP3 traz os últimos 2 s do loop, o loop e os primeiros 2 s. O site toca entre `loopStart` e
+    `loopEnd`, então o atraso do codec não cria emenda.
+  - **Medido no arquivo decodificado pelo Chrome**:
+    - o salto na costura fica dentro da variação normal do próprio sinal;
+    - a energia de alta frequência é a do sinal contínuo (0,99 a 1,01);
+    - a varredura de cliques não acha nada.
+- **Volume**:
+  - as duas medem -12,57 LUFS decodificadas, a 0,73 LU do `project.mp3` (-11,84), que tocava antes nas páginas de
+    projeto;
+  - picos de -1,67 e -1,66 dBFS.
+- **Amostras para avaliação**: `.cache/audio/<uid>-audition.wav`.
+  - **Conteúdo**: o MP3 decodificado, tocado 2,5 vezes, com a costura audível duas vezes.
+  - **Como gerar**: `node scripts/audio/analyze.mjs`.
+  - **Versionamento**: a pasta é ignorada pelo Git.
+- **Avaliação**:
+  - **Como foram julgadas**: pela partitura, pelos espectros, pela loudness por compasso e pelos testes da costura.
+  - **Crítica independente**: pediu uma segunda versão, aplicada. Em Filmes, a melodia era contínua demais e a mixagem
+    abafada; em Veil, o motivo voltava como um relógio; nas duas, a volta do loop era audível.
+  - **O que falta**: ninguém ouviu as duas peças ainda. A avaliação por audição fica com o proprietário.
+
+### 5. URLs em português
+
+| Antes | Agora |
+|---|---|
+| `/projects/filmes-hd-online-gratis` | `/projetos/filmes-hd-online-gratis` |
+| `/projects/veil` | `/projetos/veil` |
+| `/about`, `/about/studio` | `/companhia/estudio` (e `/companhia` → `/companhia/estudio`) |
+| `/about/process` | `/companhia/processo` |
+| `/contact` | `/contato` |
+| `/privacy-policy` | `/politica-de-privacidade` |
+| (nova) | `/novidades`, `/novidades/<slug>` |
+
+- **Redirecionamentos** (`next.config.ts`):
+  - cada URL antiga responde 308 direto para a nova, sem cadeia, e a query é mantida;
+  - a regra dos projetos aceita um único segmento sem ponto. Os arquivos dos projetos continuam em
+    `/projects/<uid>/<arquivo>` (o diretório `public/` não mudou) e são servidos, já que os redirecionamentos rodam
+    antes de `public/`.
+- **Pastas e slots**: as pastas de rota foram movidas com `git mv`, e cada rota nova tem a página vazia do slot
+  `@contact`. Sem ela, o modal ficaria aberto sobre a página nova depois de um link. A interceptação passou a
+  `@contact/(.)contato`.
+- **Sem mudança**: APIs, ids e caminhos de mídia mantêm o nome.
+- **Condições sobre o caminho**: comparam segmentos inteiros (`isUnder`, `projectUidFromPath`), não substrings. Assim
+  uma publicação como `/novidades/projetos-…` não passa por página de projeto.
+- **O que acompanhou as URLs**: temas, transições, áudio, navegação, metadados, canonical, sitemap, gerador de conteúdo,
+  links internos, `UnderlyingHead` (tinha `/contact` fixo) e o guarda de maiúsculas do `proxy.ts`. Nesse guarda,
+  `projects` agora cobre só a mídia.
+
+### 6. Novidades
+
+- **Conteúdo**: `src/content/novidades.ts` é a única fonte. Uma publicação nova é um objeto nessa lista, e o índice, a
+  página, o tema, o sitemap e as transições acompanham, sem mudar componentes nem rodar gerador.
+  - Cada objeto traz título, projeto, tipo de publicação, texto, imagens e links.
+  - A data é opcional e só aceita data real. Nenhuma das duas publicações tem data.
+- **Publicações**: só com fatos já publicados nas páginas dos projetos:
+  - **"Filmes HD Online Grátis está no ar"** (projeto publicado), com as capturas do site publicado;
+  - **"Veil, em desenvolvimento"**: sem versão pública, a imagem é a composição de apresentação, com a legenda "não é
+    uma captura do jogo".
+- **Desenho**, uma publicação editorial:
+  - "Novidades" ocupa a largura toda como nome de publicação, com um fio e uma faixa que diz o que é e quantas
+    publicações há;
+  - um índice numerado vem em seguida (é uma sequência real), com a escala alternando entre as entradas;
+  - depois vem uma dupla de páginas por publicação, em composições alternadas: a de destaque com uma placa grande à
+    esquerda, a seguinte espelhada, com tipo maior e placa menor e mais baixa;
+  - fica claramente diferente do grid de projetos e das linhas da Companhia.
+  - **Cores**: papel cinza-claro neutro (`#F2F2F2`), tinta preta, cinzas e branco. Não é branco puro, para o branco da
+    navegação inferior e do botão continuar visível.
+  - **Tipo**: só a Helvetica Now da marca.
+  - **Placas**: o elemento ousado é a placa de cada projeto, nas cores dele, com um motivo tirado do projeto: as
+    perfurações de um filme no Filmes HD Online Grátis e as linhas de um tabuleiro no Veil.
+- **Publicação individual**:
+  - "Voltar para Novidades" no topo e no fim, e a posição na publicação ("01 de 02");
+  - projeto, tipo e título grande, seguidos do texto de abertura;
+  - a capa sobre a placa;
+  - a ficha do projeto na margem (fatos de `brand.ts`), fixa ao rolar;
+  - a coluna de texto com as figuras, em que as largas vão da coluna até a borda direita;
+  - os links do post e o índice das outras publicações.
+- **Movimento**:
+  - uma abertura só: as letras do nome sobem e o fio se desenha;
+  - as imagens se revelam uma vez ao entrar na tela;
+  - numa navegação interna, a abertura espera a cortina da transição.
+  - Com `prefers-reduced-motion`, tudo aparece parado.
+- **Navegação**: links de página com a transição; Contato abre o modal; endereços externos abrem em outra aba.
+
+### 7. Verificação
+
+Build local `g58POH8g15R_f45FLB4Cq` (`.next/BUILD_ID`, o mesmo `"b"` do HTML servido por
+`scripts/start-production.cmd`). Medições em `docs/evidence/olwtelet/terceira-rodada/`.
+
+- **Código**:
+  - typecheck sem erros;
+  - lint com 0 erros e 49 avisos (um a menos que antes), nenhum em código novo;
+  - build sem avisos.
+- **Rotas**:
+  - as dez URLs antigas testadas respondem 308 direto para a nova, com a query;
+  - todas as novas respondem 200;
+  - `/novidades/nao-existe`, `/projetos/Veil` e `/Novidades` respondem 404;
+  - a mídia de `/projects/<uid>/…` e as duas trilhas respondem 200.
+- **Título da aba** (`tab-title.mjs`):
+  - 16 rotas, inclusive Novidades, as publicações e uma publicação inexistente, no servidor e no navegador, em desktop
+    e celular;
+  - 19 passos de navegação por visão;
+  - sempre "Olwtelet Productions", sem momento sem `<title>`.
+- **Imagens** (`image-audit.mjs`), com Novidades e as duas publicações:
+  - desktop: 51 de 51 imagens exibidas decodificadas;
+  - celular: 49 de 49, mais as 2 do contato ocultas por design;
+  - nenhuma resposta de erro.
+- **Áudio** (`audio-tracks.mjs`), com os 7 casos aprovados:
+  - um "desligado" salvo é apagado, e a música toca no primeiro clique;
+  - Estúdio → Filmes toca a composição do projeto;
+  - quatro trocas de projeto a 250 ms terminam só com a trilha da última página;
+  - o contato baixa a trilha a 300 Hz sem iniciar outra, e fechar volta a 10 kHz;
+  - a publicação do Veil toca a trilha do Veil e o índice a da Companhia, e Voltar/Avançar acompanham;
+  - numa rede a 150 KB/s sem cache, a composição de Filmes, que ainda baixava quando o visitante foi ao Veil, nunca
+    começou;
+  - um toque no celular libera o áudio.
+
+  Em todos, no máximo duas trilhas soam juntas, e a sobreposição dura até 1,2 s (o crossfade).
+- **Contato nas URLs novas** (`modal-restore.mjs`):
+  - nos 12 casos de fechamento logo depois de Voltar, a página fica no lugar, e o fechamento leva de 304 a 312 ms
+    (320 a 344 ms na segunda rodada);
+  - também mantidos: Avançar e fechar, dois registros de contato e clique duplo no X;
+  - **Observação**: numa execução anterior do mesmo código, três casos de celular tiveram tarefas longas de 1,2 a
+    1,4 s e um fechamento de 1,9 s, enquanto o gerador de áudio rodava na mesma máquina. Repetidos com a máquina
+    livre, ficaram normais.
+- **Novidades e cabeçalho** (`novidades-ux.mjs`), todos os casos aprovados:
+  - o cabeçalho só com a marca e Novidades, em 1440 e 390 px;
+  - foco visível em cada parada do Tab, com Enter abrindo a publicação e Tab alcançando "Voltar";
+  - o botão do cabeçalho abre Novidades com `aria-current`;
+  - toque nas entradas e no "Voltar";
+  - com movimento reduzido, nenhuma animação, nada recortado ou invisível;
+  - os rótulos da navegação inferior com no mínimo 28 px entre si, de 320 a 1440 px.
+- **Capturas** de Novidades e das publicações, em desktop e celular: `docs/evidence/olwtelet/terceira-rodada/novidades/`.
+- **Revisão independente** (quatro lentes, cada achado verificado por outro agente): 15 achados, 9 confirmados e
+  corrigidos, 6 refutados.
+  - **Áudio**:
+    - um download que falhava ficava guardado como "sem áudio" até recarregar, uma regressão da reorganização;
+    - a trilha reserva de uma composição que não carregou recomeçava sozinha;
+    - uma composição decodificada depois de o visitante sair não era liberada.
+  - **Novidades**:
+    - um 404 dentro de `/novidades/` ficava com o cabeçalho preto sobre o fundo escuro;
+    - o botão preenchido não mostrava o foco;
+    - a publicação do Veil passava 5 px da tela abaixo de cerca de 345 px;
+    - `aria-current="page"` aparecia nas publicações;
+    - os `sizes` das figuras pediam imagens maiores que o necessário.
+  - **URLs e contato**: nenhum achado.
+- **Trilhas**: uma crítica independente pediu e recebeu uma segunda versão, descrita na parte 4 acima.
+
+### Limites
+
+- **Sem controle de som** (WCAG 1.4.2): pedido do proprietário. Silenciar depende do volume do sistema ou do mute da aba.
+- **As trilhas ainda não foram ouvidas por ninguém**: a avaliação por audição fica com o proprietário, a partir das
+  amostras em `.cache/audio/`.
+- **Scripts de rodadas anteriores**: `owner-states`, `review-fixes`, `review2-fixes` e `verify-olwtelet` verificam a
+  versão anterior, com URLs em inglês, o botão de som e "Vamos conversar". Ficaram como registro, e o README deles diz
+  isso.
+- **Anteriores a esta rodada, não alterados**:
+  - **Voltar logo depois de um clique**: Voltar menos de cerca de 0,4 s depois de um clique num link de página repete a
+    navegação, porque a troca de rota acontece depois da cortina.
+  - **Barra final**: as URLs antigas com barra no fim (`/about/`) fazem dois saltos, a remoção da barra pelo Next e o
+    redirecionamento.
+  - **404 de segmento**: o título interno da aba no Chrome passa pelo endereço por alguns milissegundos (seção
+    "Título da aba").
+- **Capturas do site de filmes**: agora também ilustram a publicação de Novidades. O uso das imagens de filmes de
+  terceiros continua na lista de pendências do proprietário.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1413,9 +1701,9 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `-uOkIoy2bEOp7qDlYV6DK`
-em http://localhost:3000, gerado com as correções do título da aba e das imagens (19/11/2026) a partir do branch
-publicado `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `g58POH8g15R_f45FLB4Cq`
+em http://localhost:3000, gerado com Companhia, Novidades, as URLs em português e as trilhas dos projetos (21/11/2026),
+a partir do branch publicado `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
 

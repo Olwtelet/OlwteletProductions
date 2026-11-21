@@ -65,8 +65,8 @@ npm run lint
 
 ## Layout
 
-- `src/app/`: routes. Home `/`, `/projects/[uid]` (Filmes HD Online Grátis and the Veil presentation), `/about/{studio,process}`, `/contact` (page plus a modal intercepted from any route), `/privacy-policy`, API routes (contact form, image resizer), icons, manifest, robots, sitemap, 404 and 500.
-- `src/components/`: one folder per area (`brand`, `chrome`, `home`, `project`, `about`, `contact`, `legal`, `footer`, `transition`, `providers`, `ui`).
+- `src/app/`: routes, with Portuguese public URLs. Home `/`, `/projetos/[uid]` (Filmes HD Online Grátis and the Veil presentation), `/companhia/{estudio,processo}` (`/companhia` goes to Estúdio), `/novidades` and `/novidades/[slug]` (the publication; posts in `src/content/novidades.ts`), `/contato` (page plus a modal intercepted from any route), `/politica-de-privacidade`, API routes (contact form, image resizer), icons, manifest, robots, sitemap, 404 and 500. The former English URLs (`/projects/…`, `/about/…`, `/contact`, `/privacy-policy`) answer a permanent redirect (`next.config.ts`).
+- `src/components/`: one folder per area (`brand`, `chrome`, `home`, `project`, `about`, `news`, `contact`, `legal`, `footer`, `transition`, `providers`, `ui`). The background music is chosen by `providers/SoundDirector.tsx`; each project page plays its own original composition (`public/assets/sounds/projects/`, made by `scripts/audio/`).
 - `public/brand/`, `public/projects/`, `public/assets/`: generated brand files, project images, intro frames, atlases, sounds, fonts.
 - `assets-src/`: sources of the generated files (the owner's logo, captures of the published project).
 - `docs/`: `docs/OLWTELET.md` and its evidence (`docs/evidence/olwtelet/`).

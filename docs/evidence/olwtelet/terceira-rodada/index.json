@@ -1,0 +1,20 @@
+{
+  "rodada": "Terceira rodada do proprietário (21/11/2026): Companhia, cabeçalho, som sempre habilitado com trilhas próprias dos projetos, URLs em português e Novidades",
+  "servidor": "http://localhost:3000 (next start, scripts/start-production.cmd), só requisições GET",
+  "build": "g58POH8g15R_f45FLB4Cq",
+  "capturas": "cada página capturada como um visitante a vê: uma tela por vez, rolando com a roda (a rolagem suave e as revelações correm), emendadas numa imagem só; cabeçalho e navegação fixos ocultos depois da primeira tela, para não se repetirem",
+  "arquivos": {
+    "novidades/desktop-novidades.jpg": "/novidades em 1440 × 900",
+    "novidades/celular-novidades.jpg": "/novidades em 390 × 844 (DPR 2)",
+    "novidades/desktop-novidades-filmes-hd-online-gratis-no-ar.jpg": "publicação Filmes HD Online Grátis em 1440 × 900 (a ficha do projeto é fixa ao rolar)",
+    "novidades/celular-novidades-filmes-hd-online-gratis-no-ar.jpg": "publicação Filmes HD Online Grátis em 390 × 844",
+    "novidades/desktop-novidades-veil-em-desenvolvimento.jpg": "publicação Veil em 1440 × 900",
+    "novidades/celular-novidades-veil-em-desenvolvimento.jpg": "publicação Veil em 390 × 844",
+    "medicoes/rotas-e-redirecionamentos.txt": "status e destino das URLs antigas (308), das novas (200), de URLs desconhecidas e com maiúsculas (404), da mídia dos projetos e das trilhas",
+    "medicoes/titulo-da-aba.json": "scripts/brand/owner-checks/tab-title.mjs: 16 rotas no servidor e no navegador, 19 passos de navegação por visão",
+    "medicoes/imagens.json": "scripts/brand/owner-checks/image-audit.mjs: todas as imagens, inclusive Novidades e as publicações, em desktop e celular",
+    "medicoes/audio.json": "scripts/brand/owner-checks/audio-tracks.mjs: preferência antiga apagada, trilha do projeto, trocas rápidas, contato, Novidades com Voltar/Avançar, rede lenta, toque no celular",
+    "medicoes/novidades-interacao.json": "scripts/brand/owner-checks/novidades-ux.mjs: cabeçalho, teclado, mouse, toque, movimento reduzido e navegação inferior de 320 a 1440 px",
+    "medicoes/contato-restauracao.json": "scripts/brand/owner-checks/modal-restore.mjs nas URLs novas: fechamento logo depois de Voltar e os demais percursos do contato (consertos da segunda rodada)"
+  }
+}

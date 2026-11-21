@@ -1,0 +1,1046 @@
+{
+ "base": "http://localhost:3000",
+ "expected": "Olwtelet Productions",
+ "server": {
+  "/": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Olwtelet Productions — Software, jogos e experiências digitais",
+   "twitterTitle": "Olwtelet Productions — Software, jogos e experiências digitais"
+  },
+  "/index": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Olwtelet Productions — Software, jogos e experiências digitais",
+   "twitterTitle": "Olwtelet Productions — Software, jogos e experiências digitais"
+  },
+  "/projetos/filmes-hd-online-gratis": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Filmes HD Online Grátis · Olwtelet Productions",
+   "twitterTitle": "Filmes HD Online Grátis · Olwtelet Productions"
+  },
+  "/projetos/veil": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Veil · Olwtelet Productions",
+   "twitterTitle": "Veil · Olwtelet Productions"
+  },
+  "/companhia/estudio": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Estúdio · Olwtelet Productions",
+   "twitterTitle": "Estúdio · Olwtelet Productions"
+  },
+  "/companhia/processo": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Processo · Olwtelet Productions",
+   "twitterTitle": "Processo · Olwtelet Productions"
+  },
+  "/contato": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Contato · Olwtelet Productions",
+   "twitterTitle": "Contato · Olwtelet Productions"
+  },
+  "/politica-de-privacidade": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Política de privacidade · Olwtelet Productions",
+   "twitterTitle": "Política de privacidade · Olwtelet Productions"
+  },
+  "/novidades": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Novidades · Olwtelet Productions",
+   "twitterTitle": "Novidades · Olwtelet Productions"
+  },
+  "/novidades/filmes-hd-online-gratis-no-ar": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Filmes HD Online Grátis está no ar · Olwtelet Productions",
+   "twitterTitle": "Filmes HD Online Grátis está no ar · Olwtelet Productions"
+  },
+  "/novidades/veil-em-desenvolvimento": {
+   "status": 200,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Veil, em desenvolvimento · Olwtelet Productions",
+   "twitterTitle": "Veil, em desenvolvimento · Olwtelet Productions"
+  },
+  "/novidades/publicacao-que-nao-existe": {
+   "status": 404,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Olwtelet Productions",
+   "twitterTitle": "Olwtelet Productions"
+  },
+  "/pagina-que-nao-existe": {
+   "status": 404,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Olwtelet Productions",
+   "twitterTitle": "Olwtelet Productions"
+  },
+  "/projetos/projeto-que-nao-existe": {
+   "status": 404,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": "Olwtelet Productions",
+   "twitterTitle": "Olwtelet Productions"
+  },
+  "/500": {
+   "status": 500,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": null,
+   "twitterTitle": null
+  },
+  "/_global-error": {
+   "status": 500,
+   "titles": [
+    "Olwtelet Productions"
+   ],
+   "ok": true,
+   "ogTitle": null,
+   "twitterTitle": null
+  }
+ },
+ "browser": {
+  "desktop": {
+   "/": {
+    "title": "Olwtelet Productions",
+    "url": "/",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/index": {
+    "title": "Olwtelet Productions",
+    "url": "/index",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/projetos/filmes-hd-online-gratis": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/filmes-hd-online-gratis",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/projetos/veil": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/veil",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/companhia/estudio": {
+    "title": "Olwtelet Productions",
+    "url": "/companhia/estudio",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/companhia/processo": {
+    "title": "Olwtelet Productions",
+    "url": "/companhia/processo",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/contato": {
+    "title": "Olwtelet Productions",
+    "url": "/contato",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/politica-de-privacidade": {
+    "title": "Olwtelet Productions",
+    "url": "/politica-de-privacidade",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/filmes-hd-online-gratis-no-ar": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/filmes-hd-online-gratis-no-ar",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/veil-em-desenvolvimento": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/veil-em-desenvolvimento",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/publicacao-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/publicacao-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/pagina-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/pagina-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/projetos/projeto-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/projeto-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/500": {
+    "title": "Olwtelet Productions",
+    "url": "/500",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/_global-error": {
+    "title": "Olwtelet Productions",
+    "url": "/_global-error",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   }
+  },
+  "mobile": {
+   "/": {
+    "title": "Olwtelet Productions",
+    "url": "/",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/index": {
+    "title": "Olwtelet Productions",
+    "url": "/index",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/projetos/filmes-hd-online-gratis": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/filmes-hd-online-gratis",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/projetos/veil": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/veil",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/companhia/estudio": {
+    "title": "Olwtelet Productions",
+    "url": "/companhia/estudio",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/companhia/processo": {
+    "title": "Olwtelet Productions",
+    "url": "/companhia/processo",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/contato": {
+    "title": "Olwtelet Productions",
+    "url": "/contato",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/politica-de-privacidade": {
+    "title": "Olwtelet Productions",
+    "url": "/politica-de-privacidade",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/filmes-hd-online-gratis-no-ar": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/filmes-hd-online-gratis-no-ar",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/veil-em-desenvolvimento": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/veil-em-desenvolvimento",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/novidades/publicacao-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/novidades/publicacao-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/pagina-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/pagina-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/projetos/projeto-que-nao-existe": {
+    "title": "Olwtelet Productions",
+    "url": "/projetos/projeto-que-nao-existe",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 1,
+    "ok": true
+   },
+   "/500": {
+    "title": "Olwtelet Productions",
+    "url": "/500",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   },
+   "/_global-error": {
+    "title": "Olwtelet Productions",
+    "url": "/_global-error",
+    "seen": [
+     "Olwtelet Productions"
+    ],
+    "noTitle": 0,
+    "noTitleFrames": 0,
+    "emptyTitleInserts": 0,
+    "removedToZero": 0,
+    "ok": true
+   }
+  }
+ },
+ "navigation": {
+  "desktop": {
+   "steps": [
+    {
+     "step": "home",
+     "title": "Olwtelet Productions",
+     "url": "/",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "nav → Estúdio",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/estudio",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "toggle → Processo",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "nav → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Esc",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "rodapé → política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Avançar",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "recarregar",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "projeto → política (navegação interna)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "recarregar a política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar ao projeto, depois do recarregamento",
+     "title": "Olwtelet Productions",
+     "url": "/projetos/veil",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Avançar para a política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "projeto → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "contato → política (link do modal)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Estúdio → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "contato → política (link do modal)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "mobile": {
+   "steps": [
+    {
+     "step": "home",
+     "title": "Olwtelet Productions",
+     "url": "/",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "nav → Estúdio",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/estudio",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "toggle → Processo",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "nav → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Esc",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "rodapé → política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/companhia/processo",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Avançar",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "recarregar",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "projeto → política (navegação interna)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "recarregar a política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar ao projeto, depois do recarregamento",
+     "title": "Olwtelet Productions",
+     "url": "/projetos/veil",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Avançar para a política",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "projeto → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "contato → política (link do modal)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Estúdio → contato (modal)",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "contato → política (link do modal)",
+     "title": "Olwtelet Productions",
+     "url": "/politica-de-privacidade",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    },
+    {
+     "step": "Voltar",
+     "title": "Olwtelet Productions",
+     "url": "/contato",
+     "seen": [
+      "Olwtelet Productions"
+     ],
+     "noTitle": 0,
+     "noTitleFrames": 0,
+     "emptyTitleInserts": 0,
+     "removedToZero": 0,
+     "ok": true
+    }
+   ],
+   "ok": true
+  }
+ }
+}

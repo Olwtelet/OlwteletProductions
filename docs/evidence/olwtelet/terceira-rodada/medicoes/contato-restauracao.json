@@ -1,0 +1,1962 @@
+{
+ "build": "g58POH8g15R_f45FLB4Cq",
+ "cases": {
+  "studio-desktop-x-150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 158,
+   "appHandledBackMs": 35,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 38,
+   "closeMs": 308,
+   "urlChangeMs": 317,
+   "framesAfterClose": 450,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     38,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-desktop-x-300ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 314,
+   "appHandledBackMs": 50,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 54,
+   "closeMs": 311,
+   "urlChangeMs": 322,
+   "framesAfterClose": 451,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     13,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [
+    [
+     0,
+     50
+    ]
+   ],
+   "underSteps": [
+    [
+     54,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-desktop-x-700ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 717,
+   "appHandledBackMs": 43,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 51,
+   "closeMs": 306,
+   "urlChangeMs": 314,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     51,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-desktop-esc-150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 157,
+   "appHandledBackMs": 38,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 41,
+   "closeMs": 307,
+   "urlChangeMs": 315,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     41,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-desktop-esc-300ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 311,
+   "appHandledBackMs": 36,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 39,
+   "closeMs": 304,
+   "urlChangeMs": 313,
+   "framesAfterClose": 451,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     9,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     39,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-desktop-esc-700ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 705,
+   "appHandledBackMs": 38,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 41,
+   "closeMs": 307,
+   "urlChangeMs": 319,
+   "framesAfterClose": 453,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     11,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     41,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-mobile-x-150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 164,
+   "appHandledBackMs": 38,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 45,
+   "closeMs": 309,
+   "urlChangeMs": 319,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     45,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "img",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-mobile-x-300ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 320,
+   "appHandledBackMs": 47,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 49,
+   "closeMs": 307,
+   "urlChangeMs": 316,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     13,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     49,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "img",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-mobile-x-700ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 720,
+   "appHandledBackMs": 34,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 41,
+   "closeMs": 312,
+   "urlChangeMs": 321,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     13,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     41,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "img",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "studio-mobile-esc-150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 154,
+   "appHandledBackMs": 35,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 37,
+   "closeMs": 309,
+   "urlChangeMs": 316,
+   "framesAfterClose": 453,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     10,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     37,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "img",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "process-desktop-x-150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 156,
+   "appHandledBackMs": 22,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 23,
+   "closeMs": 308,
+   "urlChangeMs": 314,
+   "framesAfterClose": 452,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     11,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     23,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/processo",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "li",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "veil-desktop-x-150ms": {
+   "y0": 900,
+   "closeInputAfterBackMs": 157,
+   "appHandledBackMs": 17,
+   "yAtCloseInput": 900,
+   "underReachedMsAfterBack": 18,
+   "closeMs": 305,
+   "urlChangeMs": 314,
+   "framesAfterClose": 454,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     11,
+     900,
+     true,
+     1
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     18,
+     900
+    ]
+   ],
+   "final": {
+    "url": "/projetos/veil",
+    "dialog": "removed",
+    "y": 900,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  }
+ },
+ "interrupt": {
+  "desktop": {
+   "y0": 1200,
+   "gesture": "wheel 600 px",
+   "msFromCloseInputToGesture": 323,
+   "steps": [
+    [
+     1,
+     1200
+    ],
+    [
+     24,
+     1219
+    ],
+    [
+     30,
+     1237
+    ],
+    [
+     35,
+     1255
+    ],
+    [
+     41,
+     1273
+    ],
+    [
+     46,
+     1290
+    ],
+    [
+     51,
+     1307
+    ],
+    [
+     57,
+     1323
+    ],
+    [
+     62,
+     1338
+    ],
+    [
+     68,
+     1354
+    ],
+    [
+     74,
+     1369
+    ],
+    [
+     79,
+     1384
+    ],
+    [
+     85,
+     1398
+    ],
+    [
+     90,
+     1412
+    ],
+    [
+     96,
+     1425
+    ],
+    [
+     101,
+     1438
+    ],
+    [
+     107,
+     1451
+    ],
+    [
+     112,
+     1464
+    ],
+    [
+     118,
+     1476
+    ],
+    [
+     124,
+     1488
+    ],
+    [
+     129,
+     1499
+    ],
+    [
+     134,
+     1511
+    ],
+    [
+     140,
+     1521
+    ],
+    [
+     146,
+     1532
+    ],
+    [
+     151,
+     1542
+    ],
+    [
+     157,
+     1552
+    ],
+    [
+     162,
+     1562
+    ],
+    [
+     168,
+     1571
+    ],
+    [
+     174,
+     1580
+    ],
+    [
+     179,
+     1589
+    ],
+    [
+     185,
+     1598
+    ],
+    [
+     190,
+     1606
+    ],
+    [
+     196,
+     1614
+    ],
+    [
+     201,
+     1622
+    ],
+    [
+     207,
+     1629
+    ],
+    [
+     213,
+     1637
+    ],
+    [
+     218,
+     1644
+    ],
+    [
+     224,
+     1651
+    ],
+    [
+     229,
+     1657
+    ],
+    [
+     235,
+     1664
+    ],
+    [
+     240,
+     1670
+    ],
+    [
+     246,
+     1676
+    ],
+    [
+     252,
+     1681
+    ],
+    [
+     257,
+     1687
+    ],
+    [
+     262,
+     1692
+    ],
+    [
+     268,
+     1698
+    ],
+    [
+     273,
+     1702
+    ],
+    [
+     279,
+     1707
+    ],
+    [
+     285,
+     1712
+    ],
+    [
+     290,
+     1716
+    ],
+    [
+     296,
+     1721
+    ],
+    [
+     301,
+     1725
+    ],
+    [
+     307,
+     1729
+    ],
+    [
+     312,
+     1732
+    ],
+    [
+     318,
+     1736
+    ],
+    [
+     323,
+     1739
+    ],
+    [
+     329,
+     1743
+    ],
+    [
+     335,
+     1746
+    ],
+    [
+     340,
+     1749
+    ],
+    [
+     346,
+     1752
+    ],
+    [
+     351,
+     1755
+    ],
+    [
+     357,
+     1757
+    ],
+    [
+     362,
+     1760
+    ],
+    [
+     368,
+     1762
+    ],
+    [
+     373,
+     1765
+    ],
+    [
+     379,
+     1767
+    ],
+    [
+     384,
+     1769
+    ],
+    [
+     390,
+     1771
+    ],
+    [
+     395,
+     1773
+    ],
+    [
+     401,
+     1775
+    ],
+    [
+     407,
+     1777
+    ],
+    [
+     412,
+     1778
+    ],
+    [
+     418,
+     1780
+    ],
+    [
+     423,
+     1781
+    ],
+    [
+     429,
+     1783
+    ],
+    [
+     434,
+     1784
+    ],
+    [
+     440,
+     1785
+    ],
+    [
+     446,
+     1786
+    ],
+    [
+     451,
+     1787
+    ],
+    [
+     457,
+     1788
+    ],
+    [
+     462,
+     1789
+    ],
+    [
+     468,
+     1790
+    ],
+    [
+     474,
+     1791
+    ],
+    [
+     479,
+     1792
+    ],
+    [
+     485,
+     1793
+    ],
+    [
+     496,
+     1794
+    ],
+    [
+     507,
+     1795
+    ],
+    [
+     512,
+     1796
+    ],
+    [
+     529,
+     1797
+    ],
+    [
+     540,
+     1798
+    ],
+    [
+     562,
+     1799
+    ],
+    [
+     601,
+     1800
+    ]
+   ],
+   "peak": 1800,
+   "end": 1800,
+   "pulledBack": false,
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1800,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "mobile": {
+   "y0": 1200,
+   "gesture": "swipe up 400 px (CDP touch)",
+   "msFromCloseInputToGesture": 314,
+   "steps": [
+    [
+     1,
+     1200
+    ],
+    [
+     35,
+     1205
+    ],
+    [
+     47,
+     1235
+    ],
+    [
+     57,
+     1255
+    ],
+    [
+     68,
+     1275
+    ],
+    [
+     79,
+     1295
+    ],
+    [
+     90,
+     1315
+    ],
+    [
+     102,
+     1335
+    ],
+    [
+     113,
+     1355
+    ],
+    [
+     124,
+     1375
+    ],
+    [
+     135,
+     1395
+    ],
+    [
+     146,
+     1415
+    ],
+    [
+     157,
+     1435
+    ],
+    [
+     168,
+     1455
+    ],
+    [
+     179,
+     1475
+    ],
+    [
+     191,
+     1495
+    ],
+    [
+     202,
+     1515
+    ],
+    [
+     213,
+     1535
+    ],
+    [
+     224,
+     1555
+    ],
+    [
+     235,
+     1575
+    ],
+    [
+     246,
+     1595
+    ],
+    [
+     258,
+     1635
+    ],
+    [
+     263,
+     1639
+    ],
+    [
+     269,
+     1648
+    ],
+    [
+     274,
+     1657
+    ],
+    [
+     279,
+     1666
+    ],
+    [
+     285,
+     1675
+    ],
+    [
+     291,
+     1684
+    ],
+    [
+     296,
+     1693
+    ],
+    [
+     302,
+     1701
+    ],
+    [
+     308,
+     1710
+    ],
+    [
+     313,
+     1718
+    ],
+    [
+     318,
+     1726
+    ],
+    [
+     324,
+     1735
+    ],
+    [
+     330,
+     1743
+    ],
+    [
+     335,
+     1751
+    ],
+    [
+     341,
+     1759
+    ],
+    [
+     347,
+     1767
+    ],
+    [
+     352,
+     1774
+    ],
+    [
+     358,
+     1782
+    ],
+    [
+     363,
+     1789
+    ],
+    [
+     369,
+     1797
+    ],
+    [
+     374,
+     1804
+    ],
+    [
+     380,
+     1812
+    ],
+    [
+     385,
+     1819
+    ],
+    [
+     391,
+     1826
+    ],
+    [
+     396,
+     1833
+    ],
+    [
+     402,
+     1840
+    ],
+    [
+     408,
+     1847
+    ],
+    [
+     413,
+     1854
+    ],
+    [
+     418,
+     1860
+    ],
+    [
+     424,
+     1867
+    ],
+    [
+     431,
+     1874
+    ],
+    [
+     435,
+     1880
+    ],
+    [
+     441,
+     1886
+    ],
+    [
+     446,
+     1893
+    ],
+    [
+     452,
+     1899
+    ],
+    [
+     458,
+     1905
+    ],
+    [
+     463,
+     1911
+    ],
+    [
+     469,
+     1917
+    ],
+    [
+     474,
+     1923
+    ],
+    [
+     479,
+     1929
+    ],
+    [
+     485,
+     1935
+    ],
+    [
+     491,
+     1941
+    ],
+    [
+     496,
+     1946
+    ],
+    [
+     502,
+     1952
+    ],
+    [
+     507,
+     1957
+    ],
+    [
+     513,
+     1963
+    ],
+    [
+     518,
+     1968
+    ],
+    [
+     524,
+     1974
+    ],
+    [
+     529,
+     1979
+    ],
+    [
+     535,
+     1984
+    ],
+    [
+     541,
+     1989
+    ],
+    [
+     546,
+     1994
+    ],
+    [
+     552,
+     1999
+    ],
+    [
+     557,
+     2004
+    ],
+    [
+     563,
+     2009
+    ],
+    [
+     568,
+     2014
+    ],
+    [
+     574,
+     2018
+    ],
+    [
+     580,
+     2023
+    ],
+    [
+     585,
+     2028
+    ],
+    [
+     591,
+     2032
+    ],
+    [
+     597,
+     2036
+    ],
+    [
+     602,
+     2041
+    ],
+    [
+     608,
+     2045
+    ],
+    [
+     613,
+     2049
+    ],
+    [
+     618,
+     2054
+    ],
+    [
+     624,
+     2058
+    ],
+    [
+     630,
+     2062
+    ],
+    [
+     635,
+     2066
+    ],
+    [
+     641,
+     2070
+    ],
+    [
+     646,
+     2074
+    ],
+    [
+     652,
+     2077
+    ],
+    [
+     657,
+     2081
+    ],
+    [
+     663,
+     2085
+    ],
+    [
+     668,
+     2088
+    ],
+    [
+     674,
+     2092
+    ],
+    [
+     679,
+     2095
+    ],
+    [
+     685,
+     2099
+    ],
+    [
+     691,
+     2102
+    ],
+    [
+     696,
+     2106
+    ],
+    [
+     702,
+     2109
+    ],
+    [
+     707,
+     2112
+    ],
+    [
+     713,
+     2115
+    ],
+    [
+     718,
+     2118
+    ],
+    [
+     724,
+     2121
+    ],
+    [
+     729,
+     2124
+    ],
+    [
+     735,
+     2127
+    ],
+    [
+     740,
+     2130
+    ],
+    [
+     746,
+     2133
+    ],
+    [
+     752,
+     2135
+    ],
+    [
+     757,
+     2138
+    ],
+    [
+     763,
+     2140
+    ],
+    [
+     769,
+     2143
+    ],
+    [
+     774,
+     2145
+    ],
+    [
+     780,
+     2148
+    ],
+    [
+     785,
+     2150
+    ],
+    [
+     791,
+     2153
+    ],
+    [
+     797,
+     2155
+    ],
+    [
+     802,
+     2157
+    ],
+    [
+     808,
+     2159
+    ],
+    [
+     813,
+     2161
+    ],
+    [
+     819,
+     2163
+    ],
+    [
+     824,
+     2165
+    ],
+    [
+     830,
+     2167
+    ],
+    [
+     835,
+     2169
+    ],
+    [
+     841,
+     2171
+    ],
+    [
+     846,
+     2172
+    ],
+    [
+     852,
+     2174
+    ],
+    [
+     858,
+     2176
+    ],
+    [
+     863,
+     2177
+    ],
+    [
+     869,
+     2179
+    ],
+    [
+     874,
+     2180
+    ],
+    [
+     880,
+     2181
+    ],
+    [
+     886,
+     2183
+    ],
+    [
+     891,
+     2184
+    ],
+    [
+     897,
+     2185
+    ],
+    [
+     902,
+     2186
+    ],
+    [
+     908,
+     2187
+    ],
+    [
+     913,
+     2188
+    ],
+    [
+     919,
+     2189
+    ],
+    [
+     924,
+     2190
+    ],
+    [
+     930,
+     2191
+    ],
+    [
+     935,
+     2192
+    ],
+    [
+     941,
+     2193
+    ],
+    [
+     947,
+     2194
+    ],
+    [
+     958,
+     2195
+    ],
+    [
+     969,
+     2196
+    ],
+    [
+     980,
+     2197
+    ],
+    [
+     1002,
+     2198
+    ]
+   ],
+   "peak": 2198,
+   "end": 2198,
+   "pulledBack": false,
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 2198,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  }
+ },
+ "paths": {
+  "directContactX": {
+   "url": "/",
+   "dialog": "removed",
+   "y": 0,
+   "htmlOverflow": "",
+   "centre": "canvas",
+   "focus": "body \"Olwtelet Productions{\n  \"",
+   "pushesToContact": 0,
+   "backs": 0
+  },
+  "openThenX": {
+   "y0": 900,
+   "closeMs": 308,
+   "awayAfterClose": 0,
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 900,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "twoContactEntries": {
+   "y0": 1200,
+   "yUnder": 1200,
+   "awayAfterClose": 0,
+   "steps": [
+    [
+     11,
+     1200,
+     true,
+     1
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 2,
+    "backs": 1
+   }
+  },
+  "forwardThenClose": {
+   "y0": 1200,
+   "yScrolled": 400,
+   "yUnder": 1200,
+   "awayAfterClose": 0,
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ],
+    [
+     320,
+     1199,
+     null,
+     null
+    ],
+    [
+     325,
+     1198,
+     null,
+     null
+    ],
+    [
+     331,
+     1200,
+     null,
+     null
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "body \"Olwtelet Productions{\n  \"",
+    "pushesToContact": 1,
+    "backs": 1
+   }
+  },
+  "doubleClickX": {
+   "url": "/companhia/estudio",
+   "dialog": "removed",
+   "y": 0,
+   "htmlOverflow": "",
+   "centre": "div",
+   "focus": "a \"Contato\"",
+   "pushesToContact": 1,
+   "backs": 1
+  }
+ },
+ "filmstrips": {
+  "desktop-x-150ms": {
+   "file": "filmstrip-desktop-x-150ms.jpg",
+   "y0": 1200,
+   "closeInputAfterBackMs": 157,
+   "frames": 211,
+   "tiles": [
+    {
+     "ms": -100,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 1
+    },
+    {
+     "ms": 0,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 1
+    },
+    {
+     "ms": 100,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0.55
+    },
+    {
+     "ms": 200,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0.11
+    },
+    {
+     "ms": 300,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0
+    },
+    {
+     "ms": 400,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 500,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 700,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 1000,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 1500,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    }
+   ]
+  },
+  "mobile-x-150ms": {
+   "file": "filmstrip-mobile-x-150ms.jpg",
+   "y0": 1200,
+   "closeInputAfterBackMs": 243,
+   "frames": 217,
+   "tiles": [
+    {
+     "ms": -100,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 1
+    },
+    {
+     "ms": 0,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 1
+    },
+    {
+     "ms": 100,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0.55
+    },
+    {
+     "ms": 200,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0.12
+    },
+    {
+     "ms": 300,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": true,
+     "modalOpacity": 0
+    },
+    {
+     "ms": 400,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 500,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 700,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 1000,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    },
+    {
+     "ms": 1500,
+     "presented": true,
+     "y": 1200,
+     "modalOpen": null,
+     "modalOpacity": null
+    }
+   ]
+  }
+ },
+ "forwardSoon": {
+  "desktop-x-gap100ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 162,
+   "appHandledBackMs": 33,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 70,
+   "closeMs": 307,
+   "urlChangeMs": 321,
+   "framesAfterClose": 446,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ],
+    [
+     338,
+     1199,
+     null,
+     null
+    ],
+    [
+     343,
+     1198,
+     null,
+     null
+    ],
+    [
+     349,
+     1200,
+     null,
+     null
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     36,
+     276
+    ],
+    [
+     70,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 1,
+    "backs": 2
+   }
+  },
+  "desktop-esc-gap100ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 167,
+   "appHandledBackMs": 33,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 74,
+   "closeMs": 317,
+   "urlChangeMs": 333,
+   "framesAfterClose": 445,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     12,
+     1200,
+     true,
+     1
+    ],
+    [
+     349,
+     1199,
+     null,
+     null
+    ],
+    [
+     354,
+     1198,
+     null,
+     null
+    ],
+    [
+     360,
+     1200,
+     null,
+     null
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     37,
+     276
+    ],
+    [
+     74,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 1,
+    "backs": 2
+   }
+  },
+  "desktop-esc-gap250ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 157,
+   "appHandledBackMs": 33,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 69,
+   "closeMs": 306,
+   "urlChangeMs": 320,
+   "framesAfterClose": 446,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     11,
+     1200,
+     true,
+     1
+    ],
+    [
+     337,
+     1199,
+     null,
+     null
+    ],
+    [
+     343,
+     1198,
+     null,
+     null
+    ],
+    [
+     348,
+     1200,
+     null,
+     null
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     35,
+     272
+    ],
+    [
+     69,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "div",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 1,
+    "backs": 2
+   }
+  },
+  "mobile-x-gap150ms": {
+   "y0": 1200,
+   "closeInputAfterBackMs": 191,
+   "appHandledBackMs": 32,
+   "yAtCloseInput": 1200,
+   "underReachedMsAfterBack": 74,
+   "closeMs": 312,
+   "urlChangeMs": 327,
+   "framesAfterClose": 451,
+   "awayAfterClose": 0,
+   "awayValues": [],
+   "steps": [
+    [
+     1,
+     1200,
+     true,
+     1
+    ],
+    [
+     342,
+     1199,
+     null,
+     null
+    ],
+    [
+     348,
+     1198,
+     null,
+     null
+    ],
+    [
+     354,
+     1200,
+     null,
+     null
+    ]
+   ],
+   "longTasks": [],
+   "underSteps": [
+    [
+     33,
+     218
+    ],
+    [
+     74,
+     1200
+    ]
+   ],
+   "final": {
+    "url": "/companhia/estudio",
+    "dialog": "removed",
+    "y": 1200,
+    "htmlOverflow": "",
+    "centre": "img",
+    "focus": "a \"Contato\"",
+    "pushesToContact": 1,
+    "backs": 2
+   }
+  }
+ }
+}

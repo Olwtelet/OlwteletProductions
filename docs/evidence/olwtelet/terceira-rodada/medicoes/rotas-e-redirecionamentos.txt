@@ -1,0 +1,29 @@
+/about -> 308 /companhia/estudio
+/about/studio -> 308 /companhia/estudio
+/about/process -> 308 /companhia/processo
+/companhia -> 308 /companhia/estudio
+/contact -> 308 /contato
+/privacy-policy -> 308 /politica-de-privacidade
+/projects/veil -> 308 /projetos/veil
+/projects/filmes-hd-online-gratis -> 308 /projetos/filmes-hd-online-gratis
+/projects/veil?ref=x -> 308 /projetos/veil?ref=x
+/About/Studio -> 308 /companhia/estudio
+/projects/veil/veil-apresentacao.jpg -> 200 image/jpeg 0
+/projects/filmes-hd-online-gratis/d-home.jpg -> 200 image/jpeg 0
+/ -> 200 text/html; charset=utf-8 0
+/index -> 200 text/html; charset=utf-8 0
+/companhia/estudio -> 200 text/html; charset=utf-8 0
+/companhia/processo -> 200 text/html; charset=utf-8 0
+/contato -> 200 text/html; charset=utf-8 0
+/politica-de-privacidade -> 200 text/html; charset=utf-8 0
+/novidades -> 200 text/html; charset=utf-8 0
+/novidades/filmes-hd-online-gratis-no-ar -> 200 text/html; charset=utf-8 0
+/novidades/veil-em-desenvolvimento -> 200 text/html; charset=utf-8 0
+/projetos/veil -> 200 text/html; charset=utf-8 0
+/projetos/filmes-hd-online-gratis -> 200 text/html; charset=utf-8 0
+/novidades/nao-existe -> 404 text/html; charset=utf-8 0
+/projetos/Veil -> 404 text/html; charset=utf-8 0
+/Novidades -> 404 text/html; charset=utf-8 0
+/sitemap.xml -> 200 application/xml 0
+/assets/sounds/projects/veil.mp3 -> 200 audio/mpeg 0
+/assets/sounds/projects/filmes-hd-online-gratis.mp3 -> 200 audio/mpeg 0

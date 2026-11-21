@@ -1,0 +1,154 @@
+{
+ "base": "http://localhost:3000",
+ "tracks": {
+  "grid": 60.06,
+  "other": 59.05,
+  "project": 52.93,
+  "filmes": 94,
+  "veil": 84
+ },
+ "cases": {
+  "pref": {
+   "ok": true,
+   "prefAfterLoad": null,
+   "started": [
+    "other@/companhia/estudio"
+   ],
+   "active": [
+    "other"
+   ],
+   "maxTogether": 1,
+   "longestOverlapMs": 0,
+   "lowpass": []
+  },
+  "project": {
+   "ok": true,
+   "url": "/projetos/filmes-hd-online-gratis",
+   "started": [
+    "filmes@/companhia/estudio"
+   ],
+   "active": [
+    "filmes"
+   ],
+   "maxTogether": 2,
+   "longestOverlapMs": 937,
+   "lowpass": [
+    10000
+   ]
+  },
+  "rapid": {
+   "ok": true,
+   "url": "/projetos/filmes-hd-online-gratis",
+   "started": [
+    "veil@/projetos/veil",
+    "filmes@/projetos/filmes-hd-online-gratis",
+    "veil@/projetos/veil",
+    "filmes@/projetos/filmes-hd-online-gratis"
+   ],
+   "active": [
+    "filmes"
+   ],
+   "maxTogether": 2,
+   "longestOverlapMs": 1201,
+   "lowpass": []
+  },
+  "contact": {
+   "ok": true,
+   "open": {
+    "started": [],
+    "active": [
+     "filmes"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1201,
+    "lowpass": [
+     300
+    ]
+   },
+   "closed": {
+    "started": [],
+    "active": [
+     "filmes"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1201,
+    "lowpass": [
+     10000
+    ]
+   }
+  },
+  "news": {
+   "ok": true,
+   "post": {
+    "started": [
+     "veil@/novidades/veil-em-desenvolvimento"
+    ],
+    "active": [
+     "veil"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1201,
+    "lowpass": []
+   },
+   "index": {
+    "started": [
+     "other@/novidades"
+    ],
+    "active": [
+     "other"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1201,
+    "lowpass": []
+   },
+   "back": {
+    "started": [
+     "veil@/novidades/veil-em-desenvolvimento"
+    ],
+    "active": [
+     "veil"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1201,
+    "lowpass": []
+   },
+   "forward": {
+    "started": [
+     "other@/novidades"
+    ],
+    "active": [
+     "other"
+    ],
+    "maxTogether": 2,
+    "longestOverlapMs": 1213,
+    "lowpass": []
+   }
+  },
+  "slow": {
+   "ok": true,
+   "url": "/projetos/veil",
+   "lateFilmes": 0,
+   "started": [
+    "veil@/projetos/veil"
+   ],
+   "active": [
+    "veil"
+   ],
+   "maxTogether": 1,
+   "longestOverlapMs": 0,
+   "lowpass": []
+  },
+  "phone": {
+   "ok": true,
+   "started": [
+    "veil@/projetos/veil"
+   ],
+   "active": [
+    "veil"
+   ],
+   "maxTogether": 1,
+   "longestOverlapMs": 0,
+   "lowpass": []
+  }
+ }
+}

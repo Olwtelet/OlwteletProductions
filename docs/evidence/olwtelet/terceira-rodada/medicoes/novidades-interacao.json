@@ -1,0 +1,162 @@
+{
+ "base": "http://localhost:3000",
+ "cases": {
+  "header-desktop": {
+   "ok": true,
+   "links": [
+    "/",
+    "/novidades"
+   ],
+   "others": [],
+   "count": 4
+  },
+  "header-mobile": {
+   "ok": true,
+   "links": [
+    "/",
+    "/novidades"
+   ],
+   "others": [],
+   "count": 4
+  },
+  "keyboard": {
+   "ok": true,
+   "stops": [
+    {
+     "tag": "a",
+     "text": "01Filmes HD Online Grátis está no arFilm",
+     "href": "/novidades/filmes-hd-online-gratis-no-ar",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "02Veil, em desenvolvimentoVeilEm desenvo",
+     "href": "/novidades/veil-em-desenvolvimento",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "Filmes HD Online Grátis está no ar",
+     "href": "/novidades/filmes-hd-online-gratis-no-ar",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "Ler a publicação",
+     "href": "/novidades/filmes-hd-online-gratis-no-ar",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "Veil, em desenvolvimento",
+     "href": "/novidades/veil-em-desenvolvimento",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "Ler a publicação",
+     "href": "/novidades/veil-em-desenvolvimento",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "Política de privacidade",
+     "href": "/politica-de-privacidade",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "OLWTELET@OUTLOOK.COMOLWTELET@OUTLOOK.COM",
+     "href": "mailto:olwtelet@outlook.com",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "OLWTELET.VERCEL.APP",
+     "href": "https://olwtelet.vercel.app/",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "GitHub de Olwtelet",
+     "href": "https://github.com/Olwtelet",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "LinkedIn de Olwtelet",
+     "href": "https://www.linkedin.com/in/olwtelet/",
+     "visible": true
+    },
+    {
+     "tag": "a",
+     "text": "",
+     "href": "/",
+     "visible": true
+    }
+   ],
+   "opened": "/novidades/filmes-hd-online-gratis-no-ar",
+   "backReached": true,
+   "invisible": []
+  },
+  "mouse-header-button": {
+   "ok": true,
+   "url": "/novidades",
+   "ariaCurrent": "page"
+  },
+  "touch": {
+   "ok": true,
+   "target": "/novidades/filmes-hd-online-gratis-no-ar",
+   "onPost": "/novidades/filmes-hd-online-gratis-no-ar",
+   "backTo": "/novidades"
+  },
+  "reduced-motion /novidades": {
+   "ok": true,
+   "running": 0,
+   "clipped": 0,
+   "hidden": 0
+  },
+  "reduced-motion /novidades/filmes-hd-online-gratis-no-ar": {
+   "ok": true,
+   "running": 0,
+   "clipped": 0,
+   "hidden": 0
+  },
+  "nav-320": {
+   "ok": true,
+   "gaps": [
+    28,
+    29
+   ],
+   "left": 21,
+   "right": 21
+  },
+  "nav-390": {
+   "ok": true,
+   "gaps": [
+    28,
+    29
+   ],
+   "left": 56,
+   "right": 56
+  },
+  "nav-768": {
+   "ok": true,
+   "gaps": [
+    28,
+    29
+   ],
+   "left": 245,
+   "right": 245
+  },
+  "nav-1440": {
+   "ok": true,
+   "gaps": [
+    58,
+    59
+   ],
+   "left": 527,
+   "right": 527
+  }
+ }
+}
