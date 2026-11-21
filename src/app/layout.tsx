@@ -7,7 +7,7 @@ import Script from 'next/script';
 import type { ReactNode } from 'react';
 import '@/styles/globals.css';
 import CookieBanner from '@/components/chrome/CookieBanner';
-import Header, { ShortDescription } from '@/components/chrome/Header';
+import Header from '@/components/chrome/Header';
 import Nav from '@/components/chrome/Nav';
 import { TabTitle } from '@/components/chrome/TabTitle';
 import { SmoothScroll } from '@/components/providers/SmoothScroll';
@@ -83,9 +83,7 @@ export default function RootLayout({ children, contact }: { children: ReactNode;
             {children}
             <ThemeController pageThemes={pageThemes} />
             <LayoutWrapper order={1}>
-              <Header slices={settings.header.data}>
-                <ShortDescription>{BRAND.tagline}</ShortDescription>
-              </Header>
+              <Header slices={settings.header.data} />
               <Nav />
             </LayoutWrapper>
             <CookieBanner slices={settings.cookieBanner.data} />

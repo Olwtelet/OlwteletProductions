@@ -45,7 +45,10 @@ ul.NavigationWrapper {
   place-items: center center;
   position: fixed;
   transform: translateX(-50%);
-  width: fit-content;
+  /* Olwtelet: max-content, not fit-content. With left: 50% a fit-content pill may only take half the screen (195 px at
+     390 px), so the equal columns shrank below the labels and "Companhia" ran into its neighbours on phones. From
+     768 px the result is the same as before. */
+  width: max-content;
   z-index: 100;
   animation-duration: 1s;
   animation-name: ease-up;

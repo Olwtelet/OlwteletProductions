@@ -9,6 +9,8 @@ import taxonomiesJson from '@/content/taxonomies.json';
 import settingsJson from '@/content/settings.json';
 import pageThemesJson from '@/content/page-themes.json';
 import blueprintJson from '@/content/blueprint.json';
+import { NEWS_POSTS } from '@/content/novidades';
+import { newsPostPath, ROUTES } from './theme';
 
 import type { Blueprint, HomeContent, PageRecord, PageThemes, Project, Settings, Taxonomies, Theme } from './types';
 
@@ -47,8 +49,8 @@ export function getHome(): HomeContent {
 }
 
 /**
- * Non-project route record by exact route, e.g. `getPage('/about/studio')`, `getPage('/contact')`,
- * `getPage('/privacy-policy')`, `getPage('/this-page-does-not-exist')` (404 strings).
+ * Non-project route record by exact route, e.g. `getPage('/companhia/estudio')`, `getPage('/contato')`,
+ * `getPage('/politica-de-privacidade')`, `getPage('/this-page-does-not-exist')` (404 strings).
  */
 export function getPage(route: string): PageRecord | undefined {
   return pageByRoute.get(route);
@@ -67,9 +69,20 @@ export function getSettings(): Settings {
   return settingsJson as unknown as Settings;
 }
 
-/** Route → theme map (src/content/page-themes.json). */
+/** Novidades: the publication's own page, ink on a neutral light-grey paper (posts included; a post brings its project's
+ *  colours into the plate behind its cover, src/components/news). Not pure white: the white of the bottom navigation and
+ *  of the header button would vanish on it. */
+export const NEWS_THEME: Theme = { primaryColor: '#000000', secondaryColor: '#F2F2F2' };
+
+/** Route → theme map (src/content/page-themes.json), plus Novidades and every post from src/content/novidades.ts: an
+ *  exact key per page, so the transition fill takes the page's colour (a new post needs no regeneration). */
 export function getPageThemes(): PageThemes {
-  return (pageThemesJson as unknown as { map: PageThemes }).map;
+  const map: PageThemes = { ...(pageThemesJson as unknown as { map: PageThemes }).map };
+  map[ROUTES.news] = NEWS_THEME;
+  // exact keys only: an unknown or removed slug is a 404, which keeps the fallback theme of every 404 (a light theme
+  // there would draw the header in black on the dark 404 view)
+  for (const post of NEWS_POSTS) map[newsPostPath(post.slug)] = NEWS_THEME;
+  return map;
 }
 
 /** dA (initial store theme + default transition fill) and n0 (fallback) theme objects. */

@@ -8,6 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { BRAND, PROJECTS, KINDS, CATEGORIES, STATUS_LABEL, TAB_TITLE } from '../../src/content/brand.ts';
+// public page URLs (Portuguese since 2026-11-21): the same helpers the site uses, so the content can never disagree
+import { ROUTES, aboutSectionPath, projectPath } from '../../src/lib/theme.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(path.join(ROOT, 'package.json'));
@@ -177,8 +179,8 @@ async function buildProjects() {
       uid: p.uid,
       id: p.id,
       type: 'project',
-      route: `/projects/${p.uid}`,
-      url: `/projects/${p.uid}`,
+      route: projectPath(p.uid),
+      url: projectPath(p.uid),
       inSitemap: true,
       cmsOrderIndex: i++,
       first_publication_date: NOW,
@@ -341,11 +343,11 @@ async function buildAbout() {
     cols('Sobre', `A ${BRAND.name} é o espaço de criação independente de ${BRAND.creator.name}. A partir de ${BRAND.location.city}, reúne projetos próprios de software, jogos e aplicações web, com atenção à arquitetura, à interface e ao comportamento de cada experiência.`, { id: 'studio-sobre' }),
     cols('Projetos', 'O primeiro projeto publicado é Filmes HD Online Grátis, uma curadoria cinematográfica com programação de sessões ao vivo no Discord. Também está em desenvolvimento Veil, um jogo de estratégia inspirado no xadrez. A proposta é construir um catálogo autoral, projeto por projeto.', { id: 'studio-projetos' }),
     row('studio-filmes', '01', 'Filmes HD Online Grátis', 'Publicado.\n\nCuradoria cinematográfica independente com programação, textos sobre os filmes e sessões ao vivo no Discord.', {
-      link: { text: 'Ver o projeto', href: '/projects/filmes-hd-online-gratis' },
+      link: { text: 'Ver o projeto', href: projectPath('filmes-hd-online-gratis') },
       image: await imgOf(`${CASE}/d-home.jpg`, 'Filmes HD Online Grátis'),
     }),
     row('studio-veil', '02', 'Veil', 'Em desenvolvimento.\n\nJogo de estratégia para navegador inspirado no xadrez. Ainda sem versão pública.', {
-      link: { text: 'Ver a apresentação', href: '/projects/veil' },
+      link: { text: 'Ver a apresentação', href: projectPath('veil') },
       image: await imgOf('/projects/veil/veil-apresentacao.jpg', 'Veil: composição de apresentação'),
     }),
     cols('Criador', `Por trás da ${BRAND.name} está ${BRAND.creator.name}, desenvolvedor de software em ${BRAND.location.city} que assina como ${BRAND.creator.pseudonym}. Estuda ${BRAND.creator.studies} e trabalha com ${BRAND.creator.work}, com interesse em ${BRAND.creator.interests[0]}, ${BRAND.creator.interests[1]} e ${BRAND.creator.interests[2]}.`, { id: 'studio-criador' }),
@@ -377,7 +379,7 @@ async function buildAbout() {
       slice_type: 'about_where_we_are',
       slice_label: null,
     },
-    cols('Contato', `Para conversar sobre um projeto, uma parceria ou o Veil, escreva para ${BRAND.contact.email}.`, { cta: { text: 'Vamos conversar', href: '/contact' }, id: 'studio-contato' }),
+    cols('Contato', `Para conversar sobre um projeto, uma parceria ou o Veil, escreva para ${BRAND.contact.email}.`, { cta: { text: 'Vamos conversar', href: ROUTES.contact }, id: 'studio-contato' }),
   ];
 
   sectionN = 0;
@@ -402,7 +404,7 @@ async function buildAbout() {
       ['02', 'Análise', 'Quando a epifania se mostra promissora, a ideia entra em análise antes de seguir para o desenvolvimento.', 'analise', ['Epifania', 'Promissora', 'Análise']],
       ['03', 'Desenvolvimento', 'Depois da análise, a ideia é desenvolvida e se torna software, jogo ou aplicação web.', 'desenvolvimento', ['Software', 'Jogo', 'Web']],
     ]),
-    cols('Contato', `Para conversar sobre um projeto, uma parceria ou o Veil, escreva para ${BRAND.contact.email}.`, { cta: { text: 'Vamos conversar', href: '/contact' }, id: 'process-contato' }),
+    cols('Contato', `Para conversar sobre um projeto, uma parceria ou o Veil, escreva para ${BRAND.contact.email}.`, { cta: { text: 'Vamos conversar', href: ROUTES.contact }, id: 'process-contato' }),
   ];
   const record = (route, uid, slices, title, description) => ({
     route,
@@ -416,8 +418,8 @@ async function buildAbout() {
     components: [],
   });
   return [
-    record('/about/studio', 'studio', studio, 'Estúdio', `${BRAND.name}: espaço de criação independente de ${BRAND.creator.name}, em ${BRAND.location.city}. Projetos próprios de software, jogos e aplicações web.`),
-    record('/about/process', 'process', process, 'Processo', PROCESS_LEAD),
+    record(aboutSectionPath('studio'), 'studio', studio, 'Estúdio', `${BRAND.name}: espaço de criação independente de ${BRAND.creator.name}, em ${BRAND.location.city}. Projetos próprios de software, jogos e aplicações web.`),
+    record(aboutSectionPath('process'), 'process', process, 'Processo', PROCESS_LEAD),
   ];
 }
 
@@ -464,13 +466,13 @@ function buildContact() {
       { message: `Se precisar complementar alguma informação, escreva para ${BRAND.contact.email}.` },
     ],
   };
-  const doc = { id: 'contato', uid: 'contato', url: '/contact', type: 'lets_talk', tags: [], lang: 'pt-br', data };
+  const doc = { id: 'contato', uid: 'contato', url: ROUTES.contact, type: 'lets_talk', tags: [], lang: 'pt-br', data };
   return {
-    route: '/contact',
+    route: ROUTES.contact,
     kind: 'contact',
     inSitemap: true,
     httpStatus: 200,
-    seo: seo(T('Contato'), `Fale com a ${BRAND.name}: projetos e parcerias, o Veil ou outros assuntos.`, '/contact'),
+    seo: seo(T('Contato'), `Fale com a ${BRAND.name}: projetos e parcerias, o Veil ou outros assuntos.`, ROUTES.contact),
     rscDocument: { doc },
     cmsDocument: { doc },
     sections: [],
@@ -505,7 +507,7 @@ function buildPrivacy() {
         para('O site guarda no seu navegador apenas:'),
         strongPrefix('Páginas de projeto visitadas: registradas no armazenamento da sessão (sessionStorage) e apagadas quando a aba é fechada.', 'Páginas de projeto visitadas:'),
         strongPrefix('Escolha sobre cookies de análise: guardada no armazenamento local (localStorage), apenas quando a análise de tráfego está ativa.', 'Escolha sobre cookies de análise:'),
-        strongPrefix('Preferência de som: quando você liga ou desliga o som do site, a escolha fica no armazenamento local (localStorage) para as próximas visitas.', 'Preferência de som:'),
+        strongPrefix('Som: o site não guarda preferência de som. Uma escolha salva por uma versão anterior do site no armazenamento local (localStorage) é apagada na visita seguinte.', 'Som:'),
       ],
     }),
     legalSection('default', {
@@ -544,11 +546,11 @@ function buildPrivacy() {
     }),
   ];
   return {
-    route: '/privacy-policy',
+    route: ROUTES.privacy,
     kind: 'page',
     inSitemap: true,
     httpStatus: 200,
-    seo: seo(T('Política de privacidade'), `Como a ${BRAND.name} trata os dados de quem visita o site e usa o formulário de contato.`, '/privacy-policy'),
+    seo: seo(T('Política de privacidade'), `Como a ${BRAND.name} trata os dados de quem visita o site e usa o formulário de contato.`, ROUTES.privacy),
     rscDocument: null,
     cmsDocument: null,
     sections,
@@ -580,22 +582,20 @@ function buildSettings() {
   const privacy = 'SAIBA MAIS NA POLÍTICA DE PRIVACIDADE';
   const main = `ESTE SITE USA COOKIES DE ANÁLISE APENAS SE VOCÊ ACEITAR. ${privacy}.`;
   out('settings.json', {
-    $meta: { ...meta, note: 'Only header, tagline and cookieBanner are read; brand facts live in src/content/brand.ts.' },
+    $meta: { ...meta, note: 'Only header and cookieBanner are read; brand facts live in src/content/brand.ts.' },
     header: {
       data: {
         logo: img(BRAND.assets.markWhiteSvg, 782, 978, BRAND.name),
-        short_description: BRAND.tagline,
-        contact_cta_text: 'Vamos conversar',
-        contact_cta_link: { link_type: 'Web', url: `mailto:${BRAND.contact.email}` },
+        news_cta_text: 'Novidades',
+        news_cta_link: ROUTES.news,
       },
     },
-    tagline: { text: BRAND.tagline },
     cookieBanner: {
       data: {
         description: main,
         accept_text: 'Aceitar',
         decline_text: 'Recusar',
-        main_text: [{ type: 'paragraph', text: main, spans: [{ start: main.indexOf(privacy) + 'SAIBA MAIS NA '.length, end: main.indexOf(privacy) + privacy.length, type: 'hyperlink', data: { link_type: 'Document', type: 'page', uid: 'privacy-policy', url: '/privacy-policy', isBroken: false } }], direction: 'ltr' }],
+        main_text: [{ type: 'paragraph', text: main, spans: [{ start: main.indexOf(privacy) + 'SAIBA MAIS NA '.length, end: main.indexOf(privacy) + privacy.length, type: 'hyperlink', data: { link_type: 'Document', type: 'page', uid: ROUTES.privacy.slice(1), url: ROUTES.privacy, isBroken: false } }], direction: 'ltr' }],
       },
     },
   });
@@ -617,12 +617,14 @@ function buildTaxonomies() {
 function buildThemes() {
   const map = {
     '/': { primaryColor: '#FFFFFF', secondaryColor: '#000000' },
-    '/about': { primaryColor: '#FFFFFF', secondaryColor: '#202020' },
-    '/about/studio': { primaryColor: '#FFFFFF', secondaryColor: '#202020' },
-    '/about/process': { primaryColor: '#000000', secondaryColor: '#DFDFDF' },
+    [ROUTES.about]: { primaryColor: '#FFFFFF', secondaryColor: '#202020' },
+    [aboutSectionPath('studio')]: { primaryColor: '#FFFFFF', secondaryColor: '#202020' },
+    [aboutSectionPath('process')]: { primaryColor: '#000000', secondaryColor: '#DFDFDF' },
     '/[uid]': { primaryColor: '#FFFFFF', secondaryColor: '#202020' },
   };
-  for (const p of PROJECTS) map[`/projects/${p.uid}`] = { ...p.theme };
+  for (const p of PROJECTS) map[projectPath(p.uid)] = { ...p.theme };
+  // Novidades and its posts: merged at load time from src/content/novidades.ts (src/lib/content.ts getPageThemes), so a
+  // new post needs no regeneration
   out('page-themes.json', {
     $meta: meta,
     defaults: { initial: { primaryColor: '#000000', secondaryColor: '#DFDFDF' }, fallback: { primaryColor: '#FFFFFF', secondaryColor: '#202020' } },

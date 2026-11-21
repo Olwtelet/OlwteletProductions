@@ -1,20 +1,12 @@
-// Olwtelet: the visitor's sound choice. Written only when the visitor uses the Sound toggle; with no saved choice
-// (or storage unavailable: private mode, blocked site data) sound is ON. A functional preference, not tracking.
+// The sound preference of earlier versions of the site ("off" or "on", saved when a visitor used the header's sound
+// control). The control is gone and the audio is always enabled (owner's request, 2026-11-21): the saved choice is
+// erased at the first load, so it can never keep a visitor silent. Nothing is written any more.
 export const SOUND_PREF_KEY = 'olwtelet:sound';
 
-export type SoundPref = 'on' | 'off';
-
-export function readSoundPref(): SoundPref | null {
+export function clearLegacySoundPref(): void {
   try {
-    const v = localStorage.getItem(SOUND_PREF_KEY);
-    return v === 'on' || v === 'off' ? v : null;
+    window.localStorage.removeItem(SOUND_PREF_KEY);
   } catch {
-    return null;
+    // storage unavailable (private mode, blocked): there is nothing to erase
   }
-}
-
-export function writeSoundPref(on: boolean) {
-  try {
-    localStorage.setItem(SOUND_PREF_KEY, on ? 'on' : 'off');
-  } catch {}
 }

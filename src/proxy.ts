@@ -10,12 +10,13 @@ const ERROR_500_HTML = "<!DOCTYPE html><html lang=\"pt-BR\" id=\"__next_error__\
 
 /**
  * Mixed-case page URLs (owner review 2026-11-08; docs/evidence/verify/final/retest/): every route is lower-case and
- * the host is case-sensitive, so /PRIVACY-POLICY or /about/Studio are unknown URLs (404). On a case-insensitive file
+ * the host is case-sensitive, so /POLITICA-DE-PRIVACIDADE or /companhia/Estudio are unknown URLs (404). On a case-insensitive file
  * system (Windows/NTFS) `next start` would instead serve the lower-case prerendered page for the first such request and
  * then write the 404 of the revalidation into the CANONICAL route's cache entry, after which the real page answers 404.
  * The guard rewrites each segment that contains a capital letter to an unknown lower-case segment ("~" + lower-case),
  * so the request takes the route's not-found branch and never touches the canonical page's cache files.
  */
+// `projects`: the projects' MEDIA (public/projects/<uid>/…). The project pages are /projetos/<uid> and are guarded.
 const INTERNAL = /^\/(?:_next|api|assets|brand|projects|fonts|images|models|sounds)(?:\/|$)/;
 function caseGuard(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl;

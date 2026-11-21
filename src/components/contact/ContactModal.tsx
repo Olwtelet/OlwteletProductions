@@ -90,9 +90,9 @@ function keepPlaceOnBack(path: string) {
   holdUnder({ path, y: holdTarget?.y ?? Math.round(window.scrollY) });
 }
 
-/** Once the dialog is closed, what lies under X receives the clicks (the header's "Vamos conversar" sits there at every
- *  width): the second click of a double click on X reopened the contact and pushed a second /contact. Clicks on that
- *  spot are swallowed for a moment after X. */
+/** Once the dialog is closed, what lies under X receives the clicks (the header's button sits there at every width:
+ *  "Novidades" since 2026-11-21, formerly "Vamos conversar"): the second click of a double click on X opened what was
+ *  under it (a second /contact then, /novidades now). Clicks on that spot are swallowed for a moment after X. */
 function shieldSpot(el: HTMLElement | null) {
   const r = el?.getBoundingClientRect();
   if (!r) return;

@@ -177,9 +177,10 @@ const CURSOR_OFFSET = { x: 5, y: 15 };
 export function SoundInteraction() {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement | null>(null);
-  const { enabled, unlock } = useSound();
+  const { unlock } = useSound();
   const running = useAudioRunning();
-  const isMuted = !(enabled && running);
+  // the site's audio is always enabled: "muted" only while the browser still holds it back
+  const isMuted = !running;
 
   const onMove = useCallback(
     (e: MouseEvent) => {
@@ -211,7 +212,6 @@ export function SoundInteraction() {
       });
     }
   }, [visible]);
-  if (!enabled) return null;
   return (
     <div ref={ref} className={s.SoundInteractionWrapper} onClick={unlock}>
       <div className={s.SoundInteractionInner}>

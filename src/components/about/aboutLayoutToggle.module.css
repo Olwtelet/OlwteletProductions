@@ -156,7 +156,7 @@
 
 /* ================================================================ Olwtelet
  * "Estúdio | Processo" is wider than the replica's labels. Centred in the header row it reaches the right-aligned
- * "Vamos conversar" button below about 460 px (sooner when the Adobe font falls back), and logo + toggle + button do
+ * header button below about 460 px (measured with the former "Vamos conversar"; "Novidades" is shorter) (sooner when the Adobe font falls back), and logo + toggle + button do
  * not fit in one row on a phone. Below 480 px the toggle sits just under the header row (the logo ends at about 80 px),
  * above the page title. */
 @media (width < 480px) {

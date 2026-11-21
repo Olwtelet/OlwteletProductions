@@ -27,10 +27,10 @@ export const ParticleMark = forwardRef<ParticleMarkHandle, { scale?: number; mar
   // Olwtelet: sound is on by default; load + whoosh play when it is enabled and the audio is actually running (never
   // queued for later), and only once the intro has begun (elapsedTime counts from the first canvas frame, which can be
   // while the loader is still on screen)
-  const { enabled, playClip: s } = useSound();
+  const { playClip: s } = useSound();
   const running = useAudioRunning();
   const begin = useIntro((st) => st.begin);
-  const i = enabled && running && begin;
+  const i = running && begin;
   const [r, n] = useState(false);
   const d = useRef<THREE.Group>(null);
   const h = useRef<THREE.Points>(null);

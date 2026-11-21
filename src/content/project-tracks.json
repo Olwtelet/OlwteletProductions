@@ -1,0 +1,17 @@
+{
+  "$meta": {
+    "note": "Background track of each project page (src/components/providers/projectTracks.ts). Loop points in seconds, from scripts/audio/tracks.json (node scripts/audio/sync-site-tracks.mjs)."
+  },
+  "projects": {
+    "filmes-hd-online-gratis": {
+      "src": "/assets/sounds/projects/filmes-hd-online-gratis.mp3",
+      "loopStart": 2,
+      "loopEnd": 92
+    },
+    "veil": {
+      "src": "/assets/sounds/projects/veil.mp3",
+      "loopStart": 2,
+      "loopEnd": 82
+    }
+  }
+}

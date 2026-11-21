@@ -2,20 +2,20 @@
 // Persistent header — original root-layout module 38893 (`q`) + styled parts 43092, css 68494fcd / fcefe4ac.
 // docs/recon/design-system.md §4.1–4.6, docs/recon/intro-and-chrome.md §9.5–11.
 //
-// DOM (children order MEASURED): header.Wrapper.Grid.HeaderBar >
-//   div.LogoContainer [ TransitionLink "/" (isNavOrigin) > motion.div.HomeLogo[aria-label="to home"] > img,
+// DOM: header.Wrapper.Grid.HeaderBar >
+//   div.LogoContainer [ TransitionLink "/" (isNavOrigin) > motion.div.HomeLogo > Olwtelet mark,
 //                       AnimatePresence(mode wait) > div.AnimatePresenceListContainer > per client logo:
 //                       motion.div.ClientIconsWrapper [ cross svg (pathLength draw), CaseLogoContainer > link > CaseLogo > img ] ]
-//   Sound (useSoundToggle — exactly once), tagline (children ?? short_description), Timezones (dynamic, ssr:false),
-//   Let's Talk (next/link /contact + click.mp3, when store.showContactCta), div.GradientBlurBg
+//   Novidades (TransitionLink /novidades, when store.showContactCta), div.GradientBlurBg
+// Olwtelet (owner's request, 2026-11-21): the brand mark and the Novidades button only. The sound control, the short
+// description and the location/clock are gone, with their grid tracks; the audio itself keeps playing (its route logic
+// lives in SoundDirector, inside SoundProvider). Contato stays in the bottom navigation.
 // Mounted by the root layout inside <LayoutWrapper order={1}>; every widget fades in (chromeFade: 0.3 s, delay 0.4).
 //
-// Final API (kept from the foundation stub): default export `Header({ slices, children })`, named `ShortDescription`.
-import { AnimatePresence, motion, type HTMLMotionProps } from 'framer-motion';
-import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { useMemo, type ReactNode } from 'react';
-import { useSound } from '@/components/providers/SoundProvider';
+// Final API: default export `Header({ slices })`.
+import { AnimatePresence, motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
+import { useMemo } from 'react';
 import { TransitionLink } from '@/components/transition/TransitionLink';
 import { CHROME_DELAY, chromeFade, crossPath, slideUp } from '@/components/ui/motion';
 import { typography } from '@/components/ui/typography';
@@ -23,30 +23,15 @@ import { layout } from '@/components/ui/layout';
 import { cx } from '@/lib/cx';
 import { mediaUrl } from '@/lib/media';
 import { appStore, shallowEqual, useAppStore, type AppState, type HeaderLogo } from '@/lib/store';
-import { ROUTES } from '@/lib/theme';
+import { isUnder, ROUTES } from '@/lib/theme';
 import type { HeaderData } from '@/lib/types';
 import { OlwteletMark } from '@/components/brand/OlwteletMark';
 import { BRAND } from '@/content/brand';
-import Sound from './Sound';
 import s from './header.module.css';
 
 export interface HeaderProps {
-  /** header doc data (settings.header.data): logo, short_description, contact_cta_text, contact_cta_link */
+  /** header doc data (settings.header.data): logo, news_cta_text, news_cta_link */
   slices: HeaderData;
-  /** the tagline element (<ShortDescription>…</ShortDescription>), rendered instead of slices.short_description */
-  children?: ReactNode;
-}
-
-/** chunk 3764, loaded on the client only (original `next/dynamic(..., { ssr: false })`). */
-const Timezones = dynamic(() => import('./Timezones'), { ssr: false });
-
-/** `motion.p.Header_ShortDescription + MonoDetail`; the root layout spreads no props, so the chrome fade is the default. */
-export function ShortDescription({ children, className, ...rest }: HTMLMotionProps<'p'>) {
-  return (
-    <motion.p {...chromeFade} className={cx(s.ShortDescription, typography.MonoDetail, className)} {...rest}>
-      {children}
-    </motion.p>
-  );
 }
 
 /** module 38893 `K`: 43×44 "×", each path draws pathLength 0→1 (delay 0.4 + 0.5 − 0.05 + 0.3·i, 0.3 s, ease xQ). */
@@ -98,10 +83,12 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') {
   (window as unknown as { __chromeDebug?: unknown }).__chromeDebug = { appStore };
 }
 
-export default function Header({ slices, children }: HeaderProps) {
-  const { playClip } = useSound();
+export default function Header({ slices }: HeaderProps) {
   const logos = useAppStore(selectLogos, (a, b) => a.length === b.length && a.every((l, i) => shallowEqual(l, b[i])));
-  const showContactCta = useAppStore((st) => st.showContactCta);
+  // the flag keeps its original name: the mobile filter overlay hides the button to take its spot (Filters.tsx)
+  const showCta = useAppStore((st) => st.showContactCta);
+  const pathname = usePathname() || '/';
+  const onNews = isUnder(pathname, ROUTES.news);
 
   return (
     <header className={cx('page-width relative grid-layout', layout.Wrapper, layout.Grid, s.HeaderBar)}>
@@ -123,19 +110,12 @@ export default function Header({ slices, children }: HeaderProps) {
           </div>
         </AnimatePresence>
       </div>
-      <Sound />
-      {children ?? <ShortDescription>{slices.short_description}</ShortDescription>}
-      <Timezones />
-      {showContactCta && (
-        <motion.div className={cx(s.ContactCta, typography.LargeButtonUi)} {...chromeFade}>
-          <Link
-            href={ROUTES.contact}
-            onClick={() => {
-              void playClip('click');
-            }}
-          >
-            {slices.contact_cta_text}
-          </Link>
+      {showCta && (
+        <motion.div className={cx(s.NewsCta, onNews && s.NewsCtaCurrent, typography.LargeButtonUi)} {...chromeFade}>
+          {/* a page, like the nav's page items: the transition, its fill and the click sound (TransitionLink) */}
+          <TransitionLink href={slices.news_cta_link} aria-current={pathname === ROUTES.news ? 'page' : onNews ? 'true' : undefined}>
+            {slices.news_cta_text}
+          </TransitionLink>
         </motion.div>
       )}
       <div className={s.GradientBlurBg} />

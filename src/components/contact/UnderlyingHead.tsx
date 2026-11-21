@@ -19,6 +19,7 @@
 // frames before that unmount.)
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { ROUTES } from '@/lib/theme';
 
 type HeadItem = { tag: 'title'; text: string } | { tag: 'meta' | 'link'; props: Record<string, string> };
 
@@ -61,14 +62,14 @@ function readHead(): HeadItem[] {
 
 function initialItems(): HeadItem[] {
   if (typeof document === 'undefined') return [];
-  if (window.location.pathname !== '/contact' || lastSnapshot === null) lastSnapshot = readHead();
+  if (window.location.pathname !== ROUTES.contact || lastSnapshot === null) lastSnapshot = readHead();
   return lastSnapshot;
 }
 
 export function UnderlyingHead() {
   const pathname = usePathname();
   const [items] = useState(initialItems);
-  if (pathname !== '/contact') return null;
+  if (pathname !== ROUTES.contact) return null;
   return (
     <>
       {items.map((it, i) =>

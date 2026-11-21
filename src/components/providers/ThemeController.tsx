@@ -10,14 +10,14 @@
 //  5. theme = pageThemes[to ?? pathname] || pageThemes[template] || #FFFFFF/#202020   (⇒ changes ON CLICK)
 //  6. isTransitioning false → transition = null
 //  7. isWorkGridRender = pathname === "/"
-//  8. header client logo cleared when leaving /projects/* (or when a transition starts from a project)
-//  9. SFX: target includes /projects → riser.mp3; target "/" → swipe.mp3
+//  8. header client logo cleared when leaving /projetos/* (or when a transition starts from a project)
+//  9. SFX: target under /projetos → riser.mp3; target "/" → swipe.mp3
 import { animate, useMotionValue } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { lerpHex } from '@/lib/color';
 import { appStore, shallowEqual, useAppStore } from '@/lib/store';
-import { resolveTheme, ROUTES, transitionVariantsFor } from '@/lib/theme';
+import { isUnder, resolveTheme, ROUTES, transitionVariantsFor } from '@/lib/theme';
 import type { PageThemes } from '@/lib/types';
 import { useOptionalSound } from './SoundProvider';
 
@@ -84,14 +84,14 @@ export function ThemeController({ pageThemes }: { pageThemes: PageThemes }) {
 
   // 8. header client logo
   useEffect(() => {
-    const fromProject = !!transition && transition.from.includes(ROUTES.projects);
-    if (!pathname.includes(ROUTES.projects) || fromProject) appStore.set({ headerLogo: null, headerLogos: [] });
+    const fromProject = !!transition && isUnder(transition.from, ROUTES.projects);
+    if (!isUnder(pathname, ROUTES.projects) || fromProject) appStore.set({ headerLogo: null, headerLogos: [] });
   }, [pathname, transition]);
 
   // 9. transition sounds
   useEffect(() => {
     if (transition && transition.to !== pathname && playClip) {
-      if (transition.to.includes(ROUTES.projects)) void playClip('riser');
+      if (isUnder(transition.to, ROUTES.projects)) void playClip('riser');
       if (transition.to === ROUTES.home) void playClip('swipe');
     }
   }, [transition, playClip, pathname]);

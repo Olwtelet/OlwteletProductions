@@ -19,6 +19,7 @@
 // effects at the end of the commit task, before the browser can render — the original's order. Nothing is rendered.
 import { usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState } from 'react';
+import { projectUidFromPath, ROUTES } from '@/lib/theme';
 
 /**
  * React-managed CSS chunks of the original's routes (SSR `<link rel="stylesheet">` of each route, MEASURED 2026-11-07),
@@ -28,9 +29,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
  */
 export function originalRouteCss(pathname: string): readonly string[] {
   if (pathname === '/' || pathname === '/index') return ['home'];
-  if (pathname === '/contact') return ['contact'];
-  if (/^\/projects\/[^/]+\/?$/.test(pathname)) return ['shared', 'project'];
-  // /about/*, legal and other [uid] pages
+  if (pathname === ROUTES.contact) return ['contact'];
+  if (projectUidFromPath(pathname)) return ['shared', 'project'];
+  // /companhia/*, /novidades/*, legal and other [uid] pages
   return ['shared', 'content'];
 }
 

@@ -19,6 +19,7 @@ import { introStore, pickIntroFrames, useIntro } from './introStore';
 import { useTransitionNavigate } from '@/components/transition/usePageTransition';
 import { cx } from '@/lib/cx';
 import { appStore, setHomeView, useAppStore } from '@/lib/store';
+import { projectPath } from '@/lib/theme';
 import { useMediaQueries } from '@/lib/useMediaQueries';
 import { CAMERA_Z } from './engine/env';
 import type { GridTile } from './engine/grid';
@@ -210,7 +211,7 @@ export function WorkGridCanvas({ data }: { data: WorkGridData }) {
   const onProjectClick = useCallback(
     (e: string) => {
       setIsForceFlat(true);
-      navigate(`/projects/${e}`);
+      navigate(projectPath(e));
     },
     [navigate],
   );

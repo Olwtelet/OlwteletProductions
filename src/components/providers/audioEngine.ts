@@ -1,14 +1,20 @@
 // Web Audio engine — port of the original AudioProvider class (chunk app/layout module 68262) and the clip
 // table (module 32682). See docs/recon/intro-and-chrome.md §9.
 //
-// Graph per playClip():  src → lowpass(10 kHz) → dry(1) → master ;  lowpass → convolver(2 s noise) → wet(0) → master
+// Effects (playClip):  src → lowpass(10 kHz) → dry(1) → master ;  lowpass → convolver(2 s noise) → wet(0) → master
 // The per-clip `gain` node (clip volume) is created but NEVER connected (original quirk ⇒ every clip plays at
 // unity gain). Set APPLY_CLIP_VOLUMES = true to apply the designers' intended volumes instead.
+//
+// Background loops (startLoop, used by SoundDirector): src → lowpass → fade → dry → master ; fade → convolver → wet →
+// master. `fade` is the loop's own envelope: every start, stop and crossfade is scheduled on it with AudioParam
+// automation on the audio clock (it keeps time in a hidden tab, has no zipper noise, and a fade scheduled while the
+// context is suspended plays out after the resume). The loops keep unity gain, as before, so the original tracks keep
+// their loudness; the project compositions were mastered to the same loudness (scripts/audio).
 //
 // Olwtelet: ONE engine per document (`audioEngine` below), so remounts or route changes can never create a second
 // AudioContext. The provider creates the context at mount; under the browsers' autoplay policy it may start
 // "suspended", and unlock() resumes it from the first real user activation (any click, tap or key, see
-// SoundProvider). The master gain starts at 0 and the provider fades it in when sound is enabled.
+// SoundProvider). The master gain starts at 0 and the provider fades it in.
 import gsap from 'gsap';
 
 export type ClipName = 'click' | 'grid' | 'load' | 'other' | 'project' | 'riser' | 'swipe' | 'whoosh';
@@ -34,6 +40,20 @@ export const CLIPS: Record<ClipName, ClipDef> = {
 /** false = original behaviour (dangling per-clip gain ⇒ unity gain). */
 export const APPLY_CLIP_VOLUMES = false;
 
+/**
+ * A background loop. `loopStart`/`loopEnd` (seconds) mark one period inside the file: the composed tracks carry a
+ * margin of audio before and after it, so the loop is seamless whatever delay the MP3 encoder or decoder adds.
+ * `modulation`: 'original' = the drag/wheel playback-rate and scroll-reverb play of the original site (grid, other,
+ * project); 'none' = the composition plays as written (a rate change would shift its pitch and tempo).
+ */
+export interface LoopDef {
+  id: string;
+  src: string;
+  loopStart?: number;
+  loopEnd?: number;
+  modulation: 'original' | 'none';
+}
+
 export interface ClipNodes {
   source: AudioBufferSourceNode;
   gain: GainNode;
@@ -43,18 +63,42 @@ export interface ClipNodes {
   dryGain: GainNode;
 }
 
-interface LoadedClip {
-  name: ClipName;
-  volume: number;
-  buffer: AudioBuffer;
+/** A playing background loop (SoundDirector owns them). */
+export interface LoopHandle extends ClipNodes {
+  def: LoopDef;
+  /** the loop's envelope (0 → 1 fade in, → 0 fade out) */
+  fade: GainNode;
+  /** set once a fade-out is scheduled; the source stops when it ends */
+  stopping: boolean;
+}
+
+interface Source {
+  name: string;
+  src: string;
+}
+
+/**
+ * Schedule an equal-power ramp (sin/cos quarter wave, so a crossfade keeps the sum's loudness steady) from `from` to
+ * `to` as short linear segments. Not setValueCurveAtTime: it throws when another event overlaps its range, which is
+ * exactly a fade-out cutting into a fade-in when the visitor switches pages quickly; linear ramps chain and cancel
+ * without that restriction.
+ */
+function powerRamp(p: AudioParam, from: number, to: number, start: number, dur: number, segments = 12) {
+  p.setValueAtTime(from, start);
+  for (let i = 1; i <= segments; i++) {
+    const t = i / segments;
+    const v = to > from ? from + (to - from) * Math.sin((t * Math.PI) / 2) : to + (from - to) * Math.cos((t * Math.PI) / 2);
+    p.linearRampToValueAtTime(v, start + dur * t);
+  }
 }
 
 export class AudioEngine {
   context: AudioContext | null = null;
   gain: GainNode | null = null;
-  private clips: LoadedClip[] = [];
-  private bytes = new Map<ClipName, Promise<ArrayBuffer | null>>();
-  private decoding = new Map<ClipName, Promise<LoadedClip | null>>();
+  private decoded = new Map<string, AudioBuffer>();
+  private bytes = new Map<string, Promise<ArrayBuffer | null>>();
+  private decoding = new Map<string, Promise<AudioBuffer | null>>();
+  private reverbBuffer: AudioBuffer | null = null;
   /** mute state requested before the context existed (applied immediately at init) */
   desiredMuted = true;
   /** true once the context has been running at least once (never cleared: a later iOS "interrupted" keeps loops) */
@@ -129,7 +173,7 @@ export class AudioEngine {
   }
 
   /** Fetch the bytes (no decoding — no AudioContext needed). */
-  prefetch(def: ClipDef): Promise<ArrayBuffer | null> {
+  prefetch(def: Source): Promise<ArrayBuffer | null> {
     let p = this.bytes.get(def.name);
     if (!p) {
       p = fetch(def.src)
@@ -149,39 +193,46 @@ export class AudioEngine {
     return p;
   }
 
-  private getClip(name: ClipName) {
-    return this.clips.find((c) => c.name === name);
-  }
-
-  async loadClip(def: ClipDef): Promise<LoadedClip | null> {
-    const have = this.getClip(def.name);
-    if (have) return have;
+  /** Fetch (if needed) and decode; the decoded buffer is kept until release(). */
+  loadBuffer(def: Source): Promise<AudioBuffer | null> {
+    const have = this.decoded.get(def.name);
+    if (have) return Promise.resolve(have);
     let p = this.decoding.get(def.name);
     if (!p) {
       p = (async () => {
-        const ab = await this.prefetch(def);
-        if (!ab || !this.context) return null;
+        // the whole body in the try: a failed download is forgotten too (finally), so the next request fetches again
+        // instead of getting the same null for the rest of the visit (the first await always yields, so the set below
+        // runs before this finally)
         try {
-          // decodeAudioData detaches the buffer: decode a copy so a later retry still works
+          const ab = await this.prefetch(def);
+          if (!ab || !this.context) return null;
+          // decodeAudioData detaches the buffer: decode a copy so a later retry (or a release + reload) still works
           const buffer = await this.context.decodeAudioData(ab.slice(0));
-          const clip = { name: def.name, volume: def.volume, buffer };
-          this.clips.push(clip);
-          return clip;
+          this.decoded.set(def.name, buffer);
+          return buffer;
         } catch (e) {
           console.warn('error decoding clip', def.name, e);
           return null;
+        } finally {
+          this.decoding.delete(def.name);
         }
       })();
       this.decoding.set(def.name, p);
     }
-    const r = await p;
-    if (!r) this.decoding.delete(def.name);
-    return r;
+    return p;
   }
 
-  /** Decode every already-fetched clip (called right after init). */
+  /** Free a decoded buffer (a composed track takes ~30 MB decoded); the compressed bytes stay for a quick re-decode. */
+  release(name: string) {
+    this.decoded.delete(name);
+  }
+
+  /** Decode every already-fetched effect clip (called right after init). */
   decodeAll() {
-    for (const name of this.bytes.keys()) void this.loadClip(CLIPS[name]);
+    for (const name of this.bytes.keys()) {
+      const def = (CLIPS as Record<string, ClipDef | undefined>)[name];
+      if (def && def.type === 'effect') void this.loadBuffer(def);
+    }
   }
 
   /** an effect started on a suspended context would be queued and play together with the others at unlock */
@@ -189,17 +240,11 @@ export class AudioEngine {
     return def.type !== 'effect' || this.isRunning() || this.resuming;
   }
 
-  async playClip(def: ClipDef): Promise<ClipNodes | null> {
-    if (!this.context || !this.gain) return null; // original logs an error here; no context ⇒ nothing audible anyway
-    if (!this.effectAllowed(def)) return null;
-    const clip = this.getClip(def.name) ?? (await this.loadClip(def));
-    if (!clip || !this.context || !this.gain) return null;
-    if (!this.effectAllowed(def)) return null;
-    const ctx = this.context;
+  private graph(ctx: AudioContext, buffer: AudioBuffer, volume: number) {
     const source = ctx.createBufferSource();
-    source.buffer = clip.buffer;
+    source.buffer = buffer;
     const gain = ctx.createGain();
-    gain.gain.value = clip.volume;
+    gain.gain.value = volume;
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = 1e4;
@@ -209,6 +254,18 @@ export class AudioEngine {
     const dryGain = ctx.createGain();
     wetGain.gain.value = 0;
     dryGain.gain.value = 1;
+    return { source, gain, filter, reverb, wetGain, dryGain };
+  }
+
+  /** Effects (click, riser, swipe, whoosh, load): played once, original graph. */
+  async playClip(def: ClipDef): Promise<ClipNodes | null> {
+    if (!this.context || !this.gain) return null; // original logs an error here; no context ⇒ nothing audible anyway
+    if (!this.effectAllowed(def)) return null;
+    const buffer = await this.loadBuffer(def);
+    if (!buffer || !this.context || !this.gain) return null;
+    if (!this.effectAllowed(def)) return null;
+    const nodes = this.graph(this.context, buffer, def.volume);
+    const { source, gain, filter, reverb, wetGain, dryGain } = nodes;
     source.connect(filter);
     if (APPLY_CLIP_VOLUMES) {
       filter.connect(gain);
@@ -221,10 +278,80 @@ export class AudioEngine {
     reverb.connect(wetGain);
     wetGain.connect(this.gain);
     source.start();
-    return { source, gain, filter, reverb, wetGain, dryGain };
+    return nodes;
   }
 
+  /**
+   * Start a background loop silent and fade it in over `fadeIn` seconds (equal power). Composed tracks start at their
+   * loop start (the margin before it is only there for the codec) and loop between loopStart and loopEnd.
+   */
+  startLoop(def: LoopDef, buffer: AudioBuffer, fadeIn: number, lowpassHz = 1e4): LoopHandle | null {
+    const ctx = this.context;
+    if (!ctx || !this.gain) return null;
+    const nodes = this.graph(ctx, buffer, 1);
+    const fade = ctx.createGain();
+    const now = ctx.currentTime;
+    fade.gain.value = 0;
+    powerRamp(fade.gain, 0, 1, now, Math.max(0.05, fadeIn));
+    nodes.filter.frequency.value = lowpassHz;
+    nodes.source.loop = true;
+    const hasPoints = def.loopStart !== undefined && def.loopEnd !== undefined && def.loopEnd > def.loopStart && def.loopEnd <= buffer.duration;
+    if (hasPoints) {
+      nodes.source.loopStart = def.loopStart!;
+      nodes.source.loopEnd = def.loopEnd!;
+    }
+    nodes.source.connect(nodes.filter);
+    nodes.filter.connect(fade);
+    fade.connect(nodes.dryGain);
+    nodes.dryGain.connect(this.gain);
+    fade.connect(nodes.reverb);
+    nodes.reverb.connect(nodes.wetGain);
+    nodes.wetGain.connect(this.gain);
+    nodes.source.start(now, hasPoints ? def.loopStart : 0);
+    const handle: LoopHandle = { ...nodes, def, fade, stopping: false };
+    nodes.source.addEventListener('ended', () => this.disconnect(handle), { once: true });
+    return handle;
+  }
+
+  /** Fade a loop out over `seconds` (equal power, from its current level) and stop it at the end. */
+  stopLoop(h: LoopHandle, seconds: number) {
+    const ctx = this.context;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const p = h.fade.gain;
+    // the level reached right now (also halfway through a fade-in), read before the pending ramps are cancelled
+    const from = Math.max(0, Math.min(1, p.value));
+    p.cancelScheduledValues(now);
+    const d = Math.max(0.02, seconds);
+    powerRamp(p, from, 0, now, d);
+    h.stopping = true;
+    try {
+      h.source.stop(now + d + 0.02);
+    } catch {}
+  }
+
+  private disconnect(h: LoopHandle) {
+    for (const n of [h.source, h.filter, h.fade, h.dryGain, h.reverb, h.wetGain]) {
+      try {
+        n.disconnect();
+      } catch {}
+    }
+  }
+
+  /** Move a loop's low-pass to `hz` over `seconds` (the contact modal's 300 Hz, back to 10 kHz). */
+  rampLowpass(h: LoopHandle, hz: number, seconds: number) {
+    const ctx = this.context;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const f = h.filter.frequency;
+    f.cancelScheduledValues(now);
+    f.setValueAtTime(Math.max(20, f.value), now);
+    f.exponentialRampToValueAtTime(hz, now + Math.max(0.02, seconds));
+  }
+
+  /** One 2 s noise impulse response, shared by every graph (the original built one per clip). */
   private makeReverbBuffer(seconds: number): AudioBuffer {
+    if (this.reverbBuffer) return this.reverbBuffer;
     const ctx = this.context!;
     const rate = ctx.sampleRate;
     const len = rate * seconds;
@@ -235,9 +362,14 @@ export class AudioEngine {
       l[i] = (2 * Math.random() - 1) * Math.pow(1 - i / len, 2);
       r[i] = (2 * Math.random() - 1) * Math.pow(1 - i / len, 2);
     }
+    this.reverbBuffer = buf;
     return buf;
   }
 }
 
-/** The single engine of the document (shared by every SoundProvider render; init() is idempotent and SSR-safe). */
-export const audioEngine = new AudioEngine();
+/**
+ * The single engine of the document (shared by every SoundProvider render; init() is idempotent and SSR-safe). Kept on
+ * globalThis so a development hot reload of this module never creates a second AudioContext.
+ */
+const g = globalThis as typeof globalThis & { __olwAudioEngine?: AudioEngine };
+export const audioEngine: AudioEngine = g.__olwAudioEngine ?? (g.__olwAudioEngine = new AudioEngine());

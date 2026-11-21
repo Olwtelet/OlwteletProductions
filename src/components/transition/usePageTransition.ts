@@ -35,7 +35,7 @@ export interface TransitionNavigateOptions {
 
 /**
  * Programmatic navigation through the page-transition layer (e.g. a work-grid tile click).
- *   const navigate = useTransitionNavigate();  navigate(`/projects/${uid}`);
+ *   const navigate = useTransitionNavigate();  navigate(`/projetos/${uid}`);
  */
 export function useTransitionNavigate() {
   const { handlePageTransition } = usePageTransition();

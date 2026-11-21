@@ -4,6 +4,7 @@
 import { Fragment, type ElementType, type ReactNode } from 'react';
 import { mediaUrl } from '../media';
 import type { PrismicLink, RichTextField, RTBlock, RTSpan } from '../types';
+import { aboutSectionPath, projectPath, ROUTES } from '@/lib/theme';
 
 export type RTNodeType =
   | 'heading1' | 'heading2' | 'heading3' | 'heading4' | 'heading5' | 'heading6'
@@ -55,11 +56,12 @@ export function defaultLinkResolver(link: PrismicLink): string | null {
   if (link.link_type === 'Document' && link.uid) {
     switch (link.type) {
       case 'project':
-        return `/projects/${link.uid}`;
+        return projectPath(link.uid);
       case 'about_page':
-        return `/about/${link.uid}`;
+        // the about documents keep their internal uid (studio, process); the URL is the Companhia section's
+        return link.uid === 'studio' || link.uid === 'process' ? aboutSectionPath(link.uid) : `${ROUTES.about}/${link.uid}`;
       case 'contact':
-        return '/contact';
+        return ROUTES.contact;
       case 'page':
         return `/${link.uid}`;
       default:

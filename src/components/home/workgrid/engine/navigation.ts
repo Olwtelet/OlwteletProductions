@@ -70,7 +70,7 @@ export class InputListener {
     // Olwtelet: the grid stays mounted under the contact modal; keys typed in the open dialog (Tab, Enter on its
     // buttons, arrows in its fields) are the dialog's, not the grid's (Enter used to open a project behind the modal)
     if (document.querySelector('dialog[open]')) return;
-    // Enter / Space on a link or button belong to that control ("Vamos conversar", the nav pills…): the grid would also
+    // Enter / Space on a link or button belong to that control (the header's "Novidades", the nav pills…): the grid would also
     // take them as a click on its focused tile and open a project a moment later. The grid's Enter acts only when the
     // page itself has the focus (body or the canvas).
     const t = e.target as Element | null;

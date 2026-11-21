@@ -24,6 +24,7 @@ import s from './aboutLayoutToggle.module.css';
 // Evaluates the About route's slice modules with this layout module, as the original's webpack page entry does at boot
 // (reg-about-toggle-timing; see routeModules.ts).
 import './routeModules';
+import { aboutSectionPath } from '@/lib/theme';
 
 export interface ToggleOption {
   label: string;
@@ -33,8 +34,8 @@ export interface ToggleOption {
 
 /** `_` in module 36736 — module-level constant, compared by identity in the Toggle. */
 export const ABOUT_TOGGLE_OPTIONS: ToggleOption[] = [
-  { label: 'Estúdio', id: 'studio', href: '/about/studio' },
-  { label: 'Processo', id: 'process', href: '/about/process' },
+  { label: 'Estúdio', id: 'studio', href: aboutSectionPath('studio') },
+  { label: 'Processo', id: 'process', href: aboutSectionPath('process') },
 ];
 
 function ToggleOptionItem({ isActive, option, onClick }: { isActive: boolean; option: ToggleOption; onClick: (o: ToggleOption) => void }) {

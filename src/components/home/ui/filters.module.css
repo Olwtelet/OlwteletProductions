@@ -265,8 +265,8 @@
 }
 
 /* ================================================================ Olwtelet
- * Below 1024 px "Filtrar" is centred in the header row and "Vamos conversar" is right-aligned. That label is longer
- * than the replica's, and wider still if the Adobe font falls back to sans-serif, so under 384 px the two pills would
+ * Below 1024 px "Filtrar" is centred in the header row and the header button is right-aligned. Its former label,
+ * "Vamos conversar", was longer than the replica's (since 2026-11-21 it reads "Novidades", shorter: the rule stays safe), and wider still if the Adobe font falls back to sans-serif, so under 384 px the two pills would
  * touch or overlap. There the button moves left by (192 px - half the width), which keeps at least 8 px between them
  * (12 px with the fallback font, 20 px with ballinger-mono). The open overlay ("Fechar") keeps its place: the CTA is
  * hidden then. */

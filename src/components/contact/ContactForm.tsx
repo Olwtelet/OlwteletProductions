@@ -225,11 +225,11 @@ function StepOne({ data, onNavigate, step }: { data: ContactDocumentData; onNavi
           />
         </div>
         {/* Olwtelet: on phones the link follows the cards (contact.module.css), so it never covers the last one */}
-        <Link className={styles.PrivacyLinkInline} href="/privacy-policy" tabIndex={tabIndex}>
+        <Link className={styles.PrivacyLinkInline} href={ROUTES.privacy} tabIndex={tabIndex}>
           <p>Política de privacidade</p>
         </Link>
       </div>
-      <Link href="/privacy-policy">
+      <Link href={ROUTES.privacy}>
         <p>Política de privacidade</p>
       </Link>
     </div>

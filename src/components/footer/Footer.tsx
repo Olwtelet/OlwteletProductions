@@ -13,6 +13,7 @@ import { OlwteletMark } from '@/components/brand/OlwteletMark';
 import { layout } from '@/components/ui/layout';
 import { BRAND } from '@/content/brand';
 import { cx } from '@/lib/cx';
+import { ROUTES } from '@/lib/theme';
 import FooterMainImage from './FooterMainImage';
 import type { FooterImageItem } from './FooterRandomImage';
 import s from './footer.module.css';
@@ -61,7 +62,7 @@ export default function Footer() {
               <OlwteletMark title={null} />
             </div>
             <div className={s.CustomLinksWrapper}>
-              <Link href="/privacy-policy" className={s.CustomLink}>
+              <Link href={ROUTES.privacy} className={s.CustomLink}>
                 Política de privacidade
               </Link>
             </div>

@@ -1,20 +1,67 @@
 // Route constants + per-route theme resolution (FROM-CODE modules 72175, 96383, 90322, 84866, 25655, 96026).
 import type { PageThemes, Theme } from './types';
 
-/** Module 72175 `oI` */
+/**
+ * Module 72175 `oI`. Olwtelet (owner's request, 2026-11-21): the public page URLs are Portuguese. The old English URLs
+ * answer a permanent redirect (next.config.ts). Internal ids, API routes and media paths keep their names: media of
+ * the projects stay under /projects/<uid>/… (public/projects), the API under /api.
+ */
 export const ROUTES = {
   home: '/',
-  contact: '/contact',
-  projects: '/projects',
-  about: '/about',
+  contact: '/contato',
+  projects: '/projetos',
+  about: '/companhia',
+  news: '/novidades',
+  privacy: '/politica-de-privacidade',
 } as const;
 
 /** Module 72175 `VI` (order matters for `toTemplate`) */
 export const ROUTE_TEMPLATES = {
   page: '/[uid]',
-  project: '/projects/[uid]',
-  aboutSection: '/about/[uid]',
+  project: '/projetos/[uid]',
+  aboutSection: '/companhia/[uid]',
+  newsPost: '/novidades/[slug]',
 } as const;
+
+/**
+ * The Companhia sections: public URL segment → internal id (the id of the content record, of the Estúdio/Processo
+ * toggle and of the page-specific code; it predates the Portuguese URLs and stays).
+ */
+export const ABOUT_SECTIONS = { estudio: 'studio', processo: 'process' } as const;
+export type AboutSectionSlug = keyof typeof ABOUT_SECTIONS;
+export type AboutSectionId = (typeof ABOUT_SECTIONS)[AboutSectionSlug];
+/** public URL of a Companhia section by its internal id ('studio' → /companhia/estudio) */
+export function aboutSectionPath(id: AboutSectionId): string {
+  const slug = (Object.keys(ABOUT_SECTIONS) as AboutSectionSlug[]).find((k) => ABOUT_SECTIONS[k] === id)!;
+  return `${ROUTES.about}/${slug}`;
+}
+/** public URL of a project page */
+export function projectPath(uid: string): string {
+  return `${ROUTES.projects}/${uid}`;
+}
+/** public URL of a Novidades post */
+export function newsPostPath(slug: string): string {
+  return `${ROUTES.news}/${slug}`;
+}
+
+/** the path's segments, without query, hash or trailing slash ("/projetos/veil?x" → ["projetos", "veil"]) */
+export function pathSegments(href: string): string[] {
+  return href.split(/[?#]/)[0].split('/').filter(Boolean);
+}
+/**
+ * True when `href` is `base` or lies under it, compared by whole segments: "/novidades/projetos-novos" is not under
+ * "/projetos" (a substring test would say it is).
+ */
+export function isUnder(href: string, base: string): boolean {
+  const b = pathSegments(base);
+  const p = pathSegments(href);
+  return b.length > 0 && p.length >= b.length && b.every((s, i) => s === p[i]);
+}
+/** the project uid of a project page path ("/projetos/veil" → "veil"), else null */
+export function projectUidFromPath(href: string): string | null {
+  const p = pathSegments(href);
+  return p.length === 2 && `/${p[0]}` === ROUTES.projects ? p[1] : null;
+}
 
 /** Module 72175 `EF` */
 export const API_ROUTES = { contact: '/api/contact' } as const;
@@ -43,7 +90,8 @@ export function toTemplate(href: string): string | null {
   for (const tpl of Object.values(ROUTE_TEMPLATES).filter((e) => e.split('/').length === parts.length)) {
     const tp = tpl.split('/');
     for (let i = 0; i < tp.length; i++) {
-      if (tp[i] !== '[uid]' && tp[i] !== parts[i]) break;
+      // any dynamic segment ([uid], [slug]) matches
+      if (!/^\[[a-z]+\]$/.test(tp[i]) && tp[i] !== parts[i]) break;
       else if (i === tp.length - 1) return tpl;
     }
   }
@@ -52,7 +100,7 @@ export function toTemplate(href: string): string | null {
 
 /** Module 96383 `Z5` */
 export function fillTemplate(template: string, uid: string): string {
-  return template.replace('[uid]', uid);
+  return template.replace(/\[[a-z]+\]/, uid);
 }
 
 /**
@@ -88,10 +136,10 @@ export function transitionVariantsFor(href: string): { enterVariant: TransitionV
     : { enterVariant: TRANSITION_VARIANT.ADD_LAYER_ENTER, exitVariant: TRANSITION_VARIANT.ADD_LAYER_EXIT };
 }
 
-/** Nav indicator index (module 96026): 0 for "/" and /projects/*, 1 for /about/*, 2 for /contact, else null. */
+/** Nav indicator index (module 96026): 0 for "/" and /projetos/*, 1 for /companhia/*, 2 for /contato, else null. */
 export function navIndexFor(path: string): 0 | 1 | 2 | null {
-  if (path === ROUTES.home || path.includes(ROUTES.projects)) return 0;
-  if (path.includes(ROUTES.about)) return 1;
+  if (path === ROUTES.home || isUnder(path, ROUTES.projects)) return 0;
+  if (isUnder(path, ROUTES.about)) return 1;
   if (path === ROUTES.contact) return 2;
   return null;
 }

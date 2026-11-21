@@ -193,9 +193,9 @@ export interface Taxonomies {
 
 export interface HeaderData {
   logo: PrismicImage;
-  short_description: string;
-  contact_cta_text: string;
-  contact_cta_link: PrismicLink;
+  /** the header button: "Novidades" → /novidades */
+  news_cta_text: string;
+  news_cta_link: string;
 }
 export interface CookieBannerData {
   description: string;
@@ -204,10 +204,9 @@ export interface CookieBannerData {
   main_text: RTBlock[];
 }
 
-/** src/content/settings.json: the header CTA, the tagline and the cookie banner copy (brand facts: brand.ts). */
+/** src/content/settings.json: the header button and the cookie banner copy (brand facts: brand.ts). */
 export interface Settings {
   header: { data: HeaderData; [k: string]: unknown };
-  tagline: { text: string; [k: string]: unknown };
   cookieBanner: { data: CookieBannerData; [k: string]: unknown };
   [k: string]: unknown;
 }

@@ -4,13 +4,16 @@
 import type { MetadataRoute } from 'next';
 import { PROJECTS, configuredOrigin } from '@/content/brand';
 import { getPages } from '@/lib/content';
+import { NEWS_POSTS } from '@/content/novidades';
+import { newsPostPath, projectPath, ROUTES } from '@/lib/theme';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = configuredOrigin();
   if (!origin) return [];
   const pages = getPages()
-    .filter((p) => p.inSitemap && p.route !== '/contact')
+    .filter((p) => p.inSitemap && p.route !== ROUTES.contact)
     .map((p) => p.route);
-  const routes = ['/', ...PROJECTS.map((p) => `/projects/${p.uid}`), ...pages, '/contact'];
+  // only final URLs (the old English ones answer a redirect, next.config.ts)
+  const routes = ['/', ...PROJECTS.map((p) => projectPath(p.uid)), ...pages, ROUTES.news, ...NEWS_POSTS.map((p) => newsPostPath(p.slug)), ROUTES.contact];
   return [...new Set(routes)].map((route) => ({ url: `${origin}${route === '/' ? '' : route}` || origin }));
 }

@@ -1,4 +1,4 @@
-// Generic content pages (original app/[uid]/page). Olwtelet Productions has one: /privacy-policy (LGPD-oriented,
+// Generic content pages (original app/[uid]/page). Olwtelet Productions has one: /politica-de-privacidade (LGPD-oriented,
 // src/content/pages.json, written by scripts/brand/build-content.mjs). Any other single-segment path calls notFound()
 // → ./not-found.tsx (HTTP 404, "Página não encontrada"). The former /ai-policy, /modern-slavery-statement and /home
 // pages belonged to the replicated site and are gone (404).
@@ -9,7 +9,7 @@ import { getPage } from '@/lib/content';
 import { notFoundMetadata, routeMetadata } from '@/lib/seo';
 
 type Params = { params: Promise<{ uid: string }> };
-const PAGE_UIDS = ['privacy-policy'] as const;
+const PAGE_UIDS = ['politica-de-privacidade'] as const;
 
 export const dynamicParams = true;
 

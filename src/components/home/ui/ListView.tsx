@@ -14,6 +14,7 @@ import { typography } from '@/components/ui/typography';
 import { cx } from '@/lib/cx';
 import { EASE_ZW } from '@/lib/easings';
 import { useAppStore } from '@/lib/store';
+import { projectPath } from '@/lib/theme';
 import { filterListProjects, groupListProjects, GROUP_TITLE, LIST_EMPTY, LIST_TITLE, listCountText, type ListProject } from './listData';
 import type { ProjectStatus } from '@/content/brand';
 import styles from './listView.module.css';
@@ -37,7 +38,7 @@ function ProjectListItem({ project, index, isVisible }: { project: ListProject; 
   const variants = rowVariants(index);
   return (
     <motion.li className={styles.ProjectListItemWrapper} animate={isVisible ? 'animate' : 'exit'} variants={variants}>
-      <TransitionLink className={styles.ProjectLink} href={`/projects/${project.uid}`}>
+      <TransitionLink className={styles.ProjectLink} href={projectPath(project.uid)}>
         <div className={styles.ProjectInfo}>
           <h3 className={styles.ProjectTitle}>{project.title}</h3>
           <p className="screen-reader-only">{project.summary}</p>

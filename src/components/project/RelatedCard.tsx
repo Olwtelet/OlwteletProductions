@@ -1,6 +1,6 @@
 'use client';
 // Original module 1651 (SimilarProjectCard). docs/recon/project-template.md §9.2.
-//   div.SimilarProjectCardContainer > TransitionLink(/projects/{doc uid}) > [ div.SimilarProjectMediaWrapper >
+//   div.SimilarProjectCardContainer > TransitionLink(/projetos/{doc uid}) > [ div.SimilarProjectMediaWrapper >
 //   media (module 60307: video autoplay muted loop / next/image 2000×1000), div.ProjectInfoContainer.MonoDetail
 //   (+isOwn) > [ div > [div.CustomDot, div.CustomLabel > div > [h3 title, p "ver projeto"]],
 //   next/image client logo (SVG → raw URL, 200×100, lazy, alt = client uid) ] ]
@@ -10,6 +10,7 @@ import { useMemo } from 'react';
 import { TransitionLink } from '@/components/transition/TransitionLink';
 import { typography } from '@/components/ui/typography';
 import { cx } from '@/lib/cx';
+import { projectPath } from '@/lib/theme';
 import type { PrismicData } from '@/lib/types';
 import { MediaElement, heroMediaProps } from './MediaElement';
 import { noHotlink } from './media';
@@ -30,7 +31,7 @@ export function RelatedCard({ content }: { content: RelatedProject }) {
   if (!(hero && firstClient && client && media)) return null;
   return (
     <div className={s.SimilarProjectCardContainer}>
-      <TransitionLink href={`/projects/${content.uid}`}>
+      <TransitionLink href={projectPath(content.uid)}>
         <div className={s.SimilarProjectMediaWrapper}>
           <MediaElement {...media} />
         </div>

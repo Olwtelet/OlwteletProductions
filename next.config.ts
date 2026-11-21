@@ -51,9 +51,19 @@ const nextConfig: NextConfig = {
   // keep the dev "N" route indicator out of the visual comparisons (scripts/compare.mjs)
   devIndicators: false,
   async redirects() {
+    // Public URLs in Portuguese (owner's request, 2026-11-21): every former English page URL answers 308 to its
+    // equivalent, straight to the final page (no chains). /companhia has no page of its own: Estúdio is the default.
+    // Redirects run before public/ files (node_modules/next/dist/docs/01-app/03-api-reference/05-config/
+    // 01-next-config-js/redirects.md), and the projects' media live at /projects/<uid>/<file>: the project rule takes
+    // exactly ONE segment without a dot, so /projects/veil goes to /projetos/veil and /projects/veil/x.jpg is served.
     return [
-      // /about has no page of its own: the Estúdio view is the default
-      { source: '/about', destination: '/about/studio', permanent: true },
+      { source: '/companhia', destination: '/companhia/estudio', permanent: true },
+      { source: '/about', destination: '/companhia/estudio', permanent: true },
+      { source: '/about/studio', destination: '/companhia/estudio', permanent: true },
+      { source: '/about/process', destination: '/companhia/processo', permanent: true },
+      { source: '/projects/:uid([^/.]+)', destination: '/projetos/:uid', permanent: true },
+      { source: '/contact', destination: '/contato', permanent: true },
+      { source: '/privacy-policy', destination: '/politica-de-privacidade', permanent: true },
     ];
   },
   async rewrites() {

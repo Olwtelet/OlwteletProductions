@@ -1,10 +1,10 @@
 'use client';
 // Bottom navigation pill — original root-layout module 96026. docs/recon/design-system.md §4.7.
-//   AnimatePresence > (pathname !== /contact && showContactCta) && motion.nav (no class: the original asks for a
+//   AnimatePresence > (pathname !== /contato && showContactCta) && motion.nav (no class: the original asks for a
 //   CSS-module key that does not exist; no motion props, so it appears/disappears instantly)
 //   > ul.NavigationWrapper > [div indicator (inert), li(inert when active) > TransitionLink ×3]
 // Indicator index from the TRANSITION TARGET as soon as a transition starts (moves on click), else the pathname:
-//   0 for "/" and /projects*, 1 for /about*, 2 for /careers*, null → opacity 0. JS writes style.opacity / style.translate,
+//   0 for "/" and /projetos/*, 1 for /companhia/*, 2 for /contato, null → opacity 0 (e.g. /novidades). JS writes style.opacity / style.translate,
 //   the CSS transitions animate them (translate .7s cubic-bezier(.93,-.24,.4,1.17), opacity 1s ease-in-out).
 // Final API (kept): default export `Nav()`, `NAV_ITEMS`. Items are TransitionLinks WITHOUT isNavOrigin.
 import { AnimatePresence, motion } from 'framer-motion';
@@ -12,16 +12,18 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { TransitionLink } from '@/components/transition/TransitionLink';
 import { useAppStore } from '@/lib/store';
-import { navIndexFor, ROUTES, stripSearch } from '@/lib/theme';
+import { aboutSectionPath, navIndexFor, ROUTES, stripSearch } from '@/lib/theme';
 import Link from 'next/link';
 import { useSound } from '@/components/providers/SoundProvider';
 import s from './nav.module.css';
 
-// Olwtelet Productions: Projetos / Sobre / Contato. Contato opens the contact modal exactly like the header CTA
-// (next/link to the intercepted /contact route + click sound), not a page transition.
+// Olwtelet Productions: Projetos / Companhia / Contato (the institutional area is "Companhia" since 2026-11-21; its
+// item links straight to its first section, so the transition target is the page's own theme key, with no redirect
+// hop). Contato opens the contact modal (next/link to the intercepted /contato route + click sound), not a page
+// transition.
 export const NAV_ITEMS = [
   { url: ROUTES.home, text: 'Projetos', modal: false },
-  { url: `${ROUTES.about}/studio`, text: 'Sobre', modal: false },
+  { url: aboutSectionPath('studio'), text: 'Companhia', modal: false },
   { url: ROUTES.contact, text: 'Contato', modal: true },
 ] as const;
 

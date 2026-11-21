@@ -1,5 +1,5 @@
 'use client';
-// Lenis smooth scrolling (original module 74232). Disabled on "/" and "/contact" (instance destroyed there).
+// Lenis smooth scrolling (original module 74232). Disabled on "/" and "/contato" (instance destroyed there).
 //   const lenis = useLenis();  lenis?.stop(); … lenis?.start();   (e.g. the contact modal)
 import Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
@@ -20,7 +20,7 @@ const DISABLED_ON: string[] = [ROUTES.contact, ROUTES.home];
 
 const LenisContext = createContext<Lenis | null>(null);
 
-/** The active Lenis instance, or null on "/" and "/contact". */
+/** The active Lenis instance, or null on "/" and "/contato". */
 export function useLenis(): Lenis | null {
   return useContext(LenisContext);
 }

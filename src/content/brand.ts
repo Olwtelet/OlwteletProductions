@@ -34,8 +34,6 @@ export const BRAND = {
     country: 'Brasil',
     countryCode: 'BR',
     label: 'Brasília, Brasil',
-    clockLabel: 'Brasília, BR',
-    timeZone: 'America/Sao_Paulo',
   },
   contact: {
     email: 'olwtelet@outlook.com',

@@ -10,6 +10,8 @@ import 'server-only';
 import type { Metadata } from 'next';
 import { BRAND, configuredOrigin, TAB_TITLE } from '@/content/brand';
 import { getHome, getPage, getProject } from './content';
+import { newsPostPath, projectPath, projectUidFromPath, ROUTES } from './theme';
+import { getNewsPost } from '@/content/novidades';
 import type { Project, SeoRecord } from './types';
 
 export const SITE_ORIGIN: string | null = configuredOrigin();
@@ -97,7 +99,7 @@ export function projectSeo(p: Project): SeoRecord {
   return {
     title: TAB_TITLE,
     description,
-    canonical: `/projects/${p.uid}`,
+    canonical: projectPath(p.uid),
     robots: null,
     googlebot: null,
     og: { title: ogTitle, ...(description ? { description } : {}), site_name: SITE_NAME, image },
@@ -117,12 +119,13 @@ export function homeMetadata(): Metadata {
   return metadataFromSeo(getHome().seo);
 }
 
-/** Any non-project route recorded in pages.json (/about/studio, /about/process, /contact, /privacy-policy). */
+/** Any non-project route recorded in pages.json (/companhia/estudio, /companhia/processo, /contato,
+ *  /politica-de-privacidade). */
 export function routeMetadata(route: string): Metadata {
   const page = getPage(route);
   if (page) return metadataFromSeo(page.seo);
-  const pm = /^\/projects\/([^/]+)$/.exec(route);
-  if (pm) return projectMetadata(pm[1]);
+  const uid = projectUidFromPath(route);
+  if (uid) return projectMetadata(uid);
   return notFoundMetadata;
 }
 
@@ -135,3 +138,35 @@ export const notFoundMetadata: Metadata = {
   openGraph: { siteName: BRAND.name, locale: BRAND.ogLocale, type: 'website', title: pageTitle('Página não encontrada') },
   twitter: { title: pageTitle('Página não encontrada') },
 };
+
+/** Novidades (index): the publication's description and sharing title; the tab title is TAB_TITLE as on every page. */
+export const NEWS_DESCRIPTION = `Novidades da ${BRAND.name}: os projetos publicados, os que estão em desenvolvimento e os próximos lançamentos.`;
+
+function newsSeo(title: string, description: string, canonical: string, image: string): SeoRecord {
+  return {
+    title: TAB_TITLE,
+    description,
+    canonical,
+    robots: null,
+    googlebot: null,
+    og: { title, description, site_name: SITE_NAME, image },
+    twitter: { card: 'summary_large_image', title, description, image },
+    icons: [],
+    headRobots: null,
+  };
+}
+
+export function newsIndexMetadata(): Metadata {
+  return metadataFromSeo(newsSeo(pageTitle('Novidades'), NEWS_DESCRIPTION, ROUTES.news, DEFAULT_OG_IMAGE));
+}
+
+/** A post: sharing title "<title> · Olwtelet Productions", its standfirst, its project's sharing image; an article, with
+ *  a published time only when the post has a real date. */
+export function newsPostMetadata(slug: string): Metadata {
+  const post = getNewsPost(slug);
+  if (!post) return notFoundMetadata;
+  const image = getProject(post.project)?.data?.meta_image?.url || DEFAULT_OG_IMAGE;
+  const md = metadataFromSeo(newsSeo(pageTitle(post.title), post.standfirst, newsPostPath(post.slug), image));
+  if (md.openGraph) md.openGraph = { ...md.openGraph, type: 'article', ...(post.date ? { publishedTime: post.date } : {}) };
+  return md;
+}
