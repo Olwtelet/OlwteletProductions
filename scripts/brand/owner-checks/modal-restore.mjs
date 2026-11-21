@@ -11,8 +11,8 @@
 //     it (`steps` gives the modal's opacity at each change);
 //   - closeMs: close input → dialog closed (the fade; it must not grow);
 //   - final: URL, dialog, html overflow (scroll released), element at the centre, focus, history pushes / backs.
-// Also: Forward to a /contact entry less than 500 ms after Estúdio mounts under its own URL (`forwardSoon`), a wheel /
-// swipe right after such a close (the restoration must yield to the visitor), the direct /contact, Back / Forward
+// Also: Forward to a /contato entry less than 500 ms after Estúdio mounts under its own URL (`forwardSoon`), a wheel /
+// swipe right after such a close (the restoration must yield to the visitor), the direct /contato, Back / Forward
 // paths, the double click on X, and two filmstrips (CDP screencast running from before the Back; each tile is the last
 // frame the browser presented at that moment, "sem quadro" when none had been presented yet).
 //   node scripts/brand/owner-checks/modal-restore.mjs <outDir>
@@ -29,7 +29,7 @@ const out = { build: null, cases: {}, interrupt: {}, paths: {}, filmstrips: {} }
 const save = () => fs.writeFileSync(path.join(OUT, 'modal-restore.json'), JSON.stringify(out, null, 1));
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
 
-// history calls of the router (pushes to /contact, backs)
+// history calls of the router (pushes to /contato, backs)
 const INIT = () => {
   const w = window;
   w.__nav = [];
@@ -94,7 +94,7 @@ const finalState = (p) =>
       htmlOverflow: document.documentElement.style.overflow,
       centre: c ? `${c.tagName.toLowerCase()}${c.closest('dialog') ? ' (dialog)' : ''}` : null,
       focus: a ? `${a.tagName.toLowerCase()}${a.getAttribute('aria-label') ? ` "${a.getAttribute('aria-label')}"` : a.textContent?.trim() ? ` "${a.textContent.trim().slice(0, 24)}"` : ''}` : null,
-      pushesToContact: window.__nav.filter((n) => n[0] === 'push' && n[1].endsWith('/contact')).length,
+      pushesToContact: window.__nav.filter((n) => n[0] === 'push' && n[1].endsWith('/contato')).length,
       backs: window.__nav.filter((n) => n[0] === 'back').length,
     };
   });
@@ -115,7 +115,7 @@ async function toBack(p, url, mobile, y0 = 1200, beforeBack = null) {
   // the X sits at the same place whenever the modal is open: clicked or tapped there, at the planned moment (a locator
   // click would first wait for the button to be stable and add its own delay)
   p.closeBox = await p.locator('button[aria-label="Fechar contato"]').boundingBox();
-  const link = p.locator('dialog a[href="/privacy-policy"]:visible').first();
+  const link = p.locator('dialog a[href="/politica-de-privacidade"]:visible').first();
   if (mobile) await link.tap();
   else await link.click();
   await p.waitForTimeout(2500);
@@ -124,10 +124,10 @@ async function toBack(p, url, mobile, y0 = 1200, beforeBack = null) {
   await p.goBack();
   return y;
 }
-/** wait until `ms` after the last Back / Forward to /contact (the history event, in the page's clock) */
+/** wait until `ms` after the last Back / Forward to /contato (the history event, in the page's clock) */
 async function untilAfterPop(p, ms) {
   const since = await p.evaluate(() => {
-    const e = window.__r.pop.filter((x) => x[1] === '/contact').at(-1);
+    const e = window.__r.pop.filter((x) => x[1] === '/contato').at(-1);
     return e ? performance.now() - e[0] : 0;
   });
   if (ms - since > 0) await p.waitForTimeout(ms - since);
@@ -141,18 +141,18 @@ async function close(p, how, mobile) {
   else await p.mouse.click(x, y);
 }
 function analyse(r, y0) {
-  const pop = r.pop.find((x) => x[1] === '/contact')?.[0] ?? r.frames[0].t;
+  const pop = r.pop.find((x) => x[1] === '/contato')?.[0] ?? r.frames[0].t;
   const ti = r.input?.t ?? null;
   const after = ti === null ? [] : r.frames.filter((f) => f.t >= ti);
   const closed = after.find((f) => f.open !== true);
-  const left = after.find((f) => f.path !== '/contact');
+  const left = after.find((f) => f.path !== '/contato');
   const reached = r.frames.find((f) => f.t >= pop && Math.abs(f.y - y0) <= 2);
   const away = after.filter((f) => Math.abs(f.y - y0) > 2);
   return {
     y0,
     closeInputAfterBackMs: ti === null ? null : ti - pop,
     // the app's handling of the Back (remount, modal reopened) before any later listener runs
-    appHandledBackMs: (r.popAfterApp || []).find((x) => x[1] === '/contact')?.[0] - pop,
+    appHandledBackMs: (r.popAfterApp || []).find((x) => x[1] === '/contato')?.[0] - pop,
     yAtCloseInput: r.input?.y ?? null,
     underReachedMsAfterBack: reached ? reached.t - pop : null,
     closeMs: closed ? closed.t - ti : null,
@@ -182,7 +182,7 @@ const MATRIX = [
   ['mobile', 'X', 700],
   ['mobile', 'Escape', 150],
 ];
-const PAGES = [['studio', '/about/studio']];
+const PAGES = [['studio', '/companhia/estudio']];
 for (const [view, how, delay] of MATRIX)
   for (const [tag, url] of PAGES) {
     const [w, h, mobile] = VIEW[view];
@@ -198,8 +198,8 @@ for (const [view, how, delay] of MATRIX)
   }
 // the same flow over Processo and over a project page (a page without the About pages' delayed slices)
 for (const [tag, url] of [
-  ['process', '/about/process'],
-  ['veil', '/projects/veil'],
+  ['process', '/companhia/processo'],
+  ['veil', '/projetos/veil'],
 ]) {
   const p = await page(1440, 900, false);
   const y0 = await toBack(p, url, false, tag === 'veil' ? 900 : 1200);
@@ -216,7 +216,7 @@ for (const [tag, url] of [
 for (const view of ['desktop', 'mobile']) {
   const [w, h, mobile] = VIEW[view];
   const p = await page(w, h, mobile);
-  const y0 = await toBack(p, '/about/studio', mobile);
+  const y0 = await toBack(p, '/companhia/estudio', mobile);
   await untilAfterPop(p, 150);
   await close(p, 'X', mobile);
   await p.waitForFunction(() => !document.querySelector('dialog')?.open, null, { timeout: 3000, polling: 'raf' });
@@ -249,7 +249,7 @@ for (const view of ['desktop', 'mobile']) {
 
 // ------------------------------------------------------------------ Forward soon after Estúdio mounts under its own URL
 // Processo (hard load) → toggle Estúdio → 1200 → contact → Esc (Estúdio at 1200) → Back to Processo → Forward to Estúdio
-// (it mounts again under its own URL, its 500 ms delay running) → `gap` ms later Forward to the /contact entry → X / Esc
+// (it mounts again under its own URL, its 500 ms delay running) → `gap` ms later Forward to the /contato entry → X / Esc
 // 150 ms later. Found by the round's review: before the delay also ended at that popstate, the page sat at 168 under the
 // fading modal and then jumped.
 out.forwardSoon = {};
@@ -261,9 +261,9 @@ for (const [view, how, gap] of [
 ]) {
   const [w, h, mobile] = VIEW[view];
   const p = await page(w, h, mobile);
-  await p.goto(`${BASE}/about/process`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/companhia/processo`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(3000);
-  const toggle = p.locator('a[href="/about/studio"]:visible').first();
+  const toggle = p.locator('a[href="/companhia/estudio"]:visible').first();
   if (mobile) await toggle.tap();
   else await toggle.click();
   await p.waitForTimeout(3000);
@@ -294,10 +294,10 @@ for (const [view, how, gap] of [
 }
 
 // ------------------------------------------------------------------ other paths (desktop)
-// direct /contact + X → /
+// direct /contato + X → /
 {
   const p = await page(1440, 900, false);
-  await p.goto(`${BASE}/contact`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/contato`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(3000);
   await p.locator('button[aria-label="Fechar contato"]').click();
   await p.waitForTimeout(2000);
@@ -308,7 +308,7 @@ for (const [view, how, gap] of [
 // open over Estúdio at 900 → X (no history traversal): same place
 {
   const p = await page(1440, 900, false);
-  await p.goto(`${BASE}/about/studio`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/companhia/estudio`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(3500);
   await p.mouse.wheel(0, 900);
   await p.waitForTimeout(1500);
@@ -324,17 +324,17 @@ for (const [view, how, gap] of [
   save();
   await p.context().close();
 }
-// two /contact entries: Estúdio 1200 → contact → privacy → contact → Back → Back → X
+// two /contato entries: Estúdio 1200 → contact → privacy → contact → Back → Back → X
 {
   const p = await page(1440, 900, false);
-  await p.goto(`${BASE}/about/studio`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/companhia/estudio`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(3500);
   await p.mouse.wheel(0, 1200);
   await p.waitForTimeout(1500);
   const y0 = await p.evaluate(() => Math.round(scrollY));
   await p.locator('nav a', { hasText: 'Contato' }).first().click();
   await p.waitForTimeout(2500);
-  await p.locator('dialog a[href="/privacy-policy"]:visible').first().click();
+  await p.locator('dialog a[href="/politica-de-privacidade"]:visible').first().click();
   await p.waitForTimeout(2500);
   await p.locator('nav a', { hasText: 'Contato' }).first().click();
   await p.waitForTimeout(2500);
@@ -352,10 +352,10 @@ for (const [view, how, gap] of [
   save();
   await p.context().close();
 }
-// Back → scroll → Forward to /contact → X: the page stays where it is seen under the modal
+// Back → scroll → Forward to /contato → X: the page stays where it is seen under the modal
 {
   const p = await page(1440, 900, false);
-  const y0 = await toBack(p, '/about/studio', false);
+  const y0 = await toBack(p, '/companhia/estudio', false);
   await p.waitForTimeout(2000);
   await p.goBack();
   await p.waitForTimeout(1500);
@@ -377,7 +377,7 @@ for (const [view, how, gap] of [
 // double click on X (600 ms after the first click): one navigation, contact not reopened
 {
   const p = await page(1440, 900, false);
-  await p.goto(`${BASE}/about/studio`, { waitUntil: 'networkidle' });
+  await p.goto(`${BASE}/companhia/estudio`, { waitUntil: 'networkidle' });
   await p.waitForTimeout(3500);
   await p.locator('nav a', { hasText: 'Contato' }).first().click();
   await p.waitForTimeout(2500);
@@ -406,7 +406,7 @@ for (const [view, how, delay] of [
     frames.push({ ts: f.metadata.timestamp * 1000, data: f.data });
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
-  const y0 = await toBack(p, '/about/studio', mobile, 1200, async () => {
+  const y0 = await toBack(p, '/companhia/estudio', mobile, 1200, async () => {
     await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 70, maxWidth: w, maxHeight: h, everyNthFrame: 1 });
     await p.waitForTimeout(400);
   });
@@ -441,7 +441,7 @@ for (const [view, how, delay] of [
     .composite(tiles)
     .jpeg({ quality: 85 })
     .toFile(path.join(OUT, file));
-  out.filmstrips[`${view}-${how === 'X' ? 'x' : 'esc'}-${delay}ms`] = { file, y0, closeInputAfterBackMs: r.input.t - (r.pop.find((x) => x[1] === '/contact')?.[0] ?? 0), frames: frames.length, tiles: pick.map((k) => ({ ms: k.ms, presented: !!k.frame, y: k.y, modalOpen: k.open, modalOpacity: k.op })) };
+  out.filmstrips[`${view}-${how === 'X' ? 'x' : 'esc'}-${delay}ms`] = { file, y0, closeInputAfterBackMs: r.input.t - (r.pop.find((x) => x[1] === '/contato')?.[0] ?? 0), frames: frames.length, tiles: pick.map((k) => ({ ms: k.ms, presented: !!k.frame, y: k.y, modalOpen: k.open, modalOpacity: k.op })) };
   save();
   await p.context().close();
 }

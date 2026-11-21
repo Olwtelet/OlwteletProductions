@@ -1,7 +1,7 @@
 // How long the contact modal takes to reappear on screen after Back (owner's second round, item 2): the cost of
 // rendering the About page's slices at the Back itself (Delay, immediateUnderContact) instead of 500 ms later.
 //   Estúdio (or Processo / Veil) at 1200 → "Contato" → "Política de privacidade" → Back.
-// Same build, two ways: `immediate` (as served) and `delayed`, where the position kept in the /contact history entry
+// Same build, two ways: `immediate` (as served) and `delayed`, where the position kept in the /contato history entry
 // is removed before the privacy link, so the remounted page takes the 500 ms delay as before this round (and is not
 // put back in place: only the time to the first new frame is compared).
 // For each run: the history event (popstate listener registered at document start), the app's long tasks from it, and
@@ -44,8 +44,8 @@ for (const [view, w, h, mobile] of [
   ['mobile', 390, 844, true],
 ])
   for (const [tag, url] of [
-    ['studio', '/about/studio'],
-    ['process', '/about/process'],
+    ['studio', '/companhia/estudio'],
+    ['process', '/companhia/processo'],
   ])
     for (const mode of ['immediate', 'delayed'])
       for (let run = 0; run < RUNS; run++) {
@@ -67,7 +67,7 @@ for (const [view, w, h, mobile] of [
             delete st.olwContactUnder;
             history.replaceState(st, '');
           });
-        const link = p.locator('dialog a[href="/privacy-policy"]:visible').first();
+        const link = p.locator('dialog a[href="/politica-de-privacidade"]:visible').first();
         if (mobile) await link.tap();
         else await link.click();
         await p.waitForTimeout(2500);

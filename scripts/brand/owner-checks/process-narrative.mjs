@@ -1,4 +1,4 @@
-// Processo (/about/process): the title, the lead and the steps, from 320 to 2560 px (phones and tablet in a mobile
+// Processo (/companhia/processo): the title, the lead and the steps, from 320 to 2560 px (phones and tablet in a mobile
 // context, DPR 2). For each width:
 //   - the text of every line of the title, the lead, and each step's title and text (word by word, grouped by line), so
 //     line breaks can be read without the captures;
@@ -49,7 +49,7 @@ for (const [w, h] of SIZES) {
   const mobile = w < 1024;
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1, locale: 'pt-BR' });
   const p = await ctx.newPage();
-  await p.goto('http://localhost:3000/about/process', { waitUntil: 'networkidle' });
+  await p.goto('http://localhost:3000/companhia/processo', { waitUntil: 'networkidle' });
   res.build ??= await p.evaluate(() => document.documentElement.innerHTML.match(/\\?"b\\?":\\?"([A-Za-z0-9_-]{10,})/)?.[1] ?? null);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForSelector('[data-slice-type="about_process_steps"]', { timeout: 10000 });

@@ -68,12 +68,15 @@ async function auditImages(p) {
 
 const PAGES = [
   ['home', '/'],
-  ['filmes', '/projects/filmes-hd-online-gratis'],
-  ['veil', '/projects/veil'],
-  ['studio', '/about/studio'],
-  ['process', '/about/process'],
-  ['contact', '/contact'],
-  ['privacy', '/privacy-policy'],
+  ['filmes', '/projetos/filmes-hd-online-gratis'],
+  ['veil', '/projetos/veil'],
+  ['studio', '/companhia/estudio'],
+  ['process', '/companhia/processo'],
+  ['contact', '/contato'],
+  ['privacy', '/politica-de-privacidade'],
+  ['novidades', '/novidades'],
+  ['post-filmes', '/novidades/filmes-hd-online-gratis-no-ar'],
+  ['post-veil', '/novidades/veil-em-desenvolvimento'],
 ];
 for (const [view, w, h, mobile] of [
   ['desktop', 1440, 900, false],
@@ -115,7 +118,7 @@ for (const [view, w, h, mobile] of [
         if (mobile) await listBtn.tap().catch(() => {});
         else await listBtn.click().catch(() => {});
         await p.waitForTimeout(2500);
-        if (!mobile) for (const row of await p.locator('a[href^="/projects/"]').all()) await row.hover({ timeout: 2000 }).catch(() => {});
+        if (!mobile) for (const row of await p.locator('a[href^="/projetos/"]').all()) await row.hover({ timeout: 2000 }).catch(() => {});
         await p.waitForTimeout(1200);
       }
       rec.images = await auditImages(p);

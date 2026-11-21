@@ -28,7 +28,7 @@ const EXPECTED = 'Olwtelet Productions';
 fs.mkdirSync(OUT, { recursive: true });
 const out = { base: BASE, expected: EXPECTED, server: {}, browser: {}, navigation: {} };
 const save = () => fs.writeFileSync(path.join(OUT, 'tab-title.json'), JSON.stringify(out, null, 1));
-const ROUTES = ['/', '/index', '/projects/filmes-hd-online-gratis', '/projects/veil', '/about/studio', '/about/process', '/contact', '/privacy-policy', '/pagina-que-nao-existe', '/projects/projeto-que-nao-existe', '/500', '/_global-error'];
+const ROUTES = ['/', '/index', '/projetos/filmes-hd-online-gratis', '/projetos/veil', '/companhia/estudio', '/companhia/processo', '/contato', '/politica-de-privacidade', '/novidades', '/novidades/filmes-hd-online-gratis-no-ar', '/novidades/veil-em-desenvolvimento', '/novidades/publicacao-que-nao-existe', '/pagina-que-nao-existe', '/projetos/projeto-que-nao-existe', '/500', '/_global-error'];
 
 // server HTML
 for (const r of ROUTES) {
@@ -132,16 +132,16 @@ for (const [view, w, h, mobile] of [
   await p.goto(BASE + '/', { waitUntil: 'networkidle', timeout: 90000 });
   await p.waitForTimeout(9000);
   await step('home');
-  await tap(p.locator('nav a[href="/about/studio"]').first());
+  await tap(p.locator('nav a[href="/companhia/estudio"]').first());
   await step('nav → Estúdio');
-  await tap(p.locator('a[href="/about/process"]:visible').first());
+  await tap(p.locator('a[href="/companhia/processo"]:visible').first());
   await step('toggle → Processo');
   await tap(p.locator('nav a', { hasText: 'Contato' }).first());
   await step('nav → contato (modal)');
   await p.keyboard.press('Escape');
   await step('Esc');
   await toFooter();
-  await tap(p.locator('footer a[href="/privacy-policy"]').first());
+  await tap(p.locator('footer a[href="/politica-de-privacidade"]').first());
   await step('rodapé → política');
   await p.goBack();
   await step('Voltar');
@@ -151,10 +151,10 @@ for (const [view, w, h, mobile] of [
   await step('recarregar');
   // project → privacy policy as a client navigation (project pages have no footer; router.push is the transition a
   // link makes), reload, Back to the project across the reload, Forward
-  await p.goto(BASE + '/projects/veil', { waitUntil: 'networkidle', timeout: 90000 });
+  await p.goto(BASE + '/projetos/veil', { waitUntil: 'networkidle', timeout: 90000 });
   await p.waitForTimeout(3000);
   await reset();
-  await p.evaluate(() => window.next.router.push('/privacy-policy'));
+  await p.evaluate(() => window.next.router.push('/politica-de-privacidade'));
   await step('projeto → política (navegação interna)');
   await p.reload({ waitUntil: 'networkidle' });
   await step('recarregar a política');
@@ -163,13 +163,13 @@ for (const [view, w, h, mobile] of [
   await p.goForward();
   await step('Avançar para a política');
   // project, then Estúdio → contact → privacy policy (the link inside the modal) → Back
-  for (const [from, label] of [['/projects/veil', 'projeto'], ['/about/studio', 'Estúdio']]) {
+  for (const [from, label] of [['/projetos/veil', 'projeto'], ['/companhia/estudio', 'Estúdio']]) {
     await p.goto(BASE + from, { waitUntil: 'networkidle', timeout: 90000 });
     await p.waitForTimeout(3000);
     await reset();
     await tap(p.locator('nav a', { hasText: 'Contato' }).first());
     await step(`${label} → contato (modal)`);
-    await tap(p.locator('dialog a[href="/privacy-policy"]:visible').first());
+    await tap(p.locator('dialog a[href="/politica-de-privacidade"]:visible').first());
     await step('contato → política (link do modal)');
     await p.goBack();
     await step('Voltar');

@@ -20,9 +20,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const WIDTHS = [300, 320, 340, 350, 360, 375, 390, 414, 600, 768, 1024, 1280, 1440, 1920, 2560];
 // the footer is on the About pages and on the privacy policy
 const PAGES = [
-  ['studio', '/about/studio'],
-  ['process', '/about/process'],
-  ['privacy', '/privacy-policy'],
+  ['studio', '/companhia/estudio'],
+  ['process', '/companhia/processo'],
+  ['privacy', '/politica-de-privacidade'],
 ];
 const hideFixed = (loc) =>
   loc.evaluate((el) => {

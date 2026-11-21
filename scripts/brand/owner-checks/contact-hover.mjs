@@ -22,7 +22,7 @@ for (const [tag, w, h, touch] of [
   ['w2560', 2560, 1440, false],
 ]) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch })).newPage();
-  await p.goto('http://localhost:3000/contact', { waitUntil: 'networkidle' });
+  await p.goto('http://localhost:3000/contato', { waitUntil: 'networkidle' });
   await p.waitForTimeout(3500);
   const geo = () =>
     p.evaluate(() =>
