@@ -1461,6 +1461,20 @@ Build local `g58POH8g15R_f45FLB4Cq` (`.next/BUILD_ID`, o mesmo `"b"` do HTML ser
     - os `sizes` das figuras pediam imagens maiores que o necessário.
   - **URLs e contato**: nenhum achado.
 - **Trilhas**: uma crítica independente pediu e recebeu uma segunda versão, descrita na parte 4 acima.
+- **Medido no deployment** (https://olwteletproductions.vercel.app):
+  - **Origem**: commit `ce77e13a`, build `0nQOld-hpnfU5XPMsySSR`. O status da Vercel no GitHub dizia "Deployment has
+    completed".
+  - **Rotas**:
+    - as URLs antigas respondem 308 direto para as novas, com a query;
+    - as novas respondem 200;
+    - slugs desconhecidos e maiúsculas respondem 404;
+    - a mídia dos projetos, as duas trilhas e `/api/img` respondem 200.
+  - **Verificações no navegador**, com os mesmos resultados do build local:
+    - título da aba: 16 rotas e 19 passos por visão;
+    - imagens: 51 de 51 e 49 de 49, sem erro;
+    - áudio: os 7 casos, inclusive a rede lenta;
+    - Novidades e cabeçalho: todos os casos.
+  - **Não repetido na Vercel**: `modal-restore.mjs` só roda contra o servidor local.
 
 ### Limites
 
