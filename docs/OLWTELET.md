@@ -1494,6 +1494,51 @@ Build local `g58POH8g15R_f45FLB4Cq` (`.next/BUILD_ID`, o mesmo `"b"` do HTML ser
 - **Capturas do site de filmes**: agora também ilustram a publicação de Novidades. O uso das imagens de filmes de
   terceiros continua na lista de pendências do proprietário.
 
+## Níveis de som (09/12/2026)
+
+- **Pedido**: a música e os efeitos estavam altos demais. O proprietário pediu para diminuir, sem deixar baixo demais.
+- **Medido antes**, nos arquivos decodificados pelo Chrome:
+  - **Nível cheio**: todo som tocava no nível cheio do arquivo, por uma peculiaridade herdada do site original (o volume
+    previsto para cada som nunca era aplicado).
+  - **Música**: as composições dos projetos tinham -12,6 LUFS, cerca de 5 LU acima da home e da Companhia (-17,4 e
+    -17,1).
+  - **Efeitos**: o `swipe` (volta à home) e o `riser` (entrada num projeto) eram os mais altos, com máximo momentâneo
+    de -10,6 e -13,7 LUFS.
+  - **Na saída da produção** (`audio-levels.mjs` no commit `b051672f`): a volta à home, com a música por baixo, chegava a
+    +0,6 dBFS, ou seja, a saída saturava.
+- **Correção**:
+  - `scripts/audio/measure-site-levels.mjs` mede todos os sons e grava `src/content/sound-levels.json`, que
+    `audioEngine.ts` aplica.
+  - **Música**: a de todas as páginas fica em -20 LUFS integrados, um nível só entre as páginas.
+  - **Efeitos**: descem a um máximo momentâneo de -22 LUFS.
+  - **Regra**: nenhum som é aumentado.
+  - **Aplicação**: o nível é o topo do envelope de cada trilha e o ganho seco de cada efeito. Crossfades, filtro do
+    contato e modulações continuam iguais.
+
+  | Som | Antes | Ganho |
+  |---|---|---|
+  | Composições de Filmes e Veil | -12,6 LUFS | -7,4 dB |
+  | `project.mp3` (reserva) | -11,8 | -8,2 dB |
+  | Home (`grid`) | -17,4 | -2,6 dB |
+  | Companhia (`other`) | -17,1 | -2,9 dB |
+  | `swipe` | -10,6 (máx. momentâneo) | -11,4 dB |
+  | `riser` | -13,7 | -8,3 dB |
+  | `whoosh` | -16,7 | -5,3 dB |
+  | `click` | -20,2 | -1,8 dB |
+  | `load` | -21,6 | -0,4 dB |
+- **Medido na saída do navegador** (`audio-levels.mjs`, RMS sem ponderação; produção antes, build local
+  `pJtTyWaHg8zoESMwv-0kt` depois):
+
+  | Trecho | Antes | Depois |
+  |---|---|---|
+  | Música em Companhia | -19,1 dBFS | -22,0 |
+  | Música em Filmes | -15,5 | -23,2 |
+  | Música em Veil (abertura, a parte mais calma) | -18,0 | -25,5 |
+  | Estúdio → Filmes (clique + riser), pico | -0,2 | -7,1 |
+  | Filmes → home (clique + swipe), pico | +0,6 | -6,2 |
+
+  Medições em `docs/evidence/olwtelet/niveis-de-som/`.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1715,9 +1760,9 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `g58POH8g15R_f45FLB4Cq`
-em http://localhost:3000, gerado com Companhia, Novidades, as URLs em português e as trilhas dos projetos (21/11/2026),
-a partir do branch publicado `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `pJtTyWaHg8zoESMwv-0kt`
+em http://localhost:3000, gerado com os níveis de som de 09/12/2026, a partir do branch publicado
+`olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
 

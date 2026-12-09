@@ -1,0 +1,37 @@
+{
+ "base": "http://localhost:3000",
+ "music": {
+  "companhia": {
+   "blocks": 168,
+   "rmsDbfs": -22,
+   "loudest50msDbfs": -15.2,
+   "peakDbfs": -8
+  },
+  "filmes": {
+   "blocks": 174,
+   "rmsDbfs": -23.2,
+   "loudest50msDbfs": -16.7,
+   "peakDbfs": -9.4
+  },
+  "veil": {
+   "blocks": 174,
+   "rmsDbfs": -25.5,
+   "loudest50msDbfs": -23.7,
+   "peakDbfs": -14.7
+  }
+ },
+ "transitions": {
+  "estudio→filmes (click + riser)": {
+   "blocks": 50,
+   "rmsDbfs": -26.5,
+   "loudest50msDbfs": -18.1,
+   "peakDbfs": -7.1
+  },
+  "filmes→home (click + swipe)": {
+   "blocks": 50,
+   "rmsDbfs": -23.2,
+   "loudest50msDbfs": -17.5,
+   "peakDbfs": -6.2
+  }
+ }
+}

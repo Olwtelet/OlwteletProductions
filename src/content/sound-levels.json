@@ -1,0 +1,90 @@
+{
+  "$meta": {
+    "generator": "scripts/audio/measure-site-levels.mjs",
+    "note": "Playback gain of each site sound (src/components/providers/audioEngine.ts). Music to one integrated loudness, effects down to one momentary maximum; never above 1.",
+    "musicTargetLufs": -20,
+    "effectTargetLufs": -22
+  },
+  "levels": {
+    "/assets/sounds/grid.mp3": {
+      "kind": "music",
+      "measuredLufs": -17.37,
+      "measure": "integrated",
+      "peakDbfs": -2.82,
+      "gainDb": -2.63,
+      "gain": 0.738
+    },
+    "/assets/sounds/other.mp3": {
+      "kind": "music",
+      "measuredLufs": -17.13,
+      "measure": "integrated",
+      "peakDbfs": -5.11,
+      "gainDb": -2.87,
+      "gain": 0.719
+    },
+    "/assets/sounds/project.mp3": {
+      "kind": "music",
+      "measuredLufs": -11.84,
+      "measure": "integrated",
+      "peakDbfs": -0.83,
+      "gainDb": -8.16,
+      "gain": 0.391
+    },
+    "/assets/sounds/projects/filmes-hd-online-gratis.mp3": {
+      "kind": "music",
+      "measuredLufs": -12.57,
+      "measure": "integrated",
+      "peakDbfs": -1.67,
+      "gainDb": -7.43,
+      "gain": 0.425
+    },
+    "/assets/sounds/projects/veil.mp3": {
+      "kind": "music",
+      "measuredLufs": -12.61,
+      "measure": "integrated",
+      "peakDbfs": -1.66,
+      "gainDb": -7.39,
+      "gain": 0.427
+    },
+    "/assets/sounds/click.mp3": {
+      "kind": "effect",
+      "measuredLufs": -20.19,
+      "measure": "momentary max",
+      "peakDbfs": -4.51,
+      "gainDb": -1.81,
+      "gain": 0.812
+    },
+    "/assets/sounds/load.mp3": {
+      "kind": "effect",
+      "measuredLufs": -21.62,
+      "measure": "momentary max",
+      "peakDbfs": -6.31,
+      "gainDb": -0.38,
+      "gain": 0.957
+    },
+    "/assets/sounds/riser.mp3": {
+      "kind": "effect",
+      "measuredLufs": -13.67,
+      "measure": "momentary max",
+      "peakDbfs": -2.36,
+      "gainDb": -8.33,
+      "gain": 0.383
+    },
+    "/assets/sounds/swipe.mp3": {
+      "kind": "effect",
+      "measuredLufs": -10.59,
+      "measure": "momentary max",
+      "peakDbfs": -0.77,
+      "gainDb": -11.41,
+      "gain": 0.269
+    },
+    "/assets/sounds/whoosh.mp3": {
+      "kind": "effect",
+      "measuredLufs": -16.73,
+      "measure": "momentary max",
+      "peakDbfs": -4.71,
+      "gainDb": -5.27,
+      "gain": 0.545
+    }
+  }
+}

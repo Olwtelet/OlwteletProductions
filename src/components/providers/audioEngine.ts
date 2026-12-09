@@ -1,21 +1,33 @@
 // Web Audio engine — port of the original AudioProvider class (chunk app/layout module 68262) and the clip
 // table (module 32682). See docs/recon/intro-and-chrome.md §9.
 //
-// Effects (playClip):  src → lowpass(10 kHz) → dry(1) → master ;  lowpass → convolver(2 s noise) → wet(0) → master
-// The per-clip `gain` node (clip volume) is created but NEVER connected (original quirk ⇒ every clip plays at
-// unity gain). Set APPLY_CLIP_VOLUMES = true to apply the designers' intended volumes instead.
+// Effects (playClip):  src → lowpass(10 kHz) → dry(level) → master ;  lowpass → convolver(2 s noise) → wet(0) → master
+// The per-clip `gain` node (clip volume) is created but NEVER connected (original quirk). Set APPLY_CLIP_VOLUMES = true
+// to apply the designers' intended volumes instead.
+//
+// Levels (owner's request, 2026-12-09: the music and the effects were too loud): every sound plays at its own measured
+// level, src/content/sound-levels.json (written by scripts/audio/measure-site-levels.mjs from the files as Chrome
+// decodes them). The music of every page sits at one integrated loudness (-20 LUFS; the project compositions used to
+// play about 5 LU above the home's loop) and the effects are brought down to a momentary maximum of -22 LUFS. A sound is
+// only ever turned down. An effect's level is its dry gain; a loop's level is the top of its fade envelope.
 //
 // Background loops (startLoop, used by SoundDirector): src → lowpass → fade → dry → master ; fade → convolver → wet →
 // master. `fade` is the loop's own envelope: every start, stop and crossfade is scheduled on it with AudioParam
 // automation on the audio clock (it keeps time in a hidden tab, has no zipper noise, and a fade scheduled while the
-// context is suspended plays out after the resume). The loops keep unity gain, as before, so the original tracks keep
-// their loudness; the project compositions were mastered to the same loudness (scripts/audio).
+// context is suspended plays out after the resume). The envelope rises to the loop's level (see Levels above).
 //
 // Olwtelet: ONE engine per document (`audioEngine` below), so remounts or route changes can never create a second
 // AudioContext. The provider creates the context at mount; under the browsers' autoplay policy it may start
 // "suspended", and unlock() resumes it from the first real user activation (any click, tap or key, see
 // SoundProvider). The master gain starts at 0 and the provider fades it in.
 import gsap from 'gsap';
+import soundLevels from '@/content/sound-levels.json';
+
+/** Playback gain of a sound file (0..1), from its measured loudness; 1 for a file that was never measured. */
+export function levelOf(src: string): number {
+  const l = (soundLevels.levels as Record<string, { gain: number } | undefined>)[src];
+  return l && l.gain > 0 && l.gain <= 1 ? l.gain : 1;
+}
 
 export type ClipName = 'click' | 'grid' | 'load' | 'other' | 'project' | 'riser' | 'swipe' | 'whoosh';
 export interface ClipDef {
@@ -265,6 +277,7 @@ export class AudioEngine {
     if (!buffer || !this.context || !this.gain) return null;
     if (!this.effectAllowed(def)) return null;
     const nodes = this.graph(this.context, buffer, def.volume);
+    nodes.dryGain.gain.value = levelOf(def.src);
     const { source, gain, filter, reverb, wetGain, dryGain } = nodes;
     source.connect(filter);
     if (APPLY_CLIP_VOLUMES) {
@@ -292,7 +305,7 @@ export class AudioEngine {
     const fade = ctx.createGain();
     const now = ctx.currentTime;
     fade.gain.value = 0;
-    powerRamp(fade.gain, 0, 1, now, Math.max(0.05, fadeIn));
+    powerRamp(fade.gain, 0, levelOf(def.src), now, Math.max(0.05, fadeIn));
     nodes.filter.frequency.value = lowpassHz;
     nodes.source.loop = true;
     const hasPoints = def.loopStart !== undefined && def.loopEnd !== undefined && def.loopEnd > def.loopStart && def.loopEnd <= buffer.duration;

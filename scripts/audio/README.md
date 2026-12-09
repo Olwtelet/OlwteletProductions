@@ -25,7 +25,17 @@ No Windows, a partir da raiz do repositório:
 node scripts/audio/compose.mjs          # renderiza, codifica os dois MP3 e grava tracks.json
 node scripts/audio/analyze.mjs          # decodifica no Chrome, mede, gera as audições e atualiza tracks.json
 node scripts/audio/sync-site-tracks.mjs # só é necessário se P, M ou o nome do arquivo mudarem
+node scripts/audio/measure-site-levels.mjs # mede todos os sons do site e grava o nível de cada um
 ```
+
+**Nível no site (09/12/2026):** os arquivos continuam masterizados como descrito abaixo, mas o site não os toca mais no
+nível cheio. `measure-site-levels.mjs` mede cada som do site no arquivo decodificado pelo Chrome e grava
+`src/content/sound-levels.json`, que `audioEngine.ts` aplica:
+- a música de todas as páginas vai a -20 LUFS integrados: as duas composições tocam 7,4 dB abaixo do arquivo;
+- os efeitos vão a um máximo momentâneo de -22 LUFS;
+- nenhum som é aumentado.
+
+Depois de regenerar uma trilha, rode também esse script.
 
 Nesta máquina, `compose.mjs` levou entre 20 s e 3 min por peça, conforme a carga, mais uns 10 s de codificação por peça. `analyze.mjs` leva cerca de 1 min.
 
