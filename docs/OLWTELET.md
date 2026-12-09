@@ -1526,18 +1526,32 @@ Build local `g58POH8g15R_f45FLB4Cq` (`.next/BUILD_ID`, o mesmo `"b"` do HTML ser
   | `whoosh` | -16,7 | -5,3 dB |
   | `click` | -20,2 | -1,8 dB |
   | `load` | -21,6 | -0,4 dB |
-- **Medido na saída do navegador** (`audio-levels.mjs`, RMS sem ponderação; produção antes, build local
-  `pJtTyWaHg8zoESMwv-0kt` depois):
+- **Medido na saída do navegador** (`audio-levels.mjs`, valores em dBFS sem ponderação):
 
-  | Trecho | Antes | Depois |
-  |---|---|---|
-  | Música em Companhia | -19,1 dBFS | -22,0 |
-  | Música em Filmes | -15,5 | -23,2 |
-  | Música em Veil (abertura, a parte mais calma) | -18,0 | -25,5 |
-  | Estúdio → Filmes (clique + riser), pico | -0,2 | -7,1 |
-  | Filmes → home (clique + swipe), pico | +0,6 | -6,2 |
+  | Trecho | Antes (produção, `b051672f`) | Depois (build local `pJtTyWaHg8zoESMwv-0kt`) | Depois (produção, `cd5b0d81`) |
+  |---|---|---|---|
+  | Música em Companhia, RMS | -19,1 | -22,0 | -21,8 |
+  | Música em Filmes, RMS | -15,5 | -23,2 | -23,1 |
+  | Música em Veil (abertura, a parte mais calma), RMS | -18,0 | -25,5 | -25,4 |
+  | Estúdio → Filmes (clique + riser), pico | -0,2 | -7,1 | -6,6 |
+  | Filmes → home (clique + swipe), pico | +0,6 | -6,2 | -5,8 |
 
-  Medições em `docs/evidence/olwtelet/niveis-de-som/`.
+  - **Mesmo resultado nos dois ambientes**: a produção, depois do deploy, mede o mesmo que o build local, a menos de
+    0,6 dB.
+  - **Volta à home**:
+    - A primeira medição local da volta à home deu -23,2 dBFS RMS e -17,5 na janela de 50 ms mais alta. Foi um ponto
+      fora da curva.
+    - Seis repetições, três locais e três em produção, deram de -15,5 a -15,9 RMS, de -11,3 a -11,6 na janela mais alta
+      e de -5,3 a -6,5 de pico.
+    - Os sons que tocam são os mesmos nas duas medições: clique, swipe e o loop da home.
+    - A janela mais alta cai 1,3 a 1,9 s depois do clique e vem do loop da home, que entra 0,1 a 1 s depois do clique.
+      Não vem do swipe.
+  - **O loop da home medido sozinho** (produção) dá -15,9 RMS, 6 a 7 dB acima das outras páginas nessa medida sem
+    ponderação, embora todas estejam a -20 LUFS:
+    - Quase toda a energia dele fica abaixo de 120 Hz; nas outras trilhas essa parte é de 39 a 62%.
+    - A ponderação K da BS.1770 desconta esse grave, porque o ouvido é menos sensível a ele.
+    - O ganho está aplicado: depois dele, o arquivo dá -16,9 dBFS RMS.
+  - **Arquivos das medições**: `docs/evidence/olwtelet/niveis-de-som/` (antes, depois local e depois em produção).
 
 ## Aplicações do logo
 

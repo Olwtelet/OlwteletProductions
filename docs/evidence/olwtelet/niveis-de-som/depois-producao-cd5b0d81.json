@@ -1,0 +1,37 @@
+{
+ "base": "https://olwteletproductions.vercel.app",
+ "music": {
+  "companhia": {
+   "blocks": 176,
+   "rmsDbfs": -21.8,
+   "loudest50msDbfs": -16,
+   "peakDbfs": -8
+  },
+  "filmes": {
+   "blocks": 174,
+   "rmsDbfs": -23.1,
+   "loudest50msDbfs": -16.4,
+   "peakDbfs": -9.7
+  },
+  "veil": {
+   "blocks": 175,
+   "rmsDbfs": -25.4,
+   "loudest50msDbfs": -23.8,
+   "peakDbfs": -13.7
+  }
+ },
+ "transitions": {
+  "estudio→filmes (click + riser)": {
+   "blocks": 56,
+   "rmsDbfs": -22.2,
+   "loudest50msDbfs": -17.3,
+   "peakDbfs": -6.6
+  },
+  "filmes→home (click + swipe)": {
+   "blocks": 50,
+   "rmsDbfs": -15.4,
+   "loudest50msDbfs": -11.3,
+   "peakDbfs": -5.8
+  }
+ }
+}
