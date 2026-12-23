@@ -40,15 +40,15 @@ iluminado em 6 materiais (desktop) e 3 (celular); a nuvem de partículas é amos
 (`public/assets/models/olwtelet-mark.glb`, 4 704 pontos). O ritmo e a sequência (mosaico → quadros → partículas →
 explosão → grid) são os mesmos. Os 1 450 quadros antigos e o modelo antigo foram retirados.
 
-**Grid**: mapa explícito de 121 posições: Filmes HD Online Grátis no slot 0, Veil no slot 2 (diagonal), cada um
+**Grid**: mapa explícito de 121 posições: Filmes HD Online Grátis no slot 0, Veil no slot 1 (logo acima), cada um
 uma vez por período da malha infinita. As demais posições mostram 5 desenhos de célula vazia (cantos, cruz,
 moldura tracejada, pontos e superfície escura), distribuídos para que vizinhos nunca repitam o desenho. Células vazias
-não têm hover, clique nem foco por teclado. A vista inicial centraliza o projeto publicado (`HOME_FOCUS`). Tab passa
+não têm hover, clique nem foco por teclado. A vista inicial mostra os dois projetos inteiros (`HOME_FOCUS`), também no celular. Tab passa
 pelos projetos e Enter abre. Filtros sem correspondência deixam as posições vazias, sem cópias.
 
-**Lista e filtros**: grupos "Publicados" e "Em desenvolvimento"; contagem "1 projeto publicado · 1 em
-desenvolvimento"; estado vazio com "Ver todos os projetos"; filtros TIPO (Web, Jogo) e CATEGORIA (Cinema, Curadoria,
-Comunidade, Estratégia, Navegador), só com valores existentes.
+**Lista e filtros**: grupos por status, "Publicados" e "Em desenvolvimento", e só aparece o que tem projeto (hoje, os
+dois estão publicados); contagem "2 projetos publicados"; estado vazio com "Ver todos os projetos"; filtros TIPO (Web,
+Jogo) e CATEGORIA (Cinema, Curadoria, Comunidade, Blefe, Multijogador, Navegador), só com valores existentes.
 
 A lista adapta as colunas da réplica ao tamanho real dos textos (`src/components/home/ui/listView.module.css`, seção
 "Olwtelet: real text lengths"). Tipografia, cores, divisórias e espaçamentos são os da réplica.
@@ -86,7 +86,8 @@ os da réplica e se encostavam:
 **Projetos** (URLs em português desde 21/11/2026; as antigas em inglês redirecionam):
 - `/projetos/filmes-hd-online-gratis`: case no mesmo sistema editorial, com "VER O SITE" para o endereço público,
   capturas reais e nota de data das capturas.
-- `/projetos/veil`: apresentação tipográfica marcada "Em desenvolvimento", sem link, sem captura, sem botão de jogar.
+- `/projetos/veil`: página própria no estilo do jogo, com "JOGAR" para o endereço público, uma rodada de blefe para o
+  visitante, uma partida em quadros e as seis cartas (rodada de 23/12/2026, abaixo).
 - Os 140 projetos antigos, as rotas de vagas, as páginas de políticas antigas e o espelho de mídia (`public/remote`,
   ~1,9 GB) saíram. As URLs antigas respondem 404.
 
@@ -1553,6 +1554,65 @@ Build local `g58POH8g15R_f45FLB4Cq` (`.next/BUILD_ID`, o mesmo `"b"` do HTML ser
     - O ganho está aplicado: depois dele, o arquivo dá -16,9 dBFS RMS.
   - **Arquivos das medições**: `docs/evidence/olwtelet/niveis-de-som/` (antes, depois local e depois em produção).
 
+## Veil publicado (23/12/2026)
+
+Pedido do proprietário: o Veil está pronto, em https://veilgame.pages.dev/, e entra no site como projeto publicado.
+
+### O que estava errado
+
+O site descrevia o Veil como um jogo de estratégia inspirado no xadrez. O jogo publicado é outro: **blefe em tempo real,
+com cartas ocultas**. A descrição foi corrigida em todos os lugares: catálogo, página, home, Companhia, Novidades,
+imagem de compartilhamento, categorias e o diagrama "03 Desenvolvimento" de Processo (o tabuleiro virou duas cartas). As
+menções a xadrez e a "em desenvolvimento" nas seções anteriores deste documento são o registro de cada rodada.
+
+### A página `/projetos/veil`
+
+Usa o estilo do próprio jogo: tinta chapada, contorno grosso, retícula, sombra dura e o corte de 12°, com as fontes dele
+(Anybody e Archivo, licença SIL OFL, servidas pelo site em `public/fonts/veil/`). Componentes em
+`src/components/project/slices/veil/`, textos em `scripts/brand/build-content.mjs` (`veilData`).
+
+- **Duvide desta página**: a página recebe duas cartas de um baralho de 15, declara uma ação e o visitante contesta ou
+  permite. Pode ser verdade ou blefe, pela mesma regra do jogo. A carta fechada não está no HTML até ser revelada.
+- **A mesma frase, duas vezes**: quatro quadros de uma partida só. Iris declara Taxas com o Regente na mão, e depois sem
+  ele.
+- **Seis sigilos**: as cartas, com o que cada uma declara e bloqueia.
+- **A mesa inteira no celular** e **A corte está aberta**: os modos, a exigência de conta Google, "Jogar Veil" e "Ler as
+  regras".
+
+O link do projeto ("VER O SITE", "JOGAR") agora também aparece abaixo de 1024 px, nas duas páginas de projeto. Antes, no
+celular, não havia link para o projeto no topo.
+
+### De onde vêm as imagens
+
+As telas de partida são da mesma versão do jogo que está publicada, rodando num ambiente local com jogadores fictícios, e
+a página diz isso. A capa e as cartas usam os vetores do jogo. Detalhes em `assets-src/projects/veil/README.md`.
+
+A mecânica segue a tradição dos jogos de mesa de blefe com papéis ocultos, e o texto diz isso, sem apresentá-la como
+invenção do Veil.
+
+### Outros pontos do site
+
+- **Home**: o Veil passou do slot 2 (diagonal) para o slot 1, logo acima do Filmes HD Online Grátis, e a vista inicial
+  mostra os dois inteiros, também em 390 px. Antes, no celular, o Veil abria quase todo fora da tela.
+- **Novidades**: "Veil está no ar" (23/12/2026) substitui "Veil, em desenvolvimento". O endereço antigo responde 308 para
+  `/novidades/veil-no-ar`. O motivo da placa são os estilhaços do jogo, no lugar das linhas de tabuleiro.
+- **Categorias**: Blefe e Multijogador entram; Estratégia sai.
+
+### Verificação
+
+Build local `96t7MQCYhSbxVeauCrz_r`. Imagens em `docs/evidence/olwtelet/veil-no-ar/`.
+
+- **Código**: tipos sem erros, lint com 0 erros e 49 avisos (os mesmos de antes), build sem avisos.
+- **`verify-olwtelet.mjs`**, atualizado para as URLs em português e para os dois projetos publicados: 0 falhas em home
+  (1440, 768 e 390), filtros (1440), lista, páginas dos dois projetos e Companhia (1440 e 390).
+- **Duvide desta página**: 80 rodadas, em 1440 e 390 px, por clique, toque e teclado. Verdade, blefe e "permitir" sempre
+  coerentes com a mão, nenhuma carta fechada no HTML e o foco sempre no botão seguinte.
+- **Página do Veil** em 320, 390, 768, 1024, 1440, 1920 e 2560 px: sem rolagem horizontal. Em 320, 390, 1440 e 1920:
+  botões com 44 px ou mais, texto a partir de 16 px, console limpo com a política de segurança do site.
+- **Imagens** (`image-audit.mjs`), nas páginas alteradas: nenhuma quebrada, nenhuma resposta de erro.
+- **Áudio** (`audio-tracks.mjs`): os 7 casos aprovados, com a trilha do Veil na publicação nova.
+- **Título da aba** (`tab-title.mjs`): sempre "Olwtelet Productions" nas 16 rotas.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1774,8 +1834,8 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `pJtTyWaHg8zoESMwv-0kt`
-em http://localhost:3000, gerado com os níveis de som de 09/12/2026, a partir do branch publicado
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `96t7MQCYhSbxVeauCrz_r`
+em http://localhost:3000, gerado com o Veil publicado de 23/12/2026, a partir do branch publicado
 `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
