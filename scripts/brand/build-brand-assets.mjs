@@ -626,8 +626,9 @@ async function taskAtlas() {
   for (const { p, row, col } of proj) {
     let buf;
     if (p.uid === 'filmes-hd-online-gratis') {
-      // the working interface: logo, session date, title and credits table of the home (left 1800 px of 2880×1800)
-      buf = await sharp(path.join(CAPTURES, 'd-home.jpg')).extract({ left: 0, top: 0, width: 1800, height: 1800 }).resize(MC, MC).png().toBuffer();
+      // the working interface: logo, session date, title and credits table of the home (left 1792 px of 2880×1800), below
+      // the 7 px colour-bar strip at the top of the page, which became a stray coloured line on the edge of the tile
+      buf = await sharp(path.join(CAPTURES, 'd-home.jpg')).extract({ left: 0, top: 8, width: 1792, height: 1792 }).resize(MC, MC).png().toBuffer();
     } else {
       // Veil: the Regente and a card face down, with the game's vectors
       await renderer();
