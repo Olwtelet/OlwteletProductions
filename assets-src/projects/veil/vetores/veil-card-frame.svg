@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-labelledby="t d">
+  <title id="t">Veil — moldura de carta</title>
+  <desc id="d">Desenho vetorial autoral do Veil, sem asset externo. Moldura art déco com degraus nos cantos. Os fios usam currentColor: é a cor deles que o estado da carta troca.</desc>
+  <path fill="none" stroke="#0F1015" stroke-width="18" d="M 0 0H240V320H0Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M 6.5 6.5H233.5V313.5H6.5Z"/>
+  <g transform="translate(240 0) scale(-1 1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+  <g transform="translate(0 320) scale(1 -1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+  <g transform="translate(240 320) scale(-1 -1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+</svg>

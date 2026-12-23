@@ -6,6 +6,7 @@
 //   src/content/brand-mark.ts                        the same mark as vector faces (IoU 0.9946 with the attachment)
 //   src/content/brand.ts                             names, projects, categories, statuses
 //   assets-src/projects/filmes-hd-online-gratis/*    captures of the live site (2026-11-16, see that folder's README)
+//   assets-src/projects/veil/*                       the game's vectors and captures (2026-12-23, see that folder's README)
 // Raster logo files come from the attachment itself (luminance → alpha, optical crop). Vector files, renders and
 // small icons come from the vector faces. Renders use Chrome (Playwright) with the site's own font files for text.
 import fs from 'node:fs';
@@ -15,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { BRAND, PROJECTS, KINDS, CATEGORIES, STATUS_LABEL } from '../../src/content/brand.ts';
 import { MARK_FACES, MARK_VIEWBOX, MARK_PATH } from '../../src/content/brand-mark.ts';
+import { renderVeil, veilArt } from './veil-art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(path.join(ROOT, 'package.json'));
@@ -568,46 +570,39 @@ async function taskCases() {
   note(P('public/brand/og-filmes-hd-online-gratis.jpg'));
 }
 
-// Veil: typographic composition, labelled as a project presentation (no gameplay exists to capture)
-// `dark`: the discreet version of the work-grid thumbnail (an entry in development must not outshine the published
-// project); the Veil page and its Open Graph image keep the light paper version.
-function veilOps(w, h, { square = false, dark = false } = {}) {
-  const [ink, paper, line, veil] = dark
-    ? ['#CFCBC3', '#121212', 'rgba(207,203,195,0.16)', 'rgba(207,203,195,0.05)']
-    : ['#111111', '#E4E2DD', 'rgba(17,17,17,0.22)', 'rgba(17,17,17,0.07)'];
-  const ops = [{ t: 'fill', c: paper }];
-  const n = 8;
-  const side = square ? w * 0.62 : h * 0.66;
-  const gx = square ? (w - side) / 2 : w - side - w * 0.08;
-  const gy = square ? h * 0.13 : (h - side) / 2;
-  const cell = side / n;
-  // a few veiled squares (no pieces, no board state: a graphic reference to the chess grid only)
-  const veiled = [[1, 2], [2, 5], [3, 3], [4, 4], [5, 1], [6, 6], [2, 1], [5, 5], [6, 3]];
-  for (const [r, c] of veiled) ops.push({ t: 'box', c: veil, x: gx + c * cell, y: gy + r * cell, w: cell, h: cell });
-  for (let i = 0; i <= n; i++) {
-    ops.push({ t: 'line', c: line, lw: square ? 1.5 : 1.5, x1: gx + i * cell, y1: gy, x2: gx + i * cell, y2: gy + side });
-    ops.push({ t: 'line', c: line, lw: square ? 1.5 : 1.5, x1: gx, y1: gy + i * cell, x2: gx + side, y2: gy + i * cell });
-  }
-  const mono = MONO();
-  if (square) {
-    ops.push({ t: 'text', s: 'VEIL', x: w / 2, y: h * 0.93, font: `900 ${Math.round(w * 0.2)}px 'Helvetica Now'`, c: ink, align: 'center', ls: -Math.round(w * 0.006) });
-  } else {
-    ops.push({ t: 'text', s: 'VEIL', x: w * 0.06, y: h * 0.86, font: `900 ${Math.round(h * 0.34)}px 'Helvetica Now'`, c: ink, ls: -Math.round(h * 0.008) });
-    ops.push({ t: 'text', s: 'APRESENTAÇÃO DO PROJETO', x: w * 0.06, y: h * 0.12, font: `700 ${Math.round(h * 0.022)}px ${mono}`, c: ink, ls: 1 });
-    ops.push({ t: 'text', s: STATUS_LABEL['in-development'].toUpperCase(), x: w * 0.06, y: h * 0.12 + h * 0.036, font: `700 ${Math.round(h * 0.022)}px ${mono}`, c: 'rgba(17,17,17,0.55)', ls: 1 });
-    ops.push({ t: 'text', s: 'Jogo de estratégia para navegador\ninspirado no xadrez.', x: w * 0.06, y: h * 0.36, lh: h * 0.05, font: `500 ${Math.round(h * 0.04)}px 'Helvetica Now'`, c: ink });
-    ops.push({ t: 'text', s: 'COMPOSIÇÃO GRÁFICA, NÃO É CAPTURA DO JOGO', x: gx + side, y: gy + side + h * 0.05, font: `700 ${Math.round(h * 0.022)}px ${mono}`, c: dark ? 'rgba(207,203,195,0.6)' : 'rgba(17,17,17,0.6)', align: 'right', ls: 1 });
-  }
-  return ops;
-}
+// Veil: compositions with the game's own vectors (veil-art.mjs), the cards of the page as single files (art + frame) and
+// the captures of the published version (assets-src/projects/veil/README.md)
+const VEIL_SRC = P('assets-src/projects/veil');
+export const VEIL_CARDS = ['regente', 'lamina', 'corsario', 'diplomata', 'guardia', 'inquisidor'];
 async function taskVeil() {
   const out = P('public/projects/veil');
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
-  const hero = await scene(2400, 1350, veilOps(2400, 1350));
-  await sharp(hero).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(out, 'veil-apresentacao.jpg'));
-  const og = await scene(1200, 630, veilOps(1200, 630));
-  await sharp(og).jpeg({ quality: 86, mozjpeg: true }).toFile(P('public/brand/og-veil.jpg'));
+  await renderer();
+  // flat reds next to ink: full chroma, or the edges bleed
+  const jpeg = (quality) => ({ quality, mozjpeg: true, chromaSubsampling: '4:4:4' });
+  const art = veilArt(ROOT);
+  await sharp(await renderVeil(browser, art.hero)).jpeg(jpeg(86)).toFile(path.join(out, 'veil-capa.jpg'));
+  await sharp(await renderVeil(browser, art.og)).jpeg(jpeg(86)).toFile(P('public/brand/og-veil.jpg'));
+
+  const vector = (name) => fs.readFileSync(path.join(VEIL_SRC, 'vetores', `${name}.svg`), 'utf8');
+  const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<(title|desc)[\s\S]*?<\/\1>\s*/g, '');
+  const frame = inner(vector('veil-card-frame'));
+  const single = (name, framed) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">${inner(vector(name))}${framed ? `<g color="#F0AC2C">${frame}</g>` : ''}</svg>\n`;
+  for (const id of VEIL_CARDS) {
+    write(path.join(out, 'cartas', `${id}.svg`), single(`carta-${id}`, true));
+    write(path.join(out, 'sigilos', `${id}.svg`), vector(`sigil-${id}`));
+  }
+  write(path.join(out, 'cartas/verso.svg'), single('veil-card-back', false));
+
+  // the four panels: the table and the hand, without the site's header nor the empty right side (2280×1530 of 2880×1800).
+  // The right-hand panels are cut along their left edge on the page: a margin of the game's own canvas keeps the cut off
+  // the cards
+  const panel = (from, margin) => sharp(path.join(VEIL_SRC, `${from}.jpg`)).extract({ left: 0, top: 270, width: 2280 - margin, height: 1530 }).extend({ left: margin, background: '#0F1015' });
+  const captures = [['d-declara-com-regente', 0], ['d-contestacao-perdida', 100], ['d-declara-sem-regente', 0], ['d-blefe-descoberto', 100]];
+  for (const [k, [from, margin]] of captures.entries()) await panel(from, margin).jpeg(jpeg(84)).toFile(path.join(out, `quadro-${k + 1}.jpg`));
+  for (const n of ['d-mesa-privada', 'd-vitoria']) await sharp(path.join(VEIL_SRC, `${n}.jpg`)).resize({ width: 2400 }).jpeg(jpeg(84)).toFile(path.join(out, `${n}.jpg`));
+  for (const n of ['m-contestar', 'm-influencia-revelada', 'm-derrota']) await sharp(path.join(VEIL_SRC, `${n}.jpg`)).jpeg(jpeg(86)).toFile(path.join(out, `${n}.jpg`));
   note(out);
   note(P('public/brand/og-veil.jpg'));
 }
@@ -634,7 +629,9 @@ async function taskAtlas() {
       // the working interface: logo, session date, title and credits table of the home (left 1800 px of 2880×1800)
       buf = await sharp(path.join(CAPTURES, 'd-home.jpg')).extract({ left: 0, top: 0, width: 1800, height: 1800 }).resize(MC, MC).png().toBuffer();
     } else {
-      buf = await sharp(await scene(1200, 1200, veilOps(1200, 1200, { square: true, dark: true }))).resize(MC, MC).png().toBuffer();
+      // Veil: the Regente and a card face down, with the game's vectors
+      await renderer();
+      buf = await sharp(await renderVeil(browser, veilArt(ROOT).tile)).resize(MC, MC).png().toBuffer();
     }
     media.push({ input: buf, left: col * MC, top: row * MC });
     alpha.push({ input: await sharp({ create: { width: MC, height: MC, channels: 3, background: '#ffffff' } }).png().toBuffer(), left: col * MC, top: row * MC });

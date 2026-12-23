@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+  <path fill="#F5EFE0" d="M0 0H240V320H0Z"/>
+  <path fill="#CFC6B0" d="M 120 120 378.7 146 368.7 195.9ZM 120 120 349.1 243 320.7 285.3ZM 120 120 284.6 321.3 242.1 349.5ZM 120 120 195 368.9 145 378.8ZM 120 120 94 378.7 44.1 368.7ZM 120 120 -3 349.1 -45.3 320.7ZM 120 120 -81.3 284.6 -109.5 242.1ZM 120 120 -128.9 195 -138.8 145ZM 120 120 -138.7 94 -128.7 44.1ZM 120 120 -109.1 -3 -80.7 -45.3ZM 120 120 -44.6 -81.3 -2.1 -109.5ZM 120 120 45 -128.9 95 -138.8ZM 120 120 146 -138.7 195.9 -128.7ZM 120 120 243 -109.1 285.3 -80.7ZM 120 120 321.3 -44.6 349.5 -2.1ZM 120 120 368.9 45 378.8 95Z"/>
+  <g>
+  <g fill="none" stroke="#E52227" stroke-linecap="round" stroke-dasharray="0 10">
+  <path d="M 4 6H240" stroke-width="9.2"/>
+  <path d="M 9 14.6H240" stroke-width="8.4"/>
+  <path d="M 4 23.2H240" stroke-width="7.7"/>
+  <path d="M 9 31.8H240" stroke-width="6.9"/>
+  <path d="M 4 40.4H240" stroke-width="6.1"/>
+  <path d="M 9 49H240" stroke-width="5.4"/>
+  <path d="M 4 57.6H240" stroke-width="4.6"/>
+  <path d="M 9 66.2H240" stroke-width="3.8"/>
+  <path d="M 4 74.8H240" stroke-width="3.1"/>
+  <path d="M 9 83.4H240" stroke-width="2.3"/>
+  <path d="M 4 92H240" stroke-width="1.5"/>
+  <path d="M 9 100.6H240" stroke-width="0.8"/>
+  </g>
+  </g>
+  <path fill="#E52227" d="M 0 320 0 214 70 320Z"/>
+  <path fill="#E52227" d="M 240 320 240 214 170 320Z"/>
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 74 98 14 20 16 52 2 46 12 78 2 80 40 122 74 126Z"/>
+  <path fill="#A9690B" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 166 98 226 20 224 52 238 46 228 78 238 80 200 122 166 126Z"/>
+  <path fill="none" stroke="#0F1015" stroke-width="3" d="M22 46 68 104M16 74 62 112"/>
+  <path fill="none" stroke="#0F1015" stroke-width="3" d="M218 46 172 104M224 74 178 112"/>
+  <path fill="#E52227" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 112 46 104 8 120 -6 136 8 128 46Z"/>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 66 140 72 66 120 30 168 66 174 140 150 176 90 176Z"/>
+  <path fill="#F5EFE0" d="M 72 66 120 30 120 66 88 86Z"/>
+  <path fill="#CFC6B0" d="M 168 66 120 30 120 66 152 86Z"/>
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="3" stroke-linejoin="miter" d="M 120 56 130 82 126 150 114 150 110 82Z"/>
+  <path fill="#E52227" d="M 113 94.6 96.6 121.8 70.7 130.3 82 113.7Z"/>
+  <path fill="#F0AC2C" d="M 175 83.9 156.4 118.4 126.9 129.3 139.7 108.2Z"/>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="4" stroke-linejoin="miter" d="M 120 140 218 156 212 230 120 322 28 230 22 156Z"/>
+  <path fill="#F0AC2C" d="M 120 151 207 165 201 226 120 308 39 226 33 165Z"/>
+  <path fill="#0F1015" d="M 120 163 195 175 190 221 120 292 50 221 45 175Z"/>
+  <path fill="#E52227" d="M 120 172 120 281 58 217 54 183Z"/>
+  <path fill="#F5EFE0" d="M 120 172 186 183 182 217 120 281Z"/>
+  <path fill="#0F1015" d="M 120 182 146 223 120 264 94 223Z"/>
+  <path fill="#F0AC2C" d="M 139 204.1 124.9 233.7 102.5 243 112.2 224.9Z"/>
+  <g color="#F0AC2C">
+  <path fill="#0F1015" d="M 0 0H70L52 66 0 76Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M 66 0 49 64 0 73"/>
+  <g fill="currentColor" transform="translate(12 13) scale(.82)">
+  <path fill-rule="evenodd" d="M24 2 43 9 41 28 24 46 7 28 5 9ZM33 15 21 22 15 33 28 26Z"/>
+  </g>
+  </g>
+<g color="#F0AC2C">
+  <path fill="none" stroke="#0F1015" stroke-width="18" d="M 0 0H240V320H0Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M 6.5 6.5H233.5V313.5H6.5Z"/>
+  <g transform="translate(240 0) scale(-1 1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+  <g transform="translate(0 320) scale(1 -1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+  <g transform="translate(240 320) scale(-1 -1)">
+  <path fill="#0F1015" d="M 0 0H44V8H30V16H20V26H12V40H0Z"/>
+  <path fill="currentColor" d="M 5 5H40V8H27V14H17V24H9V36H5Z"/>
+  <path fill="#0F1015" d="M 11 11H22V13H13V22H11Z"/>
+  </g>
+</g></svg>
