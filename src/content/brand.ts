@@ -82,7 +82,8 @@ export const CATEGORIES = {
   cinema: 'Cinema',
   curadoria: 'Curadoria',
   comunidade: 'Comunidade',
-  estrategia: 'Estratégia',
+  blefe: 'Blefe',
+  multijogador: 'Multijogador',
   navegador: 'Navegador',
 } as const;
 export type ProjectCategory = keyof typeof CATEGORIES;
@@ -125,14 +126,15 @@ export const PROJECTS: readonly BrandProject[] = [
     uid: 'veil',
     id: 'olwtelet-veil',
     title: 'Veil',
-    status: 'in-development',
+    status: 'published',
     kind: 'jogo',
-    categories: ['estrategia', 'navegador'],
-    summary: 'Um jogo de estratégia para navegador inspirado no xadrez, em desenvolvimento.',
-    url: null,
-    urlLabel: null,
-    theme: { primaryColor: '#111111', secondaryColor: '#E4E2DD' },
-    gridSlot: 2,
+    categories: ['blefe', 'multijogador', 'navegador'],
+    summary: 'Um jogo de blefe em tempo real para navegador: declare, duvide e sobreviva à corte com duas influências e nenhuma certeza.',
+    url: 'https://veilgame.pages.dev/',
+    urlLabel: 'veilgame.pages.dev',
+    // the game's own canvas and ivory (its identity, "Corte")
+    theme: { primaryColor: '#F5EFE0', secondaryColor: '#0F1015' },
+    gridSlot: 1,
   },
 ];
 

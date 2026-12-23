@@ -61,9 +61,68 @@ export interface NewsPost {
 }
 
 const FILMES = '/projects/filmes-hd-online-gratis';
+const VEIL = '/projects/veil';
 
 /** Newest first: the first post is the lead of the index. */
 export const NEWS_POSTS: readonly NewsPost[] = [
+  {
+    slug: 'veil-no-ar',
+    title: 'Veil está no ar',
+    project: 'veil',
+    kind: 'lancamento',
+    date: '2026-12-23',
+    standfirst: 'O segundo projeto publicado da Olwtelet Productions é um jogo de blefe em tempo real para navegador. Você declara a ação de um personagem, e ter a carta é opcional.',
+    cover: {
+      src: `${VEIL}/veil-capa.jpg`,
+      width: 2400,
+      height: 1350,
+      alt: 'Os seis sigilos do Veil abertos em leque, com uma carta fechada no centro',
+    },
+    body: [
+      { type: 'heading', text: 'Declare, duvide, sobreviva' },
+      {
+        type: 'paragraph',
+        text: 'Cada pessoa começa com duas influências ocultas. No seu turno, escolhe uma ação, e as mais fortes pertencem a personagens: para usar uma delas, basta declarar que tem a carta.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Qualquer pessoa pode contestar. Se a declaração era falsa, quem declarou perde uma influência; se era verdadeira, perde quem duvidou. Sem as duas, a pessoa sai da corte. A última na mesa vence.',
+      },
+      {
+        type: 'figure',
+        wide: true,
+        image: { src: `${VEIL}/quadro-3.jpg`, width: 2280, height: 1530, alt: 'Mesa do Veil: "Você declara Taxas", com Lâmina e Guardiã na mão', caption: 'Um blefe em andamento: a declaração pede o Regente, e na mão estão a Lâmina e a Guardiã.' },
+      },
+      { type: 'heading', text: 'Uma mesa, um código' },
+      {
+        type: 'paragraph',
+        text: 'A mesa privada é aberta com um código ou um link e recebe de 2 a 6 pessoas no clássico. Há também o duelo com escolha para duas pessoas, mesas de 7 a 10 e uma variante com o Inquisidor no lugar do Diplomata. O ranqueado é de 3 a 6, com relógio rápido.',
+      },
+      {
+        type: 'figure',
+        image: { src: `${VEIL}/d-mesa-privada.jpg`, width: 2400, height: 1500, alt: 'Mesa privada do Veil com o código da mesa e quatro pessoas sentadas', caption: 'A mesa privada, antes de a partida começar.' },
+      },
+      { type: 'heading', text: 'A carta não sai do servidor' },
+      {
+        type: 'paragraph',
+        text: 'Em um jogo de blefe, o segredo é a regra. A identidade das influências fica no servidor até o momento em que a partida manda revelar, e nenhuma outra tela a recebe antes disso.',
+      },
+      {
+        type: 'pair',
+        images: [
+          { src: `${VEIL}/m-contestar.jpg`, width: 780, height: 1688, alt: 'Veil no celular: uma declaração com os botões Contestar e Permitir' },
+          { src: `${VEIL}/m-influencia-revelada.jpg`, width: 780, height: 1688, alt: 'Veil no celular: a carta Lâmina cortada ao meio sobre a mesa' },
+        ],
+        caption: 'No celular: a hora de contestar e a influência perdida por quem blefou.',
+      },
+      { type: 'paragraph', text: 'O Veil roda no navegador do computador e do celular. Para jogar é preciso entrar com uma conta Google. Nada é cobrado.' },
+      { type: 'note', text: 'A capa usa os desenhos do próprio jogo. As telas são capturas da versão publicada em dezembro de 2026, em partidas de demonstração com jogadores fictícios.' },
+    ],
+    links: [
+      { text: 'Jogar em veilgame.pages.dev', href: 'https://veilgame.pages.dev/', external: true },
+      { text: 'Ver o projeto', href: '/projetos/veil' },
+    ],
+  },
   {
     slug: 'filmes-hd-online-gratis-no-ar',
     title: 'Filmes HD Online Grátis está no ar',
@@ -120,28 +179,6 @@ export const NEWS_POSTS: readonly NewsPost[] = [
     links: [
       { text: 'Visitar filmeshdonlinegratis.vercel.app', href: 'https://filmeshdonlinegratis.vercel.app/', external: true },
       { text: 'Ver o projeto', href: '/projetos/filmes-hd-online-gratis' },
-    ],
-  },
-  {
-    slug: 'veil-em-desenvolvimento',
-    title: 'Veil, em desenvolvimento',
-    project: 'veil',
-    kind: 'desenvolvimento',
-    standfirst: 'Veil é o projeto em desenvolvimento da Olwtelet Productions: um jogo de estratégia para navegador inspirado no xadrez.',
-    cover: {
-      src: '/projects/veil/veil-apresentacao.jpg',
-      width: 2400,
-      height: 1350,
-      alt: 'Composição tipográfica de apresentação do Veil (não é uma captura do jogo)',
-      caption: 'Composição gráfica de apresentação. Não é uma captura do jogo.',
-    },
-    body: [
-      { type: 'paragraph', text: 'Ainda não há versão pública do jogo. As atualizações do Veil entram nesta seção à medida que forem confirmadas.' },
-      { type: 'paragraph', text: 'Para conversar sobre o Veil, use o contato da Olwtelet Productions.' },
-    ],
-    links: [
-      { text: 'Ver a apresentação', href: '/projetos/veil' },
-      { text: 'Falar sobre o Veil', href: '/contato' },
     ],
   },
 ];

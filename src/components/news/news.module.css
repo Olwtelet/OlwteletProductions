@@ -249,13 +249,26 @@
 .PerforationsBottom {
   bottom: clamp(12px, 1.7vw, 30px);
 }
-/* Veil: the lines of a board (8 × 8), the geometry of its presentation composition */
-.PlateBoard {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--plate-ink) 11%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--plate-ink) 11%, transparent) 1px, transparent 1px);
-  background-position: -1px -1px;
-  background-size: 12.5% 12.5%;
+/* Veil: the two cuts of every face of the game, red on the left and gold on the right (flat inks, its 12° slant) */
+.PlateCuts {
+  padding-inline: clamp(30px, 6vw, 112px);
+}
+.PlateCuts::before,
+.PlateCuts::after {
+  aspect-ratio: 27 / 72;
+  clip-path: polygon(100% 0, 64% 65%, 0 100%, 35% 35%);
+  content: "";
+  height: 72%;
+  position: absolute;
+  top: 14%;
+}
+.PlateCuts::before {
+  background: #8e1016;
+  left: clamp(6px, 1.2vw, 22px);
+}
+.PlateCuts::after {
+  background: #a9690b;
+  right: clamp(6px, 1.2vw, 22px);
 }
 
 /* ------------------------------------------------------------------ index: nameplate */

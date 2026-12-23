@@ -10,6 +10,8 @@ import CaseStudyMedia from './slices/CaseStudyMedia';
 import Carousel from './slices/Carousel';
 import CopySection from './slices/CopySection';
 import HeroVideo from './slices/HeroVideo';
+import VeilDoubt from './slices/veil/VeilDoubt';
+import { VeilChair, VeilComic, VeilCourt, VeilEnd } from './slices/veil/VeilSlices';
 
 type SliceProps = { slice: PrismicData; index: number; slices: PrismicData[]; context: Record<string, unknown> };
 
@@ -18,6 +20,12 @@ const COMPONENTS: Record<string, ComponentType<SliceProps>> = {
   carousel: Carousel,
   copy_section: CopySection,
   hero_video: HeroVideo,
+  // Olwtelet: blocks drawn for one project (Veil), in the game's own visual language
+  veil_doubt: VeilDoubt,
+  veil_comic: VeilComic,
+  veil_court: VeilCourt,
+  veil_chair: VeilChair,
+  veil_end: VeilEnd,
 };
 
 export function SliceZone({ slices = [], context = {} }: { slices?: PrismicData[]; context?: Record<string, unknown> }) {

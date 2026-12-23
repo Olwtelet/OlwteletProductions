@@ -20,6 +20,8 @@ const out = (f, obj) => {
   console.log('[content]', f, fs.statSync(P('src/content', f)).size, 'bytes');
 };
 const NOW = '2026-11-16T00:00:00+0000';
+/** the day a project's page changed, when it is not NOW */
+const UPDATED = { veil: '2026-12-23T00:00:00+0000' };
 const meta = { generator: 'scripts/brand/build-content.mjs', source: 'src/content/brand.ts', note: 'Olwtelet Productions content (pt-BR).' };
 
 // ------------------------------------------------------------------------------------------------ rich-text helpers
@@ -128,8 +130,26 @@ async function filmesData(p) {
   };
 }
 
+// Veil: the texts restate the game's published pages (veilgame.pages.dev, "/" and "/rules", read on 2026-12-23) and what its
+// screens show. The characters' powers are the game's rules, word for word where they are short.
+const VEIL = '/projects/veil';
+const VEIL_SIGILS = [
+  { id: 'regente', name: 'Regente', the: 'o Regente', declares: 'Taxas: recebe 3 moedas', blocks: 'Ajuda Externa', note: null },
+  { id: 'lamina', name: 'Lâmina', the: 'a Lâmina', declares: 'Assassinar: paga 3 moedas', blocks: null, note: null },
+  { id: 'corsario', name: 'Corsário', the: 'o Corsário', declares: 'Extorquir: toma até 2 moedas', blocks: 'Extorsão', note: null },
+  { id: 'diplomata', name: 'Diplomata', the: 'o Diplomata', declares: 'Trocar: compra 2 cartas e devolve 2', blocks: 'Extorsão', note: null },
+  { id: 'guardia', name: 'Guardiã', the: 'a Guardiã', declares: null, blocks: 'Assassinato', note: null },
+  { id: 'inquisidor', name: 'Inquisidor', the: 'o Inquisidor', declares: 'Trocar 1 carta ou Investigar', blocks: 'Extorsão', note: 'entra no lugar do Diplomata' },
+];
+const veilImage = async (file, alt) => {
+  const url = `${VEIL}/${file}.jpg`;
+  const [width, height] = await dims(url);
+  return { url, width, height, alt };
+};
+const veilSlice = (type, primary) => ({ variation: 'default', version: 'initial', items: [], primary, id: `${type}$veil`, slice_type: type, slice_label: null });
+
 async function veilData(p) {
-  const hero = '/projects/veil/veil-apresentacao.jpg';
+  const hero = `${VEIL}/veil-capa.jpg`;
   const [w, h] = await dims(hero);
   return {
     launch_date: null,
@@ -150,20 +170,78 @@ async function veilData(p) {
         alternate_media: { link_type: 'Any' },
         summary: [para(p.summary)],
         media_overscale: false,
-        alt_tag: 'Composição tipográfica de apresentação do Veil (não é uma captura do jogo)',
+        alt_tag: 'Os seis sigilos do Veil abertos em leque, com uma carta fechada no centro',
       },
     ],
     about: [
       {
         description: [
-          para('Veil é o projeto em desenvolvimento da Olwtelet Productions: um jogo de estratégia para navegador inspirado no xadrez.'),
-          para('Esta página é uma apresentação do projeto. Ainda não há versão pública, e a imagem acima é uma composição gráfica, não uma captura do jogo.'),
+          para('Veil é um jogo de blefe em tempo real da Olwtelet Productions, jogado no navegador. Cada pessoa começa com duas influências ocultas. No seu turno, escolhe uma ação, e as mais fortes pertencem a personagens: para usar uma delas, basta declarar que tem a carta.'),
+          para('Qualquer pessoa pode contestar. Se a declaração era falsa, quem declarou perde uma influência. Se era verdadeira, perde quem duvidou. Sem as duas influências, a pessoa sai da corte, e a última na mesa vence.'),
+          para('A mecânica segue a tradição dos jogos de mesa de blefe com papéis ocultos. A corte é do Veil: seis personagens desenhados como quadrinho impresso, com tinta chapada, contorno grosso, retícula e dois cortes no lugar dos olhos.'),
         ],
       },
     ],
     awards: [],
-    live_experience: [],
-    slices: [],
+    live_experience: [{ url: { link_type: 'Web', url: p.url, target: '_blank' }, label: p.urlLabel, verb: 'JOGAR' }],
+    slices: [
+      veilSlice('veil_doubt', {
+        title: 'Duvide desta página.',
+        description: 'Ela tem duas cartas fechadas e acaba de declarar uma ação. Como no Veil, não precisa ter a carta para isso.',
+        sigils: VEIL_SIGILS.filter((x) => x.id !== 'inquisidor').map(({ id, name, the }) => ({ id, name, the })),
+        claims: [
+          { sigil: 'regente', action: 'Taxas', effect: 'Se ninguém contestar, ela recebe 3 moedas.', passed: 'A página recebe 3 moedas.' },
+          { sigil: 'corsario', action: 'Extorquir', effect: 'Se ninguém contestar, ela toma até 2 moedas suas.', passed: 'A página toma 2 moedas suas.' },
+          { sigil: 'diplomata', action: 'Trocar', effect: 'Se ninguém contestar, ela compra 2 cartas do baralho e devolve 2.', passed: 'A página troca de cartas com o baralho.' },
+        ],
+      }),
+      veilSlice('veil_comic', {
+        title: 'A mesma frase, duas vezes.',
+        description: 'Quatro quadros de uma partida, vistos da cadeira de Iris. O que a mesa ouve é igual nas duas declarações. O que muda está na mão.',
+        panels: [
+          { image: await veilImage('quadro-1', 'Mesa do Veil: "Você declara Taxas", com as cartas Lâmina e Regente na mão de Iris'), lead: 'Iris tem o Regente.', text: 'Declara Taxas, e é verdade: a carta está na mão, ao lado da Lâmina.' },
+          { image: await veilImage('quadro-2', 'Mesa do Veil: "Corvo perde uma influência. Contestação perdida", com Lâmina e Guardiã na mão de Iris'), lead: 'Corvo contesta e erra.', text: 'Perde uma influência. O Regente mostrado volta ao baralho, e a Guardiã entra no lugar dele.' },
+          { image: await veilImage('quadro-3', 'Mesa do Veil: "Você declara Taxas" outra vez, com Lâmina e Guardiã na mão de Iris'), lead: 'Na vez seguinte, Iris repete.', text: 'Declara Taxas de novo, com as mesmas palavras. O Regente já não está na mão.' },
+          { image: await veilImage('quadro-4', 'Mesa do Veil: "Você perde uma influência. Blefe descoberto", com a escolha entre revelar Lâmina ou Guardiã'), lead: 'Corvo contesta outra vez.', text: 'Blefe descoberto. Agora é Iris quem escolhe a influência que vai perder.' },
+        ],
+      }),
+      veilSlice('veil_court', {
+        title: 'Seis sigilos.',
+        description: 'Cada um dá uma ação, um bloqueio ou os dois. Nenhum impede alguém de dizer que tem outro.',
+        sigils: VEIL_SIGILS.map(({ id, name, declares, blocks, note }) => ({ id, name, declares, blocks, note })),
+      }),
+      veilSlice('veil_chair', {
+        title: 'A mesa inteira no celular.',
+        paragraphs: [
+          'Cada pessoa vê a partida da própria cadeira. As suas cartas ficam no servidor até a regra mandar revelar, e nenhuma outra tela as recebe antes disso.',
+          'Para jogar é preciso entrar com uma conta Google. Nada é cobrado.',
+        ],
+        tables: [
+          { name: 'Mesa privada', text: 'Clássico de 2 a 6 pessoas, aberto com um código ou um link.' },
+          { name: 'Outras regras', text: 'Duelo com escolha para 2 pessoas, mesas de 7 a 10 e a variante com o Inquisidor.' },
+          { name: 'Ranqueado', text: 'Clássico de 3 a 6 pessoas, com relógio rápido.' },
+        ],
+        phones: [
+          { image: await veilImage('m-contestar', 'Veil no celular: Iris declara Taxas, com os botões Contestar e Permitir'), caption: 'A segunda declaração de Iris, na tela de Corvo.' },
+          { image: await veilImage('m-influencia-revelada', 'Veil no celular: a carta Lâmina de Iris cortada ao meio sobre a mesa'), caption: 'A Lâmina de Iris, cortada depois do blefe.' },
+        ],
+      }),
+      veilSlice('veil_end', {
+        title: 'A corte está aberta.',
+        description: 'Toda partida termina com uma pessoa só na mesa. O Veil já pode ser jogado, no computador ou no celular.',
+        links: [
+          { text: 'Jogar Veil', href: p.url },
+          { text: 'Ler as regras', href: `${p.url}rules` },
+        ],
+        screens: [
+          await veilImage('d-vitoria', 'Fim de partida no computador de Iris: "Vitória. Resta apenas você. A corte é sua", com as insígnias conquistadas'),
+          await veilImage('m-derrota', 'O mesmo fim de partida no celular de Corvo: "Derrota. Iris venceu"'),
+        ],
+      }),
+      copySlice('imagens', 'Sobre as imagens', [
+        'A capa e as cartas desta página usam os desenhos do próprio jogo. As telas são capturas da versão publicada em dezembro de 2026, em partidas de demonstração com jogadores fictícios.',
+      ]),
+    ],
     meta_title: null,
     meta_description: p.summary,
     meta_image: img('/brand/og-veil.jpg', 1200, 630, 'Veil'),
@@ -184,7 +262,7 @@ async function buildProjects() {
       inSitemap: true,
       cmsOrderIndex: i++,
       first_publication_date: NOW,
-      last_publication_date: NOW,
+      last_publication_date: UPDATED[p.uid] ?? NOW,
       tags: [],
       lang: 'pt-br',
       alternate_languages: [],
@@ -237,7 +315,7 @@ function buildHome() {
       h1: [`${BRAND.name}: software, jogos e experiências digitais.`],
       p: [
         `Espaço de criação independente de ${BRAND.creator.name} (${BRAND.creator.pseudonym}), em ${BRAND.location.city}.`,
-        'Projeto publicado: Filmes HD Online Grátis, curadoria cinematográfica com sessões ao vivo no Discord. Em desenvolvimento: Veil, jogo de estratégia para navegador inspirado no xadrez.',
+        'Projetos publicados: Filmes HD Online Grátis, curadoria cinematográfica com sessões ao vivo no Discord, e Veil, jogo de blefe em tempo real para navegador.',
       ],
     },
     workGridConfig: {},
@@ -331,9 +409,9 @@ async function buildAbout() {
   const studioCarousel = [
     await imgOf(`${CASE}/d-home-drag.jpg`, 'Filmes HD Online Grátis: sessão em destaque'),
     await imgOf(`${CASE}/d-sessao-18.jpg`, 'Filmes HD Online Grátis: ficha técnica'),
-    await imgOf('/projects/veil/veil-apresentacao.jpg', 'Veil: composição de apresentação'),
+    await imgOf('/projects/veil/veil-capa.jpg', 'Veil: os seis sigilos em leque'),
     await imgOf(`${CASE}/d-programacao.jpg`, 'Filmes HD Online Grátis: programação'),
-    await imgOf(`${CASE}/d-sessao-50.jpg`, 'Filmes HD Online Grátis: leituras'),
+    await imgOf('/projects/veil/d-vitoria.jpg', 'Veil: fim de partida'),
     await imgOf(`${CASE}/d-sobre.jpg`, 'Filmes HD Online Grátis: página Sobre'),
   ];
   sectionN = 0;
@@ -341,14 +419,14 @@ async function buildAbout() {
     cols('Estúdio', 'SOFTWARE, JOGOS E EXPERIÊNCIAS DIGITAIS.', { pageTitle: true, id: 'studio-title' }),
     carousel('studio', studioCarousel),
     cols('Sobre', `A ${BRAND.name} é o espaço de criação independente de ${BRAND.creator.name}. A partir de ${BRAND.location.city}, reúne projetos próprios de software, jogos e aplicações web, com atenção à arquitetura, à interface e ao comportamento de cada experiência.`, { id: 'studio-sobre' }),
-    cols('Projetos', 'O primeiro projeto publicado é Filmes HD Online Grátis, uma curadoria cinematográfica com programação de sessões ao vivo no Discord. Também está em desenvolvimento Veil, um jogo de estratégia inspirado no xadrez. A proposta é construir um catálogo autoral, projeto por projeto.', { id: 'studio-projetos' }),
+    cols('Projetos', 'O primeiro projeto publicado foi Filmes HD Online Grátis, uma curadoria cinematográfica com programação de sessões ao vivo no Discord. O segundo é Veil, um jogo de blefe em tempo real para navegador. A proposta é construir um catálogo autoral, projeto por projeto.', { id: 'studio-projetos' }),
     row('studio-filmes', '01', 'Filmes HD Online Grátis', 'Publicado.\n\nCuradoria cinematográfica independente com programação, textos sobre os filmes e sessões ao vivo no Discord.', {
       link: { text: 'Ver o projeto', href: projectPath('filmes-hd-online-gratis') },
       image: await imgOf(`${CASE}/d-home.jpg`, 'Filmes HD Online Grátis'),
     }),
-    row('studio-veil', '02', 'Veil', 'Em desenvolvimento.\n\nJogo de estratégia para navegador inspirado no xadrez. Ainda sem versão pública.', {
-      link: { text: 'Ver a apresentação', href: projectPath('veil') },
-      image: await imgOf('/projects/veil/veil-apresentacao.jpg', 'Veil: composição de apresentação'),
+    row('studio-veil', '02', 'Veil', 'Publicado.\n\nJogo de blefe em tempo real para navegador. Cada pessoa tem duas influências ocultas, e declarar uma carta não exige tê-la.', {
+      link: { text: 'Ver o projeto', href: projectPath('veil') },
+      image: await imgOf('/projects/veil/veil-capa.jpg', 'Veil'),
     }),
     cols('Criador', `Por trás da ${BRAND.name} está ${BRAND.creator.name}, desenvolvedor de software em ${BRAND.location.city} que assina como ${BRAND.creator.pseudonym}. Estuda ${BRAND.creator.studies} e trabalha com ${BRAND.creator.work}, com interesse em ${BRAND.creator.interests[0]}, ${BRAND.creator.interests[1]} e ${BRAND.creator.interests[2]}.`, { id: 'studio-criador' }),
     { variation: 'default', version: 'initial', items: [], primary: { departments: [{ department: { id: DEPARTMENT.id, type: 'department', uid: DEPARTMENT.uid, link_type: 'Document', isBroken: false } }] }, id: 'team_section$olwtelet', slice_type: 'team_section', slice_label: null },
@@ -386,7 +464,7 @@ async function buildAbout() {
   const processCarousel = [
     await imgOf(`${CASE}/d-sessao.jpg`, 'Filmes HD Online Grátis: página de sessão'),
     await imgOf(`${CASE}/d-sessao-70.jpg`, 'Filmes HD Online Grátis: bloco "Na sala"'),
-    await imgOf('/projects/veil/veil-apresentacao.jpg', 'Veil: composição de apresentação'),
+    await imgOf('/projects/veil/quadro-1.jpg', 'Veil: uma declaração na mesa'),
     await imgOf(`${CASE}/d-sessao-86.jpg`, 'Filmes HD Online Grátis: rodapé com RSS'),
     await imgOf(`${CASE}/d-home.jpg`, 'Filmes HD Online Grátis: página inicial'),
   ];
@@ -432,9 +510,9 @@ function buildContact() {
     step_1_project_bg_video: null,
     step_1_project_bg_image: '/brand/footer-mark-porcelain.png',
     step_1_veil_enquiry_eyebrow: 'Veil',
-    step_1_veil_enquiry_description: 'Quero saber mais sobre o Veil.',
+    step_1_veil_enquiry_description: 'Quero falar sobre o Veil.',
     step_1_veil_bg_video: null,
-    step_1_veil_bg_image: '/projects/veil/veil-apresentacao.jpg',
+    step_1_veil_bg_image: '/projects/veil/veil-capa.jpg',
     step_1_veil_href: `mailto:${BRAND.contact.email}?subject=Veil`,
     step_1_partnerships_enquiry_eyebrow: 'Outros assuntos',
     step_1_partnerships_enquiry_desc: 'Só quero dizer olá.',

@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: '/projects/:uid([^/.]+)', destination: '/projetos/:uid', permanent: true },
       { source: '/contact', destination: '/contato', permanent: true },
       { source: '/privacy-policy', destination: '/politica-de-privacidade', permanent: true },
+      // the post that said Veil had no public version gave way to the launch post (2026-12-23)
+      { source: '/novidades/veil-em-desenvolvimento', destination: '/novidades/veil-no-ar', permanent: true },
     ];
   },
   async rewrites() {

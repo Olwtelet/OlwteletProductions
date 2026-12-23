@@ -564,11 +564,11 @@ div.StepThreeWrapper h1 strong {
 
 /* ================================================================ Olwtelet: still images on the step-one cards
  * The replica only had background videos: a centred square 150 % of the card (contain), cover from 1440 px. Still
- * images went through the same rule, so the Olwtelet mark was blown up behind the text and the Veil slide lost its
- * wordmark and tagline. Images now get their own frame (.TileMedia, a span: card 1 sits inside a <button>):
+ * images went through the same rule, so the Olwtelet mark was blown up behind the text and the Veil cover lost its
+ * sides. Images now get their own frame (.TileMedia, a span: card 1 sits inside a <button>):
  *   - inside the card, below the title and beside the arrow (the card clips nothing that matters);
  *   - framed per content: the mark whole (its frame is the mark's own box, the transparent canvas around it hangs
- *     outside and is clipped), the Veil slide whole at its 16:9 (any crop loses the wordmark or the tagline);
+ *     outside and is clipped), the Veil cover whole at its 16:9 (a crop cuts the outer cards of the fan);
  *   - never under the card text: shown only where the card has a free area (768–1023 and ≥ 1440 px);
  *   - revealed on hover (pointer devices) and on keyboard focus; never on touch; hidden below 768 px (the text fills
  *     the card there). Videos keep .BackgroundVideo. */
@@ -598,7 +598,7 @@ div.StepThreeWrapper h1 strong {
   top: -38.29%;
   width: 109.45%;
 }
-/* the Veil slide: 2400 × 1350, whole */
+/* the Veil cover: 2400 × 1350, whole */
 .TileMedia_Poster {
   aspect-ratio: 16 / 9;
   border-radius: 3px;
@@ -640,7 +640,7 @@ div.StepThreeWrapper h1 strong {
   }
 }
 /* 768–1023: column card about 356 × 174, title on top, arrow bottom-left: the image in the free area bottom-right,
-   below the title (the Veil slide kept small enough to clear the title's first line) */
+   below the title (the Veil cover kept small enough to clear the title's first line) */
 @media (768px <= width < 1024px) {
   .TileMedia {
     bottom: 20px;

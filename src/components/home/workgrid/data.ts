@@ -1,5 +1,5 @@
 // Server-only data builder for the work grid. Olwtelet Productions: the tiles are the projects of
-// src/content/brand.ts (one published, one in development), joined by id with the generated blueprint
+// src/content/brand.ts (any status), joined by id with the generated blueprint
 // (src/content/blueprint.json, written by scripts/brand/build-brand-assets.mjs together with the atlases). Every
 // other slot of the 11×11 grid shows one of the blueprint's empty-cell designs (WorkGridCanvas), never a copy of a
 // project. All URLs are local public paths.

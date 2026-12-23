@@ -23,12 +23,12 @@ export const clamp = (v: number, min: number, max: number) => Math.min(Math.max(
 export const CAMERA_Z = 3.43;
 
 /**
- * Olwtelet: grid offset at rest. The 11×11 spiral puts slot 0 (the published project, src/content/brand.ts) one half
- * tile below-left of the screen centre, which on a phone leaves that tile half outside the screen. Resting at
- * (+0.5, +0.5) centres slot 0; the in-development entry (slot 2) sits on the next diagonal. Used for the initial view
- * and for Carousel.center() (return to the home).
+ * Olwtelet: grid offset at rest. The 11×11 spiral puts slot 0 (src/content/brand.ts) one half tile below-left of the
+ * screen centre and slot 1 right above it. Resting at (+0.5, 0) centres that column with the line between the two
+ * projects in the middle of the screen: both are whole at any width, phones included (one tile is about 265 px wide in
+ * 390). Used for the initial view and for Carousel.center() (return to the home).
  */
-export const HOME_FOCUS = { x: 0.5, y: 0.5 } as const;
+export const HOME_FOCUS = { x: 0.5, y: 0 } as const;
 
 /** Test-only debug hook: set `window.__WG_DEBUG__ = true` (Playwright addInitScript) to expose engine internals. */
 export function debugEnabled(): boolean {

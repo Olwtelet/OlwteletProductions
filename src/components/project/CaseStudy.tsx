@@ -21,7 +21,9 @@ import { SliceZone } from './SliceZone';
 import s from './caseStudy.module.css';
 
 /* ---------------------------------------------------------------- meta row (component `X`) */
-// Olwtelet: TIPO pill (filter link to the home) + status pill; "VER O SITE" only for a public project.
+// Olwtelet: TIPO pill (filter link to the home) + status pill; the address only for a public project, under its own verb
+// ("VER O SITE", "JOGAR"). Below 1024 px the original hides the whole row; here the address stays, or a phone would have
+// no way from the page to the project.
 function MetaRow({ content }: { content: PrismicData }) {
   if (!content.zone || !('data' in content.zone)) return null;
   const zoneName: string | undefined = content.zone.data.zone_name;
@@ -40,7 +42,7 @@ function MetaRow({ content }: { content: PrismicData }) {
         </div>
         {live && live.url?.url && (
           <a href={live.url.url} target="_blank" rel="noreferrer">
-            <span>VER O SITE</span>
+            <span>{live.verb || 'VER O SITE'}</span>
             <p className={s.MetaPill}>
               {live.label}
               {'↗'}

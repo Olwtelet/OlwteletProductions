@@ -175,8 +175,8 @@ function Desenvolvimento() {
   const gh = 44;
   const left = gx - gw / 2;
   const right = gx + gw / 2;
-  const board = 48; // the game's 3 × 3 board
-  const cell = board / 3;
+  const cw = 32; // the game's cards
+  const ch = 44;
   const into = markLeft(h, mx, my, Y[1]) - 4;
   return (
     <>
@@ -187,15 +187,10 @@ function Desenvolvimento() {
         <path d={`M${left + 12} ${Y[0] - 8} L${left + 20} ${Y[0]} L${left + 12} ${Y[0] + 8}`} />
         <line x1={left + 26} y1={Y[0] + 8} x2={left + 40} y2={Y[0] + 8} />
       </g>
-      {/* a game: a board with its squares */}
-      <g className={s.DLine}>
-        <rect x={gx - board / 2} y={Y[1] - board / 2} width={board} height={board} />
-      </g>
-      {[0, 1, 2].flatMap((r) =>
-        [0, 1, 2]
-          .filter((c) => (r + c) % 2 === 0)
-          .map((c) => <rect key={`${r}${c}`} className={s.DSolid} x={gx - board / 2 + c * cell} y={Y[1] - board / 2 + r * cell} width={cell} height={cell} />),
-      )}
+      {/* a game: two cards, the front one closed */}
+      <rect className={s.DPaper} x={gx - cw / 2} y={Y[1] - ch / 2} width={cw} height={ch} transform={`rotate(12 ${gx} ${Y[1] + ch / 2})`} />
+      <rect className={s.DPaper} x={gx - cw / 2} y={Y[1] - ch / 2} width={cw} height={ch} />
+      <path className={s.DSolid} d={`M${gx} ${Y[1] - 12} L${gx + 8} ${Y[1]} L${gx} ${Y[1] + 12} L${gx - 8} ${Y[1]} Z`} />
       {/* a web application: a browser window */}
       <g className={s.DLine}>
         <rect x={left} y={Y[2] - gh / 2} width={gw} height={gh} />
@@ -205,12 +200,12 @@ function Desenvolvimento() {
         <Dot key={i} x={left + 7 + i * 7} y={Y[2] - gh / 2 + 5.5} r={1.8} />
       ))}
       <Lead i={0} x={left} y={Y[0]} />
-      <Lead i={1} x={gx - board / 2} y={Y[1]} />
+      <Lead i={1} x={gx - cw / 2} y={Y[1]} />
       <Lead i={2} x={left} y={Y[2]} />
       {/* the three come from the finished mark */}
       <g className={s.DLine}>
         <path d={`M${right} ${Y[0]} C ${right + 50} ${Y[0]}, ${into - 50} ${Y[1]}, ${into} ${Y[1]}`} />
-        <line x1={gx + board / 2} y1={Y[1]} x2={into} y2={Y[1]} />
+        <line x1={gx + 21} y1={Y[1]} x2={into} y2={Y[1]} />
         <path d={`M${right} ${Y[2]} C ${right + 50} ${Y[2]}, ${into - 50} ${Y[1]}, ${into} ${Y[1]}`} />
       </g>
       <Dot x={into} y={Y[1]} r={3.5} />

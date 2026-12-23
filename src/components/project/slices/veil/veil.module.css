@@ -1,0 +1,502 @@
+/* Veil's own blocks of the case study. They speak the game's visual language ("Corte"): flat inks, hard shadows with
+ * no blur, dashed frame for a claim, solid frame for a challenge, 12° cuts, no gradients, no rounded corners.
+ * Fonts: the two families of the game (SIL OFL 1.1, licences in public/fonts/veil), requested only where they are used. */
+@font-face {
+  font-display: swap;
+  font-family: Veil Anybody;
+  font-stretch: 50% 150%;
+  font-style: italic;
+  font-weight: 900;
+  src: url(/fonts/veil/anybody-latin-black-italic-variable.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: Veil Archivo;
+  font-weight: 400 800;
+  src: url(/fonts/veil/archivo-latin-variable.woff2) format("woff2");
+}
+
+.Veil {
+  --canvas: #0f1015;
+  --surface: #1b1c25;
+  --ivory: #f5efe0;
+  --crimson: #d3151c;
+  --crimson-art: #e52227;
+  --gold: #f0ac2c;
+  --muted: #c4bcaa;
+  --spark: #12e0f5;
+  /* tan(12°): the cut of every slanted edge, relative to its height */
+  --cut: 0.2126;
+  color: var(--ivory);
+  font-family: Veil Archivo, Arial, sans-serif;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1875rem);
+  line-height: 1.45;
+  margin-block: clamp(80px, 11vw, 176px);
+  position: relative;
+}
+/* element resets, kept at element specificity so every class below wins over them */
+:where(.Veil) p,
+:where(.Veil) h2,
+:where(.Veil) h3,
+:where(.Veil) dl,
+:where(.Veil) dd,
+:where(.Veil) ol,
+:where(.Veil) ul,
+:where(.Veil) figure {
+  margin: 0;
+  padding: 0;
+}
+:where(.Veil) ol,
+:where(.Veil) ul {
+  list-style: none;
+}
+:where(.Veil) img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.Title,
+.Shout,
+.Name {
+  font-family: Veil Anybody, Impact, sans-serif;
+  font-stretch: 84%;
+  font-style: italic;
+  font-weight: 900;
+}
+.Title {
+  font-size: clamp(2.375rem, 6.2vw, 6rem);
+  letter-spacing: -0.012em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+.Lede {
+  color: var(--muted);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- plates (buttons and links) */
+.Plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+}
+.Plate {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: Veil Anybody, Impact, sans-serif;
+  font-size: 1.1875rem;
+  font-stretch: 100%;
+  font-style: italic;
+  font-weight: 900;
+  isolation: isolate;
+  justify-content: center;
+  line-height: 1;
+  min-height: 54px;
+  padding: 0 30px;
+  position: relative;
+  text-decoration: none;
+}
+.Plate::before {
+  border: 3px solid currentColor;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: skewX(-12deg);
+  transition:
+    translate 0.12s ease-out,
+    box-shadow 0.12s ease-out;
+  z-index: -1;
+}
+.Plate__Primary {
+  color: var(--ivory);
+}
+.Plate__Primary::before {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  box-shadow: 6px 6px 0 var(--plate-shadow, var(--ivory));
+}
+@media (hover: hover) {
+  .Plate:hover::before {
+    box-shadow: 3px 3px 0 var(--plate-shadow, var(--ivory));
+    translate: 3px 3px;
+  }
+}
+.Plate:active::before {
+  box-shadow: 0 0 0 var(--plate-shadow, var(--ivory));
+  translate: 6px 6px;
+}
+.Plate:focus-visible {
+  outline: none;
+}
+.Plate:focus-visible::before {
+  outline: 3px solid var(--focus, var(--spark));
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------- doubt this page */
+.Doubt {
+  display: grid;
+  gap: 28px;
+}
+.Table {
+  align-items: center;
+  display: grid;
+  gap: 40px;
+  margin-top: 12px;
+}
+.Call {
+  /* the spark is too faint on ivory for a focus ring: ink here */
+  --focus: var(--canvas);
+  --plate-shadow: var(--canvas);
+  background: var(--ivory);
+  border: 4px solid var(--canvas);
+  box-shadow:
+    0 0 0 3px var(--ivory),
+    12px 12px 0 3px var(--crimson-art);
+  color: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  justify-content: space-between;
+  margin-right: 14px;
+  min-height: 330px;
+  padding: clamp(22px, 3.2vw, 48px);
+}
+.CallText {
+  display: grid;
+  gap: 18px;
+}
+.Shout {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.Claim {
+  align-items: center;
+  border: 2px dashed currentColor;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 10px;
+  justify-self: start;
+  line-height: 1.2;
+  padding: 8px 14px 8px 10px;
+}
+.Sigil {
+  background: currentColor;
+  flex: none;
+  height: 22px;
+  mask: var(--sigil) center / contain no-repeat;
+  width: 22px;
+}
+.CallNote {
+  max-width: 32em;
+}
+.Hand {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  justify-content: center;
+  perspective: 1400px;
+}
+.Slot {
+  aspect-ratio: 3 / 4;
+  flex: 0 1 270px;
+  position: relative;
+  transform: rotate(-3deg);
+}
+.Slot + .Slot {
+  transform: translateY(5%) rotate(4deg);
+}
+.Flip {
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.3, 0, 0.15, 1);
+  width: 100%;
+}
+.Flip__Open {
+  transform: rotateY(180deg);
+}
+.Face {
+  backface-visibility: hidden;
+  background: var(--canvas);
+  box-shadow:
+    0 0 0 4px var(--ivory),
+    0 0 0 7px var(--canvas);
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+.Face__Front {
+  transform: rotateY(180deg);
+}
+.Face__Lost img {
+  filter: grayscale(1) brightness(0.62);
+}
+/* the strike of a lost influence, as on the game's table */
+.Face__Lost::after {
+  background: var(--crimson-art);
+  content: "";
+  height: 5%;
+  left: -20%;
+  position: absolute;
+  top: 48%;
+  transform: rotate(-32deg);
+  width: 140%;
+}
+@media (min-width: 1024px) {
+  .Table {
+    gap: 72px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .Call {
+    min-height: 400px;
+  }
+}
+@media (max-width: 599px) {
+  .Plate {
+    flex: 1 1 auto;
+    padding-inline: 20px;
+  }
+  .Slot {
+    flex-basis: 150px;
+  }
+}
+
+/* ---------------------------------------------------------------- the same sentence, twice (a printed page) */
+.Comic {
+  --bleed: 20px;
+  --edge: clamp(18px, 3.4vw, 64px);
+  background: var(--ivory);
+  clip-path: polygon(0 var(--edge), 100% 0, 100% calc(100% - var(--edge)), 0 100%);
+  color: var(--canvas);
+  margin-inline: calc(-1 * var(--bleed));
+  padding: calc(var(--edge) + clamp(48px, 6vw, 104px)) var(--bleed) calc(var(--edge) + clamp(48px, 6vw, 104px));
+}
+@media (min-width: 1024px) {
+  .Comic {
+    --bleed: 24px;
+  }
+}
+@media (min-width: 1969px) {
+  .Comic {
+    --bleed: calc((100vw - 1920px) / 2);
+  }
+}
+.ComicHead {
+  display: grid;
+  gap: 18px;
+}
+.Comic .Lede {
+  color: #4d4a42;
+}
+.Panels {
+  display: grid;
+  gap: 36px;
+  margin-top: clamp(32px, 4vw, 64px);
+}
+.Shot {
+  background: var(--surface);
+  overflow: hidden;
+}
+.Panels figcaption {
+  max-width: 30em;
+  padding-top: 16px;
+}
+.Name {
+  font-size: clamp(1.375rem, 1.9vw, 1.875rem);
+  line-height: 1.05;
+}
+.Panels figcaption .Name {
+  display: block;
+  margin-bottom: 6px;
+}
+/* one panel a row: no slanted cut, so the canvas margin the right-hand panels carry for it (100 of 2280 px) stays out */
+@media (max-width: 799px) {
+  .Panels > li:nth-child(even) .Shot img {
+    margin-left: -4.588%;
+    max-width: none;
+    width: 104.588%;
+  }
+}
+@media (min-width: 800px) {
+  /* two panels a row, their gutter cut at 12°: a panel's cut is 12° over its own height (h = w × 0.671), so each row
+     holds 2 widths less one cut */
+  .Panels {
+    --gutter: 14px;
+    --slant: 14.27%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(40px, 4.4vw, 72px) 0;
+  }
+  .Panels > li {
+    width: calc((100% - var(--gutter)) / 1.8573);
+  }
+  .Panels > li:nth-child(even) {
+    margin-left: calc((100% - var(--gutter)) / 1.8573 * -0.1427 + var(--gutter));
+  }
+  .Panels > li:nth-child(odd) .Shot {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  .Panels > li:nth-child(even) .Shot {
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .Panels > li:nth-child(odd) figcaption {
+    padding-right: 15%;
+  }
+}
+
+/* ---------------------------------------------------------------- the six sigils */
+.CourtHead {
+  display: grid;
+  gap: 18px;
+}
+.Court {
+  display: grid;
+  gap: 44px 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(36px, 4.4vw, 72px);
+}
+.Card {
+  aspect-ratio: 3 / 4;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 3px var(--ivory),
+    0 0 0 6px var(--canvas);
+  margin: 3px;
+}
+.Court .Name {
+  margin-top: 20px;
+}
+.Powers {
+  display: grid;
+  font-size: 1rem;
+  gap: 2px;
+  line-height: 1.35;
+  margin-top: 8px;
+}
+.Powers dt {
+  color: var(--muted);
+  margin-top: 6px;
+}
+.Powers dd {
+  text-wrap: balance;
+}
+@media (min-width: 720px) {
+  .Court {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .Court {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- the other chair: phones and tables */
+.Chair {
+  display: grid;
+  gap: 48px;
+}
+.ChairText {
+  align-content: start;
+  display: grid;
+  gap: 24px;
+}
+.ChairText > p {
+  max-width: 34em;
+}
+.Tables {
+  border-top: 4px solid var(--ivory);
+  margin-top: 12px;
+}
+.Tables > div {
+  border-bottom: 1px solid color-mix(in srgb, var(--ivory) 28%, transparent);
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 16px;
+}
+.Tables dd {
+  color: var(--muted);
+}
+.Phones {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+.Phone {
+  flex: 1 1 0;
+}
+.Phone > img {
+  box-shadow: 0 0 0 3px var(--ivory);
+}
+.Phone + .Phone {
+  margin-top: clamp(32px, 6vw, 96px);
+}
+.Phone figcaption {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.35;
+  padding-top: 16px;
+}
+@media (min-width: 600px) {
+  .Tables > div {
+    grid-template-columns: 11em minmax(0, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .Chair {
+    align-items: center;
+    gap: 80px;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  }
+}
+
+/* ---------------------------------------------------------------- how it ends, and the way in */
+.End {
+  display: grid;
+  gap: clamp(40px, 5vw, 72px);
+}
+.EndText {
+  display: grid;
+  gap: 24px;
+}
+.EndText .Plates {
+  margin-top: 8px;
+}
+.Screens {
+  padding-bottom: 12%;
+  position: relative;
+}
+.Screens > :first-child {
+  box-shadow: 0 0 0 3px var(--ivory);
+  width: 88%;
+}
+.Screens > :last-child {
+  bottom: 0;
+  box-shadow:
+    0 0 0 3px var(--ivory),
+    0 0 0 7px var(--canvas);
+  position: absolute;
+  right: 3px;
+  width: 23%;
+}
+@media (min-width: 1280px) {
+  .End {
+    align-items: center;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .End .Title {
+    font-size: clamp(3rem, 4.6vw, 5.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Flip,
+  .Plate::before {
+    transition: none;
+  }
+}

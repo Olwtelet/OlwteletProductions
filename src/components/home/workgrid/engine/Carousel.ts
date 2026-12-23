@@ -90,7 +90,7 @@ export class Carousel extends THREE.Group {
     this.mesh.fade(true);
     this.animateCameraZ(CAMERA_Z + 1, 1);
   }
-  /** back to the resting view, centred on the published project (HOME_FOCUS) */
+  /** back to the resting view, centred on the two projects (HOME_FOCUS) */
   center() {
     this.navigation.moveTo(new THREE.Vector2(HOME_FOCUS.x, HOME_FOCUS.y));
   }
