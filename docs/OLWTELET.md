@@ -1617,6 +1617,54 @@ Build local `96t7MQCYhSbxVeauCrz_r`. Imagens em `docs/evidence/olwtelet/veil-no-
   - "Duvide desta página" em outras 80 rodadas, sem erro;
   - 320, 390, 1440 e 1920 px sem rolagem horizontal nem erro no console, e nenhuma imagem quebrada nas páginas do Veil.
 
+## Rótulos do grid mais legíveis (23/12/2026)
+
+Pedido do proprietário: as letras dos quadros da home estavam ilegíveis; deixar um pouco mais legível, sem perder a
+estética borrada e curva.
+
+### Causa
+
+- **Tamanho**: o texto tinha de 13 a 15 px numa célula de 683, e um quadro ocupa cerca de 300 px na tela. As letras
+  chegavam ao monitor com 6 a 7 px.
+- **Duas suavizações seguidas**: a mistura dos mipmaps do atlas e a lente, que amplia a cena e a lia com um único toque
+  bilinear.
+
+### O que mudou
+
+- **Atlas** (`taskAtlas` em `scripts/brand/build-brand-assets.mjs`): título e estado com 23 px, etiquetas com 20, símbolo
+  com 42. O símbolo e o título dividem uma linha de centro, e as etiquetas e o estado, outra. O gerador para com erro se
+  as etiquetas encostarem no estado.
+- **Leitura do atlas**: meio nível de mipmap mais nítida (`LABEL_LOD_BIAS`).
+- **Lente**: lê a cena com Catmull-Rom (`sampleScene`). Curvatura, vinheta e zoom são os mesmos.
+- **Densidade da cena** (`sceneDensity` em `engine/env.ts`): até 1,25× em telas abaixo de 2×, com limite de 8 milhões de
+  pixels. As partículas da intro acompanham a densidade e mantêm o tamanho.
+- **`OutputPass` removido**: neste canvas ele só copiava a imagem. As cores médias da arte e do fundo do hover não mudaram.
+- **Desfoque do hover** (`getBlurColor`): custava cerca de 85 % da cena, porque no Direct3D as 25 leituras rodavam em todo
+  pixel, mesmo sem hover. Com `textureLod` a imagem é a mesma e o custo some.
+- **Capa do Filmes HD Online Grátis**: o recorte pula a faixa colorida de 7 px do topo da captura, que virava uma linha
+  colorida na borda do quadro.
+
+### Verificação
+
+Build local `UvaFU5OEyE1vEQDZ3f5JO`. Antes e depois, lado a lado, em `docs/evidence/olwtelet/rotulos-do-grid/`.
+
+- **Código**: tipos sem erros, lint com 0 erros e 49 avisos (os mesmos de antes), build sem avisos.
+- **Custo de um quadro** (RTX 3050, tempo até a GPU terminar):
+
+  | Tela | Antes | Depois |
+  |---|---|---|
+  | 1440×900 | 1,9 ms | 0,6 ms |
+  | 1920×1080 | 2,4 ms | 0,8 ms |
+  | 1440×900 em 2× | 5,9 ms | 1,3 ms |
+
+  Não houve teste em placa integrada.
+- **Cintilação das linhas** (`grid-flicker.mjs`): o salto entre quadros em 1440 foi de 0,0014 para 0,0029; o defeito
+  corrigido na rodada do proprietário era 0,032. Nas outras telas, até 0,0022, ou igual ao de antes.
+- **`verify-olwtelet.mjs`**: 0 falhas em home (1440, 768 e 390), filtros (1440), lista (1440 e 390) e páginas dos dois
+  projetos (1440).
+- **Revisão independente** de código, desempenho e visual. Dela vieram a correção do desfoque, o limite de densidade e o
+  recorte da capa.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1838,8 +1886,8 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `96t7MQCYhSbxVeauCrz_r`
-em http://localhost:3000, gerado com o Veil publicado de 23/12/2026, a partir do branch publicado
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `UvaFU5OEyE1vEQDZ3f5JO`
+em http://localhost:3000, gerado com os rótulos do grid mais legíveis de 23/12/2026, a partir do branch publicado
 `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
