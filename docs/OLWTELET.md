@@ -1612,6 +1612,10 @@ Build local `96t7MQCYhSbxVeauCrz_r`. Imagens em `docs/evidence/olwtelet/veil-no-
 - **Imagens** (`image-audit.mjs`), nas páginas alteradas: nenhuma quebrada, nenhuma resposta de erro.
 - **Áudio** (`audio-tracks.mjs`): os 7 casos aprovados, com a trilha do Veil na publicação nova.
 - **Título da aba** (`tab-title.mjs`): sempre "Olwtelet Productions" nas 16 rotas.
+- **Em produção** (https://olwteletproductions.vercel.app, commit `0ce00ade`, build `Dcj9jj4sdlVkVrDnpjCSs`):
+  - página, publicação, sitemap, endereço canônico e imagem de compartilhamento no ar, e o endereço antigo em 308;
+  - "Duvide desta página" em outras 80 rodadas, sem erro;
+  - 320, 390, 1440 e 1920 px sem rolagem horizontal nem erro no console, e nenhuma imagem quebrada nas páginas do Veil.
 
 ## Aplicações do logo
 
