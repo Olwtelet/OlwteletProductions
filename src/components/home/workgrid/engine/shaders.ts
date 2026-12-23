@@ -120,11 +120,11 @@ export const TILE_FRAG = `
         for(float y = -steps; y <= steps; y++) {
             vec2 offset = vec2(x, y) * texelSize;
             if(index == 0) {
-              col += texture2D(map0, uv + offset).rgb;
+              col += textureLod(map0, uv + offset, 0.).rgb;
             } else if(index == 1) {
-              col += texture2D(map1, uv + offset).rgb;
+              col += textureLod(map1, uv + offset, 0.).rgb;
             } else if(index == 2) {
-              col += texture2D(map2, uv + offset).rgb;
+              col += textureLod(map2, uv + offset, 0.).rgb;
             }
         }
     }
