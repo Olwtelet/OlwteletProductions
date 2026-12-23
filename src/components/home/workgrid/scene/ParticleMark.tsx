@@ -9,6 +9,8 @@ import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState }
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { useAudioRunning, useSound } from '@/components/providers/SoundProvider';
+import { appStore } from '@/lib/store';
+import { sceneDensity } from '../engine/env';
 import { PARTICLE_FRAG, PARTICLE_VERT } from '../engine/shaders';
 import { useIntro } from '../introStore';
 
@@ -111,7 +113,13 @@ export const ParticleMark = forwardRef<ParticleMarkHandle, { scale?: number; mar
   // audit run (docs/evidence/audit/chrome/follower.log) and two pairs 36–72 ms apart in the recon runs
   // (chrome/d1440_intro_sound_and_hover.json). No count is forced.
   useFrame((st) => {
-    if (v.current && h.current) v.current.uniforms.time.value = 36 * st.clock.elapsedTime;
+    if (v.current && h.current) {
+      v.current.uniforms.time.value = 36 * st.clock.elapsedTime;
+      // Olwtelet: the points are sized in pixels of the target they are drawn to, so the denser scene of the HIGH tier
+      // (PostFX) needs them larger to look the same
+      const density = appStore.get().graphicsTier === 0 ? sceneDensity(st.size.width, st.size.height, st.viewport.dpr) : 1;
+      v.current.uniforms.viewport.value.set(st.viewport.width * density, st.viewport.height * density);
+    }
     if (st.clock.elapsedTime > 4 && i && !r) {
       n(true);
       void s('load');

@@ -30,6 +30,20 @@ export const CAMERA_Z = 3.43;
  */
 export const HOME_FOCUS = { x: 0.5, y: 0 } as const;
 
+/**
+ * Olwtelet: how much denser than the canvas the scene target is (PostFX). The lens magnifies the scene (0.88 at the
+ * centre), so at the canvas density the tiles were drawn with fewer pixels than they cover and the small label text came
+ * out soft. On screens below 2× the scene is drawn up to 1.25× denser, which the lens then reads at about one texel per
+ * pixel. Dense screens (2×) do not need it, and MAX_SCENE_PIXELS (just under a 4K screen, which is drawn at its own size)
+ * keeps the ones above about 3440 × 1440 as they were.
+ */
+const SCENE_DENSITY = 1.25;
+const MAX_SCENE_PIXELS = 8e6;
+export function sceneDensity(width: number, height: number, dpr: number): number {
+  const density = Math.max(1, Math.min(SCENE_DENSITY, 2 / dpr));
+  return width * height * (dpr * density) ** 2 <= MAX_SCENE_PIXELS ? density : 1;
+}
+
 /** Test-only debug hook: set `window.__WG_DEBUG__ = true` (Playwright addInitScript) to expose engine internals. */
 export function debugEnabled(): boolean {
   return typeof window !== 'undefined' && (window as unknown as { __WG_DEBUG__?: boolean }).__WG_DEBUG__ === true;

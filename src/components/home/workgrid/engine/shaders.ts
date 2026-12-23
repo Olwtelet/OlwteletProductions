@@ -1,5 +1,7 @@
-// Olwtelet: TILE_FRAG / TILE_VERT now draw the grid's lines analytically (gapCoverage) and composite the premultiplied
-// label atlas; everything else below is unchanged.
+// Olwtelet: TILE_FRAG / TILE_VERT now draw the grid's lines analytically (gapCoverage), composite the premultiplied
+// label atlas and read it slightly sharper (LABEL_LOD_BIAS), and DISTORTION_FRAG resamples the scene with a Catmull-Rom
+// filter (sampleScene) so the labels stay readable. getBlurColor reads with textureLod, for speed. Everything else below
+// is unchanged.
 // GLSL sources copied VERBATIM from the original page chunk (module 55607 and module 3247):
 //   docs/recon/shaders/grid-tile.authored.{vert,frag}, grid-distortion-vignette.authored.*, intro-pixel-morph.authored.*,
 //   intro-particle-dude.authored.*, noise-lib-3247.authored.glsl. three adds the GLSL3 prefix (#version 300 es, varying→in/out,
@@ -11,6 +13,7 @@ export const TILE_FRAG = `
 
   const float INACTIVE_LABEL_OPACITY = 0.8;
   const float CELL_BLUR_OPACITY = 0.7;
+  const float LABEL_LOD_BIAS = -0.5; // half a mip level sharper: the trilinear blend softened the small label text
 
   varying vec2 vUv;
   varying vec2 vBlurUv;
@@ -78,21 +81,21 @@ export const TILE_FRAG = `
     }
 
     if(index == 0) {
-      label = texture2D(labelMap0, uv);
+      label = texture2D(labelMap0, uv, LABEL_LOD_BIAS);
       if(isMediaInBounds == true) {
         video.rgb = texture2D(colorMap0, mediaUv).xyz;
         video.a = texture2D(alphaMap0, mediaUv).r;
       }
     }
     if(index == 1) {
-      label = texture2D(labelMap1, uv);
+      label = texture2D(labelMap1, uv, LABEL_LOD_BIAS);
       if(isMediaInBounds) {
         video.rgb = texture2D(colorMap1, mediaUv).xyz;
         video.a = texture2D(alphaMap1, mediaUv).r;
       }
     }
     if(index == 2) {
-      label = texture2D(labelMap2, uv);
+      label = texture2D(labelMap2, uv, LABEL_LOD_BIAS);
       if(isMediaInBounds) {
         video.rgb = texture2D(colorMap2, mediaUv).xyz;
         video.a = texture2D(alphaMap2, mediaUv).r;
@@ -116,6 +119,9 @@ export const TILE_FRAG = `
         texelSize = 1.0 / vec2(textureSize(map2, 0));
     }
 
+    // Olwtelet: textureLod, not the replica's texture2D. The media maps are read at level 0 either way (LinearFilter), but
+    // texture2D needs derivatives, and with those inside this branch Direct3D ran the 25 reads on every pixel of the
+    // screen, hovered or not: about 85 % of the scene's cost.
     for(float x = -steps; x <= steps; x++) {
         for(float y = -steps; y <= steps; y++) {
             vec2 offset = vec2(x, y) * texelSize;
@@ -258,6 +264,28 @@ varying vec2 vUv;
 
 const vec2 CENTER = vec2(0.5);
 
+// Olwtelet: Catmull-Rom (bicubic) read of the scene in 9 bilinear taps. The lens magnifies the scene (0.88 at the
+// centre, less towards the edges), and the replica's single bilinear tap blurred the small label text once more.
+vec3 sampleScene(vec2 uv) {
+  vec2 size = vec2(textureSize(tDiffuse, 0));
+  vec2 p = uv * size;
+  vec2 c = floor(p - 0.5) + 0.5;
+  vec2 f = p - c;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+  vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+  vec2 w3 = f * f * (-0.5 + 0.5 * f);
+  vec2 w12 = w1 + w2;
+  vec2 p0 = (c - 1.0) / size;
+  vec2 p12 = (c + w2 / w12) / size;
+  vec2 p3 = (c + 2.0) / size;
+  vec3 color =
+    (texture2D(tDiffuse, vec2(p0.x, p0.y)).rgb * w0.x + texture2D(tDiffuse, vec2(p12.x, p0.y)).rgb * w12.x + texture2D(tDiffuse, vec2(p3.x, p0.y)).rgb * w3.x) * w0.y +
+    (texture2D(tDiffuse, vec2(p0.x, p12.y)).rgb * w0.x + texture2D(tDiffuse, vec2(p12.x, p12.y)).rgb * w12.x + texture2D(tDiffuse, vec2(p3.x, p12.y)).rgb * w3.x) * w12.y +
+    (texture2D(tDiffuse, vec2(p0.x, p3.y)).rgb * w0.x + texture2D(tDiffuse, vec2(p12.x, p3.y)).rgb * w12.x + texture2D(tDiffuse, vec2(p3.x, p3.y)).rgb * w3.x) * w3.y;
+  return max(color, vec3(0.0)); // the filter's negative lobes dip below black next to bright strokes
+}
+
 vec2 getTransfrom(vec2 uv){
   vec2 mappedUV = 2. * ( uv - .5 );
 
@@ -269,7 +297,7 @@ void main() {
   vec3 color = vec3(0.);
   vec2 distortedUV = getTransfrom(vUv);
   if ( distortedUV.x >= 0. && distortedUV.x <= 1. && distortedUV.y >= 0. && distortedUV.y <= 1. ) {
-    color = texture2D( tDiffuse, distortedUV ).rgb;
+    color = sampleScene( distortedUV );
   }
 
   if(isVignette){

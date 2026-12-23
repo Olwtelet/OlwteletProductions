@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T10:46:28.151Z",
+  "generatedAt": "2026-12-23T11:55:52.905Z",
   "fonts": {
     "helveticaNow": true,
     "ballingerMono": true
@@ -45,6 +45,6 @@
     "src/content/blueprint.json"
   ],
   "tasks": [
-    "veil"
+    "atlas"
   ]
 }

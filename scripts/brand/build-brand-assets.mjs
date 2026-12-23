@@ -650,25 +650,32 @@ async function taskAtlas() {
   const alphaBuf = await sharp({ create: { width: M, height: M, channels: 3, background: '#000000' } }).composite(alpha).jpeg({ quality: 95 }).toBuffer();
   note(write(path.join(out, 'media-alpha-atlas-0.jpg'), alphaBuf));
 
-  // labels (sizes from the former atlas: title ~15 px bold mono at top-right 0.97, pills 36 px tall at the bottom-left,
-  // client mark top-left, year → status at the bottom-right)
+  // labels: title top-right, pills bottom-left, mark top-left, status bottom-right, in the tile's margins (the media is
+  // the central 70 %). A tile is 290–340 px wide on a 1440–1920 screen, less than half of its 683-texel cell: these
+  // sizes put the title and status at about 10 px and the pills at about 9 px on screen (the former atlas had 15 and
+  // 13 texels: 6–7 px, unreadable).
+  const LABEL = { text: 23, pill: 20, pillH: 48, pillX: 17, mark: 42 };
   const mono = MONO();
   const ops = [];
   const F = (px) => `700 ${px}px ${mono}`;
   for (const { p, row, col } of proj) {
     const x0 = col * LC, y0 = row * LC;
-    const mh = 34;
-    ops.push({ t: 'markFlat', x: x0 + 22, y: y0 + 18, h: mh, c: '#FFFFFF' });
-    ops.push({ t: 'text', s: p.title.toUpperCase(), x: x0 + LC * 0.97, y: y0 + 40, font: F(15), c: '#FFFFFF', align: 'right', ls: 0.4 });
+    const right = x0 + LC * 0.97;
+    // one centre line for the mark and the title, another for the pills and the status
+    const top = y0 + 38, bottom = y0 + LC - 40;
+    ops.push({ t: 'markFlat', x: x0 + 20, y: top - LABEL.mark / 2, h: LABEL.mark, c: '#FFFFFF' });
+    ops.push({ t: 'text', s: p.title.toUpperCase(), x: right, y: top + 1, font: F(LABEL.text), c: '#FFFFFF', align: 'right', base: 'middle', ls: 0.6 });
     const pills = [KINDS[p.kind], ...p.categories.map((c) => CATEGORIES[c])].slice(0, 3).map((s) => s.toUpperCase());
     let px = x0 + 18;
-    const py = y0 + LC - 52;
     for (let i = 0; i < pills.length; i++) {
-      const tw = await measure(F(13), pills[i], 0.4);
-      ops.push({ t: 'pill', s: pills[i], x: px, y: py, h: 36, px: 14, font: F(13), ls: 0.4, c: '#FFFFFF', fill: i === 0 ? '#000000' : '#333333', stroke: i === 0 ? '#3a3a3a' : null, lw: 1.5, dy: 1 });
-      px += tw + 28 + 8;
+      const tw = await measure(F(LABEL.pill), pills[i], 0.6);
+      ops.push({ t: 'pill', s: pills[i], x: px, y: bottom - LABEL.pillH / 2, h: LABEL.pillH, px: LABEL.pillX, font: F(LABEL.pill), ls: 0.6, c: '#FFFFFF', fill: i === 0 ? '#000000' : '#333333', stroke: i === 0 ? '#3a3a3a' : null, lw: 1.5, dy: 1 });
+      px += tw + LABEL.pillX * 2 + 8;
     }
-    ops.push({ t: 'text', s: STATUS_LABEL[p.status].toUpperCase(), x: x0 + LC * 0.97, y: y0 + LC - 26, font: F(15), c: '#FFFFFF', align: 'right', ls: 0.4 });
+    const status = STATUS_LABEL[p.status].toUpperCase();
+    ops.push({ t: 'text', s: status, x: right, y: bottom + 1, font: F(LABEL.text), c: '#FFFFFF', align: 'right', base: 'middle', ls: 0.6 });
+    const gap = right - (await measure(F(LABEL.text), status, 0.6)) - px;
+    if (gap < 12) throw new Error(`[atlas] ${p.uid}: the pills reach the status (${Math.round(gap)} texels)`);
   }
   EMPTY_VARIANTS.forEach((v, i) => {
     const { row, col } = cellOf(PROJECTS.length + i);
