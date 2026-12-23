@@ -15,10 +15,10 @@
 // locally, no static request failed (4xx/5xx or network error), every capture comes from an HTML document that carries
 // the local BUILD_ID, no response carries another, and <dist>/BUILD_ID is the same (id and file time) at the end.
 // Each capture records its time, URL, the document it was loaded from and the build ids seen (document and RSC).
-// Checks: intro frames (no old mascot: captures at fixed times), grid (published tile, in-development tile, empty cells
+// Checks: intro frames (no old mascot: captures at fixed times), grid (the two projects, empty cells
 // not clickable), list view (groups, counts, links, filters, empty state; layout: horizontal overflow, words broken
 // across lines, overlapping glyphs, text within 6 px of a fixed control at rest and scrolled to the end, header
-// title/count gap, ellipsis measured on unrounded widths), case page and its external link, Veil page,
+// title/count gap, ellipsis measured on unrounded widths), case page and its external link, Veil page (its link to the game included),
 // About (Estúdio / Processo), contact modal (topics, honest error on submit), footer, 404 of old URLs, metadata.
 // On every capture: floating controls (header links/buttons, Filtrar, About and grid/list toggles, bottom navigation,
 // sound label, contact tiles and privacy link) at least 4 px apart.
@@ -331,7 +331,7 @@ try {
           const dest = new URL(page.url()).pathname;
           (r.checks.probeClicks ||= []).push(`${fx},${fy}→${dest}`);
           // landing on a project tile is fine (on narrow screens the tiles are large); anything else is a failure
-          if (dest !== '/' && !['/projects/filmes-hd-online-gratis', '/projects/veil'].includes(dest)) fail(vp.tag, `probe click at ${fx},${fy} went to ${dest}`);
+          if (dest !== '/' && !['/projetos/filmes-hd-online-gratis', '/projetos/veil'].includes(dest)) fail(vp.tag, `probe click at ${fx},${fy} went to ${dest}`);
           if (dest !== '/') {
             navigatedFromEmpty++;
             await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded' });
@@ -339,17 +339,17 @@ try {
           }
         }
         r.checks.probeNavigations = navigatedFromEmpty;
-        // hover the projects: slot 0 is just below-left of the centre, slot 2 just above-right
+        // hover the projects: slot 1 (Veil) is above the centre and slot 0 (Filmes) below it
         const tile = await page.evaluate(() => {
           const c = document.querySelector('#work-grid canvas');
           const b = c?.getBoundingClientRect();
           return b ? { w: b.width, h: b.height } : null;
         });
         if (tile) {
-          await page.mouse.move(W * 0.42, H * 0.62);
+          await page.mouse.move(W * 0.5, H * 0.66);
           await wait(page, 900);
           await shot('home-hover-published');
-          await page.mouse.move(W * 0.58, H * 0.38);
+          await page.mouse.move(W * 0.5, H * 0.34);
           await wait(page, 900);
           await shot('home-hover-veil');
         }
@@ -566,12 +566,12 @@ try {
       const fullEnd = await measureAtEnd();
       r.checks.listAtEnd = fullEnd && { scrollTop: fullEnd.scrollTop, scrollRange: fullEnd.scrollRange, underControls: fullEnd.underControls };
       assertAtEnd(full, fullEnd, 'list');
-      if (full && !/1 projeto publicado/.test(full.count || '')) fail(vp.tag, `list count "${full.count}"`);
+      if (full && !/2 projetos publicados/.test(full.count || '')) fail(vp.tag, `list count "${full.count}"`);
       if (!full || full.rows.length !== 2) fail(vp.tag, `list rows ${full?.rows.length}`);
       // links of both projects (and back to the list)
       for (const [title, dest] of [
-        ['Filmes HD Online Grátis', '/projects/filmes-hd-online-gratis'],
-        ['Veil', '/projects/veil'],
+        ['Filmes HD Online Grátis', '/projetos/filmes-hd-online-gratis'],
+        ['Veil', '/projetos/veil'],
       ]) {
         await page.locator('li a', { has: page.locator('h3', { hasText: title }) }).first().click();
         await wait(page, 2600);
@@ -601,7 +601,7 @@ try {
       const back = await measure();
       r.checks.listAfterTodos = { url: page.url().replace(BASE, ''), count: back?.count, rows: back?.rows.length };
       if (!back || !back.open || back.rows.length !== 2 || new URL(page.url()).search) fail(vp.tag, '"Todos" did not restore the full list');
-      // in-development only (URL parameter), then the empty state and "Ver todos os projetos"
+      // games only (URL parameter), then the empty state and "Ver todos os projetos"
       await page.goto(`${BASE}/?zone=jogo`, { waitUntil: 'domcontentloaded' });
       await wait(page, 9500);
       await openList();
@@ -627,7 +627,7 @@ try {
     }
 
     if (want('case')) {
-      await page.goto(`${BASE}/projects/filmes-hd-online-gratis`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/projetos/filmes-hd-online-gratis`, { waitUntil: 'networkidle' });
       await wait(page, 2500);
       await shot('case-top');
       r.checks.caseTitle = await page.title();
@@ -642,11 +642,12 @@ try {
     }
 
     if (want('veil')) {
-      await page.goto(`${BASE}/projects/veil`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/projetos/veil`, { waitUntil: 'networkidle' });
       await wait(page, 2500);
       await shot('veil-top');
       r.checks.veilTitle = await page.title();
       r.checks.veilLinks = await page.evaluate(() => [...document.querySelectorAll('a[target="_blank"]')].map((a) => a.getAttribute('href')));
+      if (!r.checks.veilLinks.includes('https://veilgame.pages.dev/')) fail(vp.tag, 'Veil page without the link to the game');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await wait(page, 1600);
       await shot('veil-bottom');
@@ -654,8 +655,8 @@ try {
     }
 
     if (want('about')) {
-      for (const uid of ['studio', 'process']) {
-        await page.goto(`${BASE}/about/${uid}`, { waitUntil: 'networkidle' });
+      for (const uid of ['estudio', 'processo']) {
+        await page.goto(`${BASE}/companhia/${uid}`, { waitUntil: 'networkidle' });
         await wait(page, 3000);
         await shot(`about-${uid}-top`);
         const H = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -671,7 +672,7 @@ try {
     }
 
     if (want('contact')) {
-      await page.goto(`${BASE}/about/studio`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/companhia/estudio`, { waitUntil: 'networkidle' });
       await wait(page, 2000);
       const nav = page.locator('nav a', { hasText: 'Contato' }).first();
       if (await nav.count()) await nav.click();
@@ -706,7 +707,7 @@ try {
         if (u === '/projects/alter-ego') await shot('notfound');
       }
       r.checks.notFoundTitle = await page.title();
-      await page.goto(`${BASE}/privacy-policy`, { waitUntil: 'networkidle' });
+      await page.goto(`${BASE}/politica-de-privacidade`, { waitUntil: 'networkidle' });
       await wait(page, 2000);
       await shot('privacy-top');
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));

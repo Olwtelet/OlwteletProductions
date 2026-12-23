@@ -76,7 +76,7 @@ const PAGES = [
   ['privacy', '/politica-de-privacidade'],
   ['novidades', '/novidades'],
   ['post-filmes', '/novidades/filmes-hd-online-gratis-no-ar'],
-  ['post-veil', '/novidades/veil-em-desenvolvimento'],
+  ['post-veil', '/novidades/veil-no-ar'],
 ];
 for (const [view, w, h, mobile] of [
   ['desktop', 1440, 900, false],

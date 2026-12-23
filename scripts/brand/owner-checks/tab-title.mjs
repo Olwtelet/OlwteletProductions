@@ -28,7 +28,7 @@ const EXPECTED = 'Olwtelet Productions';
 fs.mkdirSync(OUT, { recursive: true });
 const out = { base: BASE, expected: EXPECTED, server: {}, browser: {}, navigation: {} };
 const save = () => fs.writeFileSync(path.join(OUT, 'tab-title.json'), JSON.stringify(out, null, 1));
-const ROUTES = ['/', '/index', '/projetos/filmes-hd-online-gratis', '/projetos/veil', '/companhia/estudio', '/companhia/processo', '/contato', '/politica-de-privacidade', '/novidades', '/novidades/filmes-hd-online-gratis-no-ar', '/novidades/veil-em-desenvolvimento', '/novidades/publicacao-que-nao-existe', '/pagina-que-nao-existe', '/projetos/projeto-que-nao-existe', '/500', '/_global-error'];
+const ROUTES = ['/', '/index', '/projetos/filmes-hd-online-gratis', '/projetos/veil', '/companhia/estudio', '/companhia/processo', '/contato', '/politica-de-privacidade', '/novidades', '/novidades/filmes-hd-online-gratis-no-ar', '/novidades/veil-no-ar', '/novidades/publicacao-que-nao-existe', '/pagina-que-nao-existe', '/projetos/projeto-que-nao-existe', '/500', '/_global-error'];
 
 // server HTML
 for (const r of ROUTES) {

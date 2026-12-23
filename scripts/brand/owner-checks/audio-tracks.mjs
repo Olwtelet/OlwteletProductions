@@ -155,7 +155,7 @@ async function activate(p, mobile = false) {
   caseOk('contact', open.started.length === 0 && open.lowpass.includes(300) && closed.lowpass.includes(10000) && closed.started.length === 0 && closed.active.length === 1 && closed.active[0] === 'filmes', { open, closed });
 
   n = await mark(p);
-  await push(p, '/novidades/veil-em-desenvolvimento');
+  await push(p, '/novidades/veil-no-ar');
   await p.waitForTimeout(5000);
   const post = summarize(await since(p, n), await allEvents(p));
   let m = await mark(p);
