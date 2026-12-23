@@ -52,7 +52,7 @@
   text-decoration: none;
 }
 .ContentWrapper {
-  display: none;
+  display: flex;
   height: 28px;
   justify-content: space-between;
 }
@@ -61,9 +61,14 @@
   display: flex;
   gap: 9px;
 }
-@media (min-width: 1024px) {
+/* Olwtelet: below 1024 px the original hides this row; the project's address stays (44-px target) */
+@media (max-width: 1023px) {
   .ContentWrapper {
-    display: flex;
+    height: 44px;
+    justify-content: center;
+  }
+  .ContentWrapper > div {
+    display: none;
   }
 }
 .MetaPill {
