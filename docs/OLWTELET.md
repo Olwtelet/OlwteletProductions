@@ -84,8 +84,9 @@ os da réplica e se encostavam:
   O destaque branco não sai mais da pílula.
 
 **Projetos** (URLs em português desde 21/11/2026; as antigas em inglês redirecionam):
-- `/projetos/filmes-hd-online-gratis`: case no mesmo sistema editorial, com "VER O SITE" para o endereço público,
-  capturas reais e nota de data das capturas.
+- `/projetos/filmes-hd-online-gratis`: página própria em torno da abertura do site, que toca ao vivo no topo, com "VER O
+  SITE" para o endereço público, as três luzes na mão do visitante, a programação na carta de barras e as telas do site
+  (rodada de 23/12/2026, abaixo).
 - `/projetos/veil`: página própria no estilo do jogo, com "JOGAR" para o endereço público, uma rodada de blefe para o
   visitante, uma partida em quadros e as seis cartas (rodada de 23/12/2026, abaixo).
 - Os 140 projetos antigos, as rotas de vagas, as páginas de políticas antigas e o espelho de mídia (`public/remote`,
@@ -1665,6 +1666,78 @@ Build local `UvaFU5OEyE1vEQDZ3f5JO`. Antes e depois, lado a lado, em `docs/evide
 - **Revisão independente** de código, desempenho e visual. Dela vieram a correção do desfoque, o limite de densidade e o
   recorte da capa.
 
+## Filmes HD Online Grátis em torno da abertura nova (23/12/2026)
+
+Pedido do proprietário: ele refez a abertura do site de cinema e quer a página do projeto no nível da do Veil, "bem
+interativo e até melhor".
+
+### A ideia
+
+A abertura nova ("Convergência", `docs/TEMA.md` no repositório do Filmes) é uma TV de tubo, um nome recortado na parede
+com três lâmpadas atrás e a luz que sai do acento do Á em sete barras. A página usa a cena de verdade, não um vídeo: o
+arquivo é o do próprio site, copiado sem mudar um byte.
+
+### A página `/projetos/filmes-hd-online-gratis`
+
+Componentes em `src/components/project/slices/filmes/`, textos em `scripts/brand/build-content.mjs` (`filmesData`).
+
+- **Abertura** (`FilmesOpening`): ocupa a primeira tela e começa sozinha, com a trilha do site. Dá para pausar e arrastar
+  até qualquer instante, com uma frase dizendo o que acontece ali. No fim, a lâmpada atrás do nome segue o cursor. O título
+  da página fica no HTML para leitor de tela e busca, porque a própria abertura escreve o nome.
+- **Junte as três luzes** (`FilmesConverge`): três cópias do nome, vermelha, verde e azul. Duas luzes que se encontram
+  ficam juntas e somam (vermelha com verde dá amarelo). Com as três, o nome fecha em branco sem o acento, e a abertura
+  segue sozinha dali. Um placar guarda as sete cores da carta entre uma rodada e outra. Funciona com mouse, toque, clique
+  simples e teclado.
+- **Sete barras, sete sessões** (`FilmesChart`): a carta de barras com a programação. Abre em volta de hoje e percorre as
+  32 sessões. A faixa de baixo da carta são os controles. No celular, as barras deitam.
+- **Cinco canais** (`FilmesChannels`): as telas do site numa TV. Trocar de canal faz o que a TV da abertura faz: a imagem
+  achata num fio de luz.
+- **Ingresso** (`FilmesTicket`): o ENTRAR do site, preenchido com a próxima sessão. "A sala abre hoje" e "A sala está
+  aberta" seguem o relógio de Brasília.
+
+### Como funciona
+
+- **Cena**: `scene/stage.worker.ts` roda `cena.js` num worker, com os níveis de qualidade do site. Sem WebGL2 ou com a placa
+  lenta, o topo mostra a imagem parada, e o jogo continua, desenhado pela página. Com movimento reduzido nada toca sozinho.
+  O que está fora da tela não desenha.
+- **Som** (`score.ts`): a trilha é a do site. No jogo, cada luz é uma nota dela (si, mi e sol♯) com um batimento que
+  desacelera até parar quando as luzes se encontram, e cada cor formada toca a nota da barra correspondente. A música da
+  página está em outro tom e sai enquanto isso (`audioEngine.duck`). A trilha entra em `sound-levels.json` como `score`,
+  com o instante mais alto em -17 LUFS.
+- **Dados**: `scripts/brand/sync-filmes.mjs` copia cena, trilha, fontes e programação do repositório do Filmes e registra o
+  commit. **Quando houver sessão nova no Filmes, é preciso rodar a sincronização e publicar este site** (passos em
+  `assets-src/projects/filmes-hd-online-gratis/README.md`).
+
+### Outros pontos do site
+
+- **Home, compartilhamento e Estúdio**: o quadro do grid, a imagem de compartilhamento e a linha do projeto mostram a
+  abertura, desenhada pela cena (`scripts/brand/filmes-art.mjs`).
+- **Páginas abrem no topo**: quem clicava num projeto com a página rolada caía no meio da página seguinte. A rolagem suave
+  do roteador era cancelada pelo SplitType, em produção também. Agora toda página aberta pela transição começa no topo, e
+  Voltar e Avançar devolvem ao lugar em que ela ficou (`src/components/transition/scrollMemory.ts`).
+- **Voltar logo após abrir um projeto**: a transição navegava de novo ao terminar e empurrava o visitante para a frente.
+  Agora ela navega uma vez.
+- **CSP**: `worker-src` passou a aceitar `'self'`, para o worker da cena.
+
+### Verificação
+
+Build local `t-oKchvuHbD1uuv_wNVSf`. Imagens em `docs/evidence/olwtelet/filmes-abertura/`.
+
+- **Código**: tipos sem erros, lint com 0 erros e 57 avisos (8 a mais, do mesmo tipo dos anteriores), build sem avisos.
+- **Página** (`filmes-page.mjs`): 0 falhas em 56 pontos.
+  - As três luzes por mouse, toque e teclado, começando por cada par, até as sete cores.
+  - Gesto rápido, dois cliques seguidos, segundo dedo, celular girado no meio do jogo e botão solto fora da página.
+  - As 32 sessões em 390, 900, 1024, 1440 e 1920 px, com o texto cabendo na barra.
+  - Sem placa de vídeo e com movimento reduzido.
+- **Custo**: a cena leva de 2 a 9 ms por quadro numa RTX 3050, de 320 a 2560 px, num worker. A página manteve 5,6 ms entre
+  quadros (tela de 180 Hz) durante a abertura. Não houve teste em placa integrada.
+- **Site** (`verify-olwtelet.mjs`): 0 falhas em home, projetos e Companhia (1440) e em Filmes, contato e lista (390).
+- **Outras verificações do site**: títulos das abas certos em todas as rotas (`tab-title.mjs`), nenhuma imagem quebrada nem
+  resposta de erro (`image-audit.mjs`), e o contato fecha no lugar em que abriu (`modal-restore.mjs`).
+- **Música** (`audio-tracks.mjs`): __AUDIO__
+- **Revisão independente**: quatro revisores (cena, som e navegação, visual, texto e acessibilidade) fizeram 42 apontamentos,
+  nenhum bloqueador, com alguns repetidos entre eles. Os confirmados foram corrigidos e os principais viraram teste em `filmes-page.mjs`.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1886,8 +1959,8 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `UvaFU5OEyE1vEQDZ3f5JO`
-em http://localhost:3000, gerado com os rótulos do grid mais legíveis de 23/12/2026, a partir do branch publicado
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `t-oKchvuHbD1uuv_wNVSf`
+em http://localhost:3000, gerado com a página nova do Filmes HD Online Grátis de 23/12/2026, a partir do branch publicado
 `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
@@ -1916,8 +1989,10 @@ Registradas à parte: não fazem parte desta verificação e precisam de decisã
    autorizado (mapas de profundidade e cor de 256 px) pode substituí-lo.
 7. **Imagens dos filmes**: as capturas de Filmes HD Online Grátis mostram cenas e cartazes dos filmes da programação,
    cujos direitos são dos titulares de cada filme.
-   - Elas aparecem em `public/projects/filmes-hd-online-gratis/`, em `public/brand/og-filmes-hd-online-gratis.jpg` e
-     no atlas do grid (`public/assets/workgrid/media-rgb-atlas-0.jpg`).
+   - Elas aparecem em `public/projects/filmes-hd-online-gratis/`: na publicação de Novidades, nos carrosséis de Companhia e
+     em "Cinco canais", na página do projeto.
+   - Desde 23/12/2026 não aparecem mais na capa da página, no grid da home nem na imagem de compartilhamento, que mostram
+     a abertura do próprio site.
    - O uso precisa ser avaliado antes de uma publicação aberta.
 8. **Código herdado da reprodução**: parte do código de `src/`, inclusive CSS, shaders GLSL e desenhos SVG, foi
    copiada ou adaptada do site reproduzido, como indicam os comentários dos próprios arquivos.
