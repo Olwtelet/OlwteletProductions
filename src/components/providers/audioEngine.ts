@@ -11,10 +11,12 @@
 // play about 5 LU above the home's loop) and the effects are brought down to a momentary maximum of -22 LUFS. A sound is
 // only ever turned down. An effect's level is its dry gain; a loop's level is the top of its fade envelope.
 //
-// Background loops (startLoop, used by SoundDirector): src → lowpass → fade → dry → master ; fade → convolver → wet →
-// master. `fade` is the loop's own envelope: every start, stop and crossfade is scheduled on it with AudioParam
+// Background loops (startLoop, used by SoundDirector): src → lowpass → fade → dry → loops → master ; fade → convolver →
+// wet → loops. `fade` is the loop's own envelope: every start, stop and crossfade is scheduled on it with AudioParam
 // automation on the audio clock (it keeps time in a hidden tab, has no zipper noise, and a fade scheduled while the
 // context is suspended plays out after the resume). The envelope rises to the loop's level (see Levels above).
+// `loops` is one gain for all of them: a page that plays a sound of its own (the opening and the three lights of the Filmes
+// page) lowers it with duck() and gives it back with unduck(); no loop's envelope is touched.
 //
 // Olwtelet: ONE engine per document (`audioEngine` below), so remounts or route changes can never create a second
 // AudioContext. The provider creates the context at mount; under the browsers' autoplay policy it may start
@@ -107,6 +109,9 @@ function powerRamp(p: AudioParam, from: number, to: number, start: number, dur: 
 export class AudioEngine {
   context: AudioContext | null = null;
   gain: GainNode | null = null;
+  /** every background loop passes here before the master (see duck) */
+  private loops: GainNode | null = null;
+  private ducks = new Map<string, number>();
   private decoded = new Map<string, AudioBuffer>();
   private bytes = new Map<string, Promise<ArrayBuffer | null>>();
   private decoding = new Map<string, Promise<AudioBuffer | null>>();
@@ -142,6 +147,9 @@ export class AudioEngine {
     this.gain = this.context.createGain();
     this.gain.gain.value = this.desiredMuted ? 0 : 1;
     this.gain.connect(this.context.destination);
+    this.loops = this.context.createGain();
+    this.loops.gain.value = this.loopLevel();
+    this.loops.connect(this.gain);
     this.context.addEventListener('statechange', () => this.notify());
     this.notify(); // autoplay allowed: the context may already be running
   }
@@ -182,6 +190,30 @@ export class AudioEngine {
     this.desiredMuted = false;
     if (!this.gain) return;
     gsap.to(this.gain.gain, { value: 1, duration: 0.5, ease: 'sine.out' });
+  }
+
+  /** Lower the background loops to `level` while `owner` plays a sound of its own; the lowest request wins. */
+  duck(owner: string, level: number, seconds: number) {
+    this.ducks.set(owner, level);
+    this.rampLoops(seconds);
+  }
+
+  /** Give the loops back, `delay` seconds from now. */
+  unduck(owner: string, seconds: number, delay = 0) {
+    if (this.ducks.delete(owner)) this.rampLoops(seconds, delay);
+  }
+
+  private loopLevel = () => Math.min(1, ...this.ducks.values());
+
+  private rampLoops(seconds: number, delay = 0) {
+    if (!this.context || !this.loops) return;
+    const now = this.context.currentTime;
+    const p = this.loops.gain;
+    const from = p.value;
+    p.cancelScheduledValues(now);
+    p.setValueAtTime(from, now); // the level reached right now, before the pending ramp is cancelled
+    if (delay > 0) p.setValueAtTime(from, now + delay);
+    p.linearRampToValueAtTime(this.loopLevel(), now + delay + Math.max(0.02, seconds));
   }
 
   /** Fetch the bytes (no decoding — no AudioContext needed). */
@@ -300,7 +332,7 @@ export class AudioEngine {
    */
   startLoop(def: LoopDef, buffer: AudioBuffer, fadeIn: number, lowpassHz = 1e4): LoopHandle | null {
     const ctx = this.context;
-    if (!ctx || !this.gain) return null;
+    if (!ctx || !this.loops) return null;
     const nodes = this.graph(ctx, buffer, 1);
     const fade = ctx.createGain();
     const now = ctx.currentTime;
@@ -316,10 +348,10 @@ export class AudioEngine {
     nodes.source.connect(nodes.filter);
     nodes.filter.connect(fade);
     fade.connect(nodes.dryGain);
-    nodes.dryGain.connect(this.gain);
+    nodes.dryGain.connect(this.loops);
     fade.connect(nodes.reverb);
     nodes.reverb.connect(nodes.wetGain);
-    nodes.wetGain.connect(this.gain);
+    nodes.wetGain.connect(this.loops);
     nodes.source.start(now, hasPoints ? def.loopStart : 0);
     const handle: LoopHandle = { ...nodes, def, fade, stopping: false };
     nodes.source.addEventListener('ended', () => this.disconnect(handle), { once: true });

@@ -3,7 +3,8 @@
     "generator": "scripts/audio/measure-site-levels.mjs",
     "note": "Playback gain of each site sound (src/components/providers/audioEngine.ts). Music to one integrated loudness, effects down to one momentary maximum; never above 1.",
     "musicTargetLufs": -20,
-    "effectTargetLufs": -22
+    "effectTargetLufs": -22,
+    "scoreTargetLufs": -17
   },
   "levels": {
     "/assets/sounds/grid.mp3": {
@@ -45,6 +46,22 @@
       "peakDbfs": -1.66,
       "gainDb": -7.39,
       "gain": 0.427
+    },
+    "/assets/sounds/projects/filmes-abertura-a.mp3": {
+      "kind": "score",
+      "measuredLufs": -17.77,
+      "measure": "momentary max",
+      "peakDbfs": -8.47,
+      "gainDb": -6.11,
+      "gain": 0.495
+    },
+    "/assets/sounds/projects/filmes-abertura-b.mp3": {
+      "kind": "score",
+      "measuredLufs": -10.89,
+      "measure": "momentary max",
+      "peakDbfs": -3.31,
+      "gainDb": -6.11,
+      "gain": 0.495
     },
     "/assets/sounds/click.mp3": {
       "kind": "effect",
