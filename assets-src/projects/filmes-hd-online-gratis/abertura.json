@@ -1,0 +1,36 @@
+{
+  "generator": "scripts/brand/sync-filmes.mjs",
+  "repository": "https://github.com/Olwtelet/FilmesHDOnlineGratis",
+  "commit": "6e6831f37610352d52d04cd33c6fd8101a43b6e3",
+  "committed": "2026-12-23T22:44:18-03:00",
+  "files": {
+    "src/components/project/slices/filmes/scene/cena.js": {
+      "from": "public/assets/js/local-abertura-cena.js",
+      "sha256": "2a9825289a7946d029f5c3b649030d0cab74d56f4a1dc039971c5235500e4607"
+    },
+    "public/assets/filmes/abertura-larga.webp": {
+      "from": "public/assets/img/site/abertura-larga.webp",
+      "sha256": "f6300f5bd473ff15fff89b6c10c087dbcb2608293e358a52bcb1b82c1b5d6f01"
+    },
+    "public/assets/filmes/abertura-alta.webp": {
+      "from": "public/assets/img/site/abertura-alta.webp",
+      "sha256": "8323c7808253e5b9233aac150ed5441d26fb25f3e130944ca2925643362d044d"
+    },
+    "public/assets/sounds/projects/filmes-abertura-a.mp3": {
+      "from": "public/assets/audio/abertura-a.mp3",
+      "sha256": "7c32ce8f2b73fe34f7d21c91cd933891391e80a581b4c60394f0cb8f5e03892e"
+    },
+    "public/assets/sounds/projects/filmes-abertura-b.mp3": {
+      "from": "public/assets/audio/abertura-b.mp3",
+      "sha256": "3b0492c93071225291bddd4ac72723a8d28f4e42e82ced283064949c8bd9aeea"
+    },
+    "public/fonts/filmes/archivo-latin-wdth-variable.woff2": {
+      "from": "public/assets/fonts/tema/archivo-latin-wdth-normal.woff2",
+      "sha256": "e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e"
+    },
+    "public/fonts/filmes/jetbrains-mono-latin-variable.woff2": {
+      "from": "public/assets/fonts/tema/jetbrains-mono-latin-wght-normal.woff2",
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    }
+  }
+}

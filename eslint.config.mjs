@@ -43,6 +43,8 @@ const eslintConfig = defineConfig([
     '.cache/**',
     'public/**',
     'docs/**',
+    // the opening of Filmes HD Online Grátis, copied byte for byte from its own repository (scripts/brand/sync-filmes.mjs)
+    'src/components/project/slices/filmes/scene/cena.js',
   ]),
 ]);
 
