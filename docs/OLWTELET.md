@@ -1734,7 +1734,7 @@ Build local `t-oKchvuHbD1uuv_wNVSf`. Imagens em `docs/evidence/olwtelet/filmes-a
 - **Site** (`verify-olwtelet.mjs`): 0 falhas em home, projetos e Companhia (1440) e em Filmes, contato e lista (390).
 - **Outras verificações do site**: títulos das abas certos em todas as rotas (`tab-title.mjs`), nenhuma imagem quebrada nem
   resposta de erro (`image-audit.mjs`), e o contato fecha no lugar em que abriu (`modal-restore.mjs`).
-- **Música** (`audio-tracks.mjs`): __AUDIO__
+- **Música** (`audio-tracks.mjs`): os 7 casos aprovados, com uma trilha de fundo por página e a troca entre elas como antes.
 - **Revisão independente**: quatro revisores (cena, som e navegação, visual, texto e acessibilidade) fizeram 42 apontamentos,
   nenhum bloqueador, com alguns repetidos entre eles. Os confirmados foram corrigidos e os principais viraram teste em `filmes-page.mjs`.
 
