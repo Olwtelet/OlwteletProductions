@@ -187,6 +187,8 @@ if (PARTS.includes('card')) {
   for (const w of [390, 900, 1024, 1440, 1920]) {
     const p = await open(b, w, 900, { calm: true });
     await center(p, `${CARD} ol`, 0.3);
+    // over a slow network the first click could come before React has the page
+    await p.waitForFunction((q) => Object.keys(document.querySelector(`${q} [data-bar] button`)).some((k) => k.startsWith('__react')), CARD);
     const seen = new Set();
     const bad = [];
     for (let page = 0; page < 6; page++) {

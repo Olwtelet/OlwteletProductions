@@ -1737,6 +1737,11 @@ Build local `t-oKchvuHbD1uuv_wNVSf`. Imagens em `docs/evidence/olwtelet/filmes-a
 - **Música** (`audio-tracks.mjs`): os 7 casos aprovados, com uma trilha de fundo por página e a troca entre elas como antes.
 - **Revisão independente**: quatro revisores (cena, som e navegação, visual, texto e acessibilidade) fizeram 42 apontamentos,
   nenhum bloqueador, com alguns repetidos entre eles. Os confirmados foram corrigidos e os principais viraram teste em `filmes-page.mjs`.
+- **Em produção** (https://olwteletproductions.vercel.app, commit `67b229bb`, build `gt9NT_vaW5emreAi9jpHq`):
+  - as mesmas 56 verificações aprovadas. Na primeira passada, a carta em 390 px perdeu um clique dado antes de a página
+    estar pronta; repetida oito vezes, com 280 cliques em produção e no local, não perdeu nenhum, e o teste passou a esperar;
+  - máscara, trilha, imagem de compartilhamento e quadro do grid iguais aos do repositório;
+  - home e página do projeto sem erro no console.
 
 ## Aplicações do logo
 
