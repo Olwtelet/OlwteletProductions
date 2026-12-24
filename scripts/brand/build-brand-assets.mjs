@@ -5,7 +5,8 @@
 //   assets-src/brand/olwtelet-logo-source.png        the owner's attachment (1024², white mark on black)
 //   src/content/brand-mark.ts                        the same mark as vector faces (IoU 0.9946 with the attachment)
 //   src/content/brand.ts                             names, projects, categories, statuses
-//   assets-src/projects/filmes-hd-online-gratis/*    captures of the live site (2026-11-16, see that folder's README)
+//   assets-src/projects/filmes-hd-online-gratis/*    captures of the live site (2026-11-16 and 2026-12-23, see that folder's
+//                                                    README); the opening is drawn by its own scene (filmes-art.mjs)
 //   assets-src/projects/veil/*                       the game's vectors and captures (2026-12-23, see that folder's README)
 // Raster logo files come from the attachment itself (luminance → alpha, optical crop). Vector files, renders and
 // small icons come from the vector faces. Renders use Chrome (Playwright) with the site's own font files for text.
@@ -16,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { BRAND, PROJECTS, KINDS, CATEGORIES, STATUS_LABEL } from '../../src/content/brand.ts';
 import { MARK_FACES, MARK_VIEWBOX, MARK_PATH } from '../../src/content/brand-mark.ts';
+import { nameMask, renderFilmes } from './filmes-art.mjs';
 import { renderVeil, veilArt } from './veil-art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -554,6 +556,7 @@ export const CASE_IMAGES = {
   hero: 'd-home',
   desktop: ['d-programacao', 'd-sessao', 'd-sessao-18', 'd-sessao-50', 'd-sessao-70', 'd-sessao-86', 'd-sobre', 'd-home-drag'],
   mobile: ['m-home', 'm-programacao', 'm-sessao-18', 'm-sessao-70', 'm-sobre', 'm-sessao-86'],
+  channels: ['home', 'programacao', 'sessao', 'leituras', 'na-sala'],
 };
 async function taskCases() {
   const out = P(CASE_DIR);
@@ -564,8 +567,17 @@ async function taskCases() {
     await sharp(path.join(CAPTURES, `${n}.jpg`)).resize({ width: 2400 }).jpeg({ quality: 84, mozjpeg: true }).toFile(f);
   }
   for (const n of CASE_IMAGES.mobile) await sharp(path.join(CAPTURES, `${n}.jpg`)).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(out, `${n}.jpg`));
-  // Open Graph: the working interface (home with the current session), 1200×630
-  await sharp(path.join(CAPTURES, 'd-home.jpg')).resize(1200, 630, { fit: 'cover', position: 'north' }).jpeg({ quality: 84, mozjpeg: true }).toFile(P('public/brand/og-filmes-hd-online-gratis.jpg'));
+  // the five channels of the project page: the site as it is since 2026-12-23, on a desktop and on a phone
+  for (const [k, n] of CASE_IMAGES.channels.entries()) {
+    await sharp(path.join(CAPTURES, '2026-12-23', `d-${n}.jpg`)).resize({ width: 2400 }).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(out, `canal-${k + 1}.jpg`));
+    await sharp(path.join(CAPTURES, '2026-12-23', `m-${n}.jpg`)).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(out, `canal-${k + 1}-celular.jpg`));
+  }
+  // the opening: saturated bars on black, so full chroma
+  const still = await renderFilmes(chromium, ROOT, ['wide', 'tall', 'lights', 'og']);
+  const jpeg = { quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' };
+  for (const [name, file] of [['wide', 'abertura.jpg'], ['tall', 'abertura-celular.jpg'], ['lights', 'luzes.jpg']]) await sharp(still[name]).jpeg(jpeg).toFile(path.join(out, file));
+  await sharp(still.og).jpeg(jpeg).toFile(P('public/brand/og-filmes-hd-online-gratis.jpg'));
+  for (const n of ['larga', 'alta']) note(write(P(`public/assets/filmes/nome-${n}.webp`), await nameMask(sharp, P(`public/assets/filmes/abertura-${n}.webp`))));
   note(out);
   note(P('public/brand/og-filmes-hd-online-gratis.jpg'));
 }
@@ -626,9 +638,8 @@ async function taskAtlas() {
   for (const { p, row, col } of proj) {
     let buf;
     if (p.uid === 'filmes-hd-online-gratis') {
-      // the working interface: logo, session date, title and credits table of the home (left 1792 px of 2880×1800), below
-      // the 7 px colour-bar strip at the top of the page, which became a stray coloured line on the edge of the tile
-      buf = await sharp(path.join(CAPTURES, 'd-home.jpg')).extract({ left: 0, top: 8, width: 1792, height: 1792 }).resize(MC, MC).png().toBuffer();
+      // the opening of the site at rest, in its poster format: the name in three lines and the seven bars
+      buf = await sharp((await renderFilmes(chromium, ROOT, ['tile'])).tile).resize(MC, MC).png().toBuffer();
     } else {
       // Veil: the Regente and a card face down, with the game's vectors
       await renderer();

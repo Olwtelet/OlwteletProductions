@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:55:52.905Z",
+  "generatedAt": "2026-12-24T02:02:45.307Z",
   "fonts": {
     "helveticaNow": true,
     "ballingerMono": true
@@ -8,6 +8,8 @@
     "public/assets/about/sequence",
     "public/assets/about/team/olwtelet-colour-256.webp",
     "public/assets/about/team/olwtelet-depth-256.webp",
+    "public/assets/filmes/nome-alta.webp",
+    "public/assets/filmes/nome-larga.webp",
     "public/assets/images/particle.jpg",
     "public/assets/intro",
     "public/assets/models/olwtelet-mark.glb",
@@ -45,6 +47,7 @@
     "src/content/blueprint.json"
   ],
   "tasks": [
+    "cases",
     "atlas"
   ]
 }
