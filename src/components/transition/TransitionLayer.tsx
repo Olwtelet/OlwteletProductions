@@ -7,13 +7,15 @@
 // changes, which plays the exit variants.
 import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { holdPosition } from '@/components/contact/holdPosition';
 import { resolveHomeHref } from '@/components/home/ui/homeAlias';
 import { EASE_TRANSITION } from '@/lib/easings';
 import { appStore, useAppStore, type PageTransition } from '@/lib/store';
-import { DEFAULT_FILL, fillColorFor, TRANSITION_VARIANT as V } from '@/lib/theme';
+import { DEFAULT_FILL, fillColorFor, ROUTES, TRANSITION_VARIANT as V } from '@/lib/theme';
 import type { PageThemes } from '@/lib/types';
 import { RouteCssCommit } from './RouteCssCommit';
+import { enterPage, followScroll } from './scrollMemory';
 import styles from './transitionLayer.module.css';
 
 /** Underlay variants (`d`) — default ease (easeOut) when only a duration is given. */
@@ -56,6 +58,24 @@ export const TransitionLayer = memo(function TransitionLayer({ colors }: { color
   const router = useRouter();
   const pathname = usePathname();
 
+  // Olwtelet: a page reached through the transition opens at its top. The router's own scroll-to-top is smooth here and
+  // SplitType cancelled it (src/app/layout.tsx), so a visitor who had scrolled the previous page landed in the middle of
+  // the next one, past its opening. The fill still covers the screen at this commit, so nothing is seen moving.
+  // Back and Forward have no transition: the page returns to where it was left (scrollMemory.ts). The first page of the
+  // document is the browser's to place, and the page under the contact modal is the modal's.
+  const shown = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    const before = shown.current;
+    shown.current = pathname;
+    const left = enterPage();
+    if (before === null || before === ROUTES.contact || pathname === ROUTES.contact) return;
+    if (transition?.to.split('?')[0] === pathname) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (left !== undefined) holdPosition({ path: pathname, y: left });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+  useEffect(followScroll, []);
+
+  const pushed = useRef<PageTransition | null>(null);
   const onFillComplete = useCallback(() => {
     // Original module 25655: `C = useCallback(() => { t && router.push(t.to) }, [t, router])` on EVERY completion of
     // the fill animation. After the ENTER it navigates; after the EXIT (the exiting fill keeps this closure) it pushes
@@ -65,7 +85,11 @@ export const TransitionLayer = memo(function TransitionLayer({ colors }: { color
     // (MEASURED, audit contact-legal-02, docs/evidence/grid-engine/wave-b/kb-letstalk/).
     // "/" goes straight to the session's home alias (original router quirk, home/ui/homeAlias.ts), so the history
     // gets one push of the aliased URL, as on the original, instead of push "/" + replace.
-    if (transition) router.push(transition.to === '/' ? resolveHomeHref('/', '') : transition.to);
+    // Olwtelet: one push per transition. The second one, at the end of the exit, sent a visitor who had already pressed
+    // Back forward again.
+    if (!transition || pushed.current === transition) return;
+    pushed.current = transition;
+    router.push(transition.to === '/' ? resolveHomeHref('/', '') : transition.to);
   }, [transition, router]);
 
   useEffect(() => {
