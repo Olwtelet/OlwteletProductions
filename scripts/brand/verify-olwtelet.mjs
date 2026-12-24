@@ -632,6 +632,16 @@ try {
       await shot('case-top');
       r.checks.caseTitle = await page.title();
       r.checks.caseLive = await page.evaluate(() => [...document.querySelectorAll('a[target="_blank"]')].map((a) => `${a.textContent?.trim()}→${a.getAttribute('href')}`));
+      if (!r.checks.caseLive.some((l) => l.endsWith('→https://filmeshdonlinegratis.vercel.app/'))) fail(vp.tag, 'Filmes page without the link to the site');
+      // the page opens with the site's own opening, drawn by its scene ("level/ms a frame"), or with its still picture
+      r.checks.caseOpening = await page.evaluate(() => ({
+        h1: document.querySelector('h1')?.textContent ?? null,
+        scene: document.querySelector('[data-scene]')?.getAttribute('data-scene') ?? null,
+        still: [...document.querySelectorAll('picture img')].slice(0, 1).map((i) => getComputedStyle(i).opacity)[0] ?? null,
+        blocks: [...document.querySelectorAll('[data-slice-type]')].map((e) => e.getAttribute('data-slice-type')),
+      }));
+      if (r.checks.caseOpening.h1 !== 'Filmes HD Online Grátis') fail(vp.tag, 'Filmes page without its title');
+      if (!r.checks.caseOpening.scene && r.checks.caseOpening.still !== '1') fail(vp.tag, 'Filmes page with neither the opening nor its still picture');
       const H = await page.evaluate(() => document.documentElement.scrollHeight);
       for (const f of [0.2, 0.4, 0.6, 0.8, 0.98]) {
         await page.evaluate((y) => window.scrollTo(0, y), Math.round(H * f));
