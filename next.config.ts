@@ -15,7 +15,7 @@ function contentSecurityPolicy(): string {
   const https = (process.env.NEXT_PUBLIC_SITE_URL || '').startsWith('https://');
   return [
     "default-src 'self'",
-    'worker-src blob:',
+    "worker-src 'self' blob:",
     `script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'${gaScript}`,
     "style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net",
     "font-src 'self' https://use.typekit.net https://p.typekit.net",

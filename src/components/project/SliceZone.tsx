@@ -10,6 +10,10 @@ import CaseStudyMedia from './slices/CaseStudyMedia';
 import Carousel from './slices/Carousel';
 import CopySection from './slices/CopySection';
 import HeroVideo from './slices/HeroVideo';
+import FilmesChannels from './slices/filmes/FilmesChannels';
+import FilmesChart from './slices/filmes/FilmesChart';
+import FilmesConverge from './slices/filmes/FilmesConverge';
+import FilmesTicket from './slices/filmes/FilmesTicket';
 import VeilDoubt from './slices/veil/VeilDoubt';
 import { VeilChair, VeilComic, VeilCourt, VeilEnd } from './slices/veil/VeilSlices';
 
@@ -26,6 +30,11 @@ const COMPONENTS: Record<string, ComponentType<SliceProps>> = {
   veil_court: VeilCourt,
   veil_chair: VeilChair,
   veil_end: VeilEnd,
+  // Olwtelet: and for Filmes HD Online Grátis, around the site's own opening
+  filmes_converge: FilmesConverge,
+  filmes_chart: FilmesChart,
+  filmes_channels: FilmesChannels,
+  filmes_ticket: FilmesTicket,
 };
 
 export function SliceZone({ slices = [], context = {} }: { slices?: PrismicData[]; context?: Record<string, unknown> }) {

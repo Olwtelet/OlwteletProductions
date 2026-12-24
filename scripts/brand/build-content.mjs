@@ -21,7 +21,7 @@ const out = (f, obj) => {
 };
 const NOW = '2026-11-16T00:00:00+0000';
 /** the day a project's page changed, when it is not NOW */
-const UPDATED = { veil: '2026-12-23T00:00:00+0000' };
+const UPDATED = { veil: '2026-12-23T00:00:00+0000', 'filmes-hd-online-gratis': '2026-12-23T00:00:00+0000' };
 const meta = { generator: 'scripts/brand/build-content.mjs', source: 'src/content/brand.ts', note: 'Olwtelet Productions content (pt-BR).' };
 
 // ------------------------------------------------------------------------------------------------ rich-text helpers
@@ -54,16 +54,24 @@ const catRef = (c) => ({ feature: { id: `cat-${c}`, type: 'case_study_feature', 
 const ownerRef = { client: { id: 'olwtelet', type: 'client', uid: 'olwtelet', data: { client_name: BRAND.name, client_logo: {} }, link_type: 'Document', isBroken: false } };
 
 const CASE = '/projects/filmes-hd-online-gratis';
-const caseMedia = async (file, alt) => {
-  const u = `${CASE}/${file}.jpg`;
-  const [w, h] = await dims(u);
-  return { source: media(u, w, h), alt, type: 'image' };
-};
-const mediaSlice = (id, items) => ({ variation: 'default', version: 'initial', items: [], primary: { Media: items }, id: `case_study_media$${id}`, slice_type: 'case_study_media', slice_label: null });
 const copySlice = (id, label, paragraphs) => ({ variation: 'twoColumnsAuto', version: 'initial', items: [], primary: { label, description: paragraphs.map((t) => para(t)) }, id: `copy_section$${id}`, slice_type: 'copy_section', slice_label: null });
 
+// Filmes HD Online Grátis: the page is built around the site's own opening (redone by the owner on 2026-12-23), its programme
+// and its published pages. The texts restate what the site says and shows; the programme is its data (sync-filmes.mjs).
+const { sessions: FILMES_SESSIONS } = JSON.parse(fs.readFileSync(P('src/content/filmes-programacao.json'), 'utf8'));
+const filmesImage = async (file, alt, tall = null) => {
+  const of = async (name) => {
+    const url = `${CASE}/${name}.jpg`;
+    const [width, height] = await dims(url);
+    return { url, width, height };
+  };
+  return { ...(await of(file)), alt, ...(tall ? { tall: await of(tall) } : {}) };
+};
+const filmesSlice = (type, primary) => ({ variation: 'default', version: 'initial', items: [], primary, id: `${type}$filmes`, slice_type: type, slice_label: null });
+
 async function filmesData(p) {
-  const [hw, hh] = await dims(`${CASE}/d-home.jpg`);
+  const hero = await filmesImage('abertura', 'Abertura do Filmes HD Online Grátis: o nome do site recortado na parede, em branco, e sete barras coloridas que saem do acento e dobram no chão', 'abertura-celular');
+  const channel = async (k, name, text, alt) => ({ name, text, image: await filmesImage(`canal-${k}`, alt, `canal-${k}-celular`) });
   return {
     launch_date: null,
     title: p.title,
@@ -79,11 +87,13 @@ async function filmesData(p) {
       {
         title_scaling: null,
         media_type: 'image',
-        media: media(`${CASE}/d-home.jpg`, hw, hh),
+        media: media(hero.url, hero.width, hero.height),
         alternate_media: { link_type: 'Any' },
         summary: [para(p.summary)],
         media_overscale: false,
-        alt_tag: 'Página inicial do Filmes HD Online Grátis com a sessão em destaque (captura de novembro de 2026)',
+        alt_tag: hero.alt,
+        // drawn live by slices/filmes/FilmesOpening.tsx; the image above is what the cards of other pages show
+        live: { type: 'filmes_opening', poster: hero },
       },
     ],
     about: [
@@ -91,42 +101,47 @@ async function filmesData(p) {
         description: [
           para('Filmes HD Online Grátis é o primeiro projeto publicado da Olwtelet Productions. O site organiza uma programação de cinema: como ele mesmo descreve, cada sessão é escolhida por quem assistiu ao filme e tem o motivo da escolha registrado.'),
           para('A exibição acontece ao vivo, em uma sala do Discord. O site não hospeda filmes: ele apresenta a programação, os textos e as informações de cada sessão, e leva quem quiser participar até a sala.'),
+          para('A abertura foi refeita em dezembro de 2026. Ela é desenhada na hora pela placa de vídeo, com trilha composta para ela, e é a mesma que toca no alto desta página.'),
         ],
       },
     ],
     awards: [],
     live_experience: [{ url: { link_type: 'Web', url: p.url, target: '_blank' }, label: p.urlLabel }],
     slices: [
-      mediaSlice('programacao', [await caseMedia('d-programacao', 'Programação em modo de cenas, com sessões exibidas e a navegação por arraste')]),
-      copySlice('programacao', 'Programação', [
-        'A página inicial é a própria programação. Cada sessão ocupa a tela com a data, o horário e a sala, e a navegação acontece arrastando o conteúdo, rolando entre as sessões ou indo direto a um filme pelo menu.',
-        'A programação também pode ser vista em outros modos e acompanhada por RSS.',
-      ]),
-      mediaSlice('sessao', [await caseMedia('d-sessao', 'Página de uma sessão: imagem do filme, data da próxima sessão e título')]),
-      mediaSlice('ficha-leituras', [
-        await caseMedia('d-sessao-18', 'Ficha técnica do filme, em blocos'),
-        await caseMedia('d-sessao-50', 'Leituras: notas curtas sobre cenas do filme'),
-      ]),
-      copySlice('sessao', 'Cada sessão', [
-        'Cada sessão tem uma página própria, com sinopse, ficha técnica, elenco, galeria, trailer e uma série de leituras curtas sobre cenas do filme.',
-        'A ficha da sessão reúne data, horário, sala, classificação etária e gêneros.',
-      ]),
-      mediaSlice('na-sala', [await caseMedia('d-sessao-70', 'Bloco "Na sala": dia, horário, sala no Discord e combinados da sessão')]),
-      copySlice('na-sala', 'Na sala', [
-        'O bloco final de cada sessão explica como participar: o dia e o horário, a sala no Discord e os combinados para assistir junto, como chegar alguns minutos antes, manter o microfone mudo e não dar spoiler no chat.',
-      ]),
-      mediaSlice('mobile', [
-        await caseMedia('m-home', 'Versão para celular: sessão em destaque'),
-        await caseMedia('m-sessao-70', 'Versão para celular: bloco "Na sala"'),
-      ]),
-      mediaSlice('rodape', [await caseMedia('d-sessao-86', 'Rodapé com a programação por RSS, a navegação e os contatos')]),
-      copySlice('capturas', 'Sobre as imagens', [
-        'As imagens desta página são capturas do site publicado, feitas em novembro de 2026. A programação que aparece nelas muda a cada sessão.',
+      filmesSlice('filmes_converge', {
+        title: 'Junte as três luzes.',
+        description: 'O nome do site é um recorte numa parede preta, com uma lâmpada vermelha, uma verde e uma azul atrás. Leve cada uma até as outras.',
+        still: hero,
+      }),
+      filmesSlice('filmes_chart', {
+        title: 'Sete barras, sete sessões.',
+        description: 'A abertura termina na carta de barras da televisão. Aqui ela guarda a programação: abra uma barra para ler a crítica da curadoria sobre o filme.',
+        site: p.url,
+        sessions: FILMES_SESSIONS,
+      }),
+      filmesSlice('filmes_channels', {
+        title: 'Cinco canais.',
+        description: 'O site publicado, uma tela por vez. Troque de canal.',
+        channels: [
+          await channel(1, 'Início', 'A página inicial é a própria programação. A sessão em destaque ocupa a tela com a data, o horário e notas curtas sobre o filme.', 'Página inicial do Filmes HD Online Grátis, com a próxima sessão em destaque'),
+          await channel(2, 'Programação', 'Todas as sessões numa fita que se arrasta, das já exibidas às agendadas. Um botão troca o modo de ver.', 'Programação do site em modo de cenas, com os cartazes lado a lado'),
+          await channel(3, 'Sessão', 'Cada sessão tem uma página própria, com sinopse, ficha técnica, elenco, galeria e trailer.', 'Topo da página de uma sessão, com imagem do filme, data e título'),
+          await channel(4, 'Leituras', 'Notas curtas sobre cenas do filme, uma por cartão, para ler antes ou depois da sessão.', 'Leituras de uma sessão: cartões com notas curtas sobre cenas do filme'),
+          await channel(5, 'Na sala', 'O dia, o horário, a sala no Discord e os combinados: chegar alguns minutos antes, manter o microfone mudo e não dar spoiler no chat.', 'Bloco "Na sala", com data, horário, sala no Discord e o botão para entrar'),
+        ],
+      }),
+      filmesSlice('filmes_ticket', {
+        description: 'As sessões são ao vivo, no Discord, com todo mundo assistindo junto. O caminho até a sala está no site.',
+        site: p.url,
+        sessions: FILMES_SESSIONS.map(({ slug, title, short, date, time, end, room }) => ({ slug, title, short, date, time, end, room })),
+      }),
+      copySlice('imagens', 'Sobre as imagens', [
+        'A abertura e a trilha desta página são as do próprio site, executadas aqui. A brincadeira das três luzes foi feita para esta página, com a mesma cena. As telas dos cinco canais são capturas da versão publicada em dezembro de 2026 e mostram cenas dos filmes da programação como parte da interface.',
       ]),
     ],
     meta_title: null,
     meta_description: p.summary,
-    meta_image: img('/brand/og-filmes-hd-online-gratis.jpg', 1200, 630, 'Filmes HD Online Grátis'),
+    meta_image: img('/brand/og-filmes-hd-online-gratis.jpg', 1200, 630, 'Filmes HD Online Grátis: a abertura do site'),
   };
 }
 
@@ -407,7 +422,7 @@ const CREATOR = {
 
 async function buildAbout() {
   const studioCarousel = [
-    await imgOf(`${CASE}/d-home-drag.jpg`, 'Filmes HD Online Grátis: sessão em destaque'),
+    await imgOf(`${CASE}/luzes.jpg`, 'Filmes HD Online Grátis: as três luzes da abertura, separadas, na página do projeto'),
     await imgOf(`${CASE}/d-sessao-18.jpg`, 'Filmes HD Online Grátis: ficha técnica'),
     await imgOf('/projects/veil/veil-capa.jpg', 'Veil: os seis sigilos em leque'),
     await imgOf(`${CASE}/d-programacao.jpg`, 'Filmes HD Online Grátis: programação'),
@@ -422,7 +437,7 @@ async function buildAbout() {
     cols('Projetos', 'O primeiro projeto publicado foi Filmes HD Online Grátis, uma curadoria cinematográfica com programação de sessões ao vivo no Discord. O segundo é Veil, um jogo de blefe em tempo real para navegador. A proposta é construir um catálogo autoral, projeto por projeto.', { id: 'studio-projetos' }),
     row('studio-filmes', '01', 'Filmes HD Online Grátis', 'Publicado.\n\nCuradoria cinematográfica independente com programação, textos sobre os filmes e sessões ao vivo no Discord.', {
       link: { text: 'Ver o projeto', href: projectPath('filmes-hd-online-gratis') },
-      image: await imgOf(`${CASE}/d-home.jpg`, 'Filmes HD Online Grátis'),
+      image: await imgOf(`${CASE}/abertura.jpg`, 'Filmes HD Online Grátis'),
     }),
     row('studio-veil', '02', 'Veil', 'Publicado.\n\nJogo de blefe em tempo real para navegador. Cada pessoa tem duas influências ocultas, e declarar uma carta não exige tê-la.', {
       link: { text: 'Ver o projeto', href: projectPath('veil') },

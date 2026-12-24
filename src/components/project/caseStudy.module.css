@@ -123,6 +123,20 @@ h1.TitleText_Accented :global(.split-line) + :global(.split-line) {
   padding-top: 0.08em;
 }
 
+/* Olwtelet: the title of a page whose opening writes it on screen */
+.TitleUnseen {
+  clip-path: inset(50%);
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.Summary__AfterOpening {
+  margin-top: 40px;
+}
+
 /* ---- Section (module 37492 → styles_Container__47ljQ) + Separator (module 64747) */
 .Section {
   margin-bottom: 40px;

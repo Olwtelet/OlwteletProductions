@@ -53,6 +53,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
   await connection();
   await afterDataFetch();
+  const now = Date.now(); // after connection(): the time of this request
   const related = pickRelated(project, getProjects()).map((p) => ({
     uid: p.uid,
     data: localMediaDeep(mapMediaDeep({ title: p.data.title, hero: p.data.hero, clients: p.data.clients })),
@@ -60,7 +61,7 @@ export default async function ProjectPage({ params }: Params) {
   return (
     <>
       <ViewedCaseStudy value={uid} />
-      <CaseStudy content={localMediaDeep(mapMediaDeep(withPosters(project.data)))} uid={uid} />
+      <CaseStudy content={localMediaDeep(mapMediaDeep(withPosters(project.data)))} uid={uid} now={now} />
       <RelatedWork projects={related} />
     </>
   );

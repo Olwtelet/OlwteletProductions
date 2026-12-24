@@ -18,6 +18,7 @@ import { ProjectTitle } from './ProjectTitle';
 import { CaseStudyRichText } from './richText';
 import { Label, LabelledSection, Section, Stagger } from './Section';
 import { SliceZone } from './SliceZone';
+import FilmesOpening from './slices/filmes/FilmesOpening';
 import s from './caseStudy.module.css';
 
 /* ---------------------------------------------------------------- meta row (component `X`) */
@@ -93,6 +94,25 @@ function useOriginalMountFade() {
     return () => cancelFrame(resolve);
   }, [controls]);
   return controls;
+}
+
+/* ---------------------------------------------------------------- hero that runs */
+// Olwtelet: a project may open with something that runs instead of a title and a picture. The site's own opening of Filmes HD
+// Online Grátis writes the name itself, so it takes the top of the page, and the title stays for the reader and for search.
+function LiveHero({ content }: { content: PrismicData }) {
+  const { live, summary } = content.hero[0];
+  return (
+    <>
+      <h1 className={s.TitleUnseen}>{content.title}</h1>
+      <Section isNoGrid>
+        <FilmesOpening poster={live.poster} />
+        <MetaRow content={content} />
+        <div className={cx(typography.LargeSubTitle, s.Summary, s.Summary__AfterOpening)}>
+          <TextReveal text={asTextVerbatim(summary)} indent />
+        </div>
+      </Section>
+    </>
+  );
 }
 
 /* ---------------------------------------------------------------- hero block (component `e_`) */
@@ -179,7 +199,8 @@ function Awards({ content }: { content: PrismicData }) {
 }
 
 /* ---------------------------------------------------------------- CaseStudy (`ep`) */
-export default function CaseStudy({ content, uid }: { content: PrismicData; uid: string }) {
+/** `now`: the request's time, so a block that depends on today's date renders the same on the server and in the browser */
+export default function CaseStudy({ content, uid, now }: { content: PrismicData; uid: string; now: number }) {
   const hasAwards = !!content.awards?.[0];
   useEffect(() => {
     // original: the case study publishes its client logos next to the header logo. Olwtelet projects are its own
@@ -198,7 +219,7 @@ export default function CaseStudy({ content, uid }: { content: PrismicData; uid:
   return (
     <PageContainer>
       <PageWrapper>
-        <CaseStudyHero content={content} />
+        {content.hero?.[0]?.live?.type === 'filmes_opening' ? <LiveHero content={content} /> : <CaseStudyHero content={content} />}
         <LabelledSection label="SOBRE">
           <About content={content} />
         </LabelledSection>
@@ -207,7 +228,7 @@ export default function CaseStudy({ content, uid }: { content: PrismicData; uid:
             <Awards content={content} />
           </LabelledSection>
         )}
-        <SliceZone slices={content.slices || []} context={{ uid }} />
+        <SliceZone slices={content.slices || []} context={{ uid, now }} />
       </PageWrapper>
     </PageContainer>
   );

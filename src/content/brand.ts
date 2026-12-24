@@ -119,7 +119,8 @@ export const PROJECTS: readonly BrandProject[] = [
       'Uma curadoria cinematográfica independente que reúne programação, textos sobre os filmes e sessões ao vivo no Discord.',
     url: 'https://filmeshdonlinegratis.vercel.app/',
     urlLabel: 'filmeshdonlinegratis.vercel.app',
-    theme: { primaryColor: '#FFFFFF', secondaryColor: '#0E0F11' },
+    // the site's own text and black (its "Tema Sinal")
+    theme: { primaryColor: '#E8E9EA', secondaryColor: '#050506' },
     gridSlot: 0,
   },
   {
