@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       { source: '/projects/:uid([^/.]+)', destination: '/projetos/:uid', permanent: true },
       { source: '/contact', destination: '/contato', permanent: true },
       { source: '/privacy-policy', destination: '/politica-de-privacidade', permanent: true },
+      // the sharing image until 2026-12-25: links shared before it still ask for that address
+      { source: '/brand/og.png', destination: '/brand/og-olwtelet.jpg', permanent: true },
       // the post that said Veil had no public version gave way to the launch post (2026-12-23)
       { source: '/novidades/veil-em-desenvolvimento', destination: '/novidades/veil-no-ar', permanent: true },
     ];

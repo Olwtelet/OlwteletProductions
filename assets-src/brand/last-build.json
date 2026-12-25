@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T02:02:45.307Z",
+  "generatedAt": "2026-12-25T16:43:53.368Z",
   "fonts": {
     "helveticaNow": true,
     "ballingerMono": true
@@ -23,6 +23,7 @@
     "public/brand/icon-512.png",
     "public/brand/icon-maskable-512.png",
     "public/brand/og-filmes-hd-online-gratis.jpg",
+    "public/brand/og-olwtelet.jpg",
     "public/brand/og-veil.jpg",
     "public/brand/og.png",
     "public/brand/olwtelet-logo-1024.png",
@@ -47,7 +48,6 @@
     "src/content/blueprint.json"
   ],
   "tasks": [
-    "cases",
-    "atlas"
+    "og"
   ]
 }

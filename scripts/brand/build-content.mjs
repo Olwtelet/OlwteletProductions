@@ -304,14 +304,14 @@ async function buildProjects() {
 // ------------------------------------------------------------------------------------------------ seo records
 // `title` is the tab title, TAB_TITLE on every page (src/lib/seo.ts applies the same constant); the first argument is
 // the page's sharing title (Open Graph, Twitter), which stays per page.
-const seo = (shareTitle, description, canonical, image = BRAND.assets.ogImage, robots = null) => ({
+const seo = (shareTitle, description, canonical, image = BRAND.assets.ogImage, robots = null, shareDescription = description) => ({
   title: TAB_TITLE,
   description,
   canonical,
   robots,
   googlebot: null,
-  og: { title: shareTitle, description, site_name: BRAND.name, image },
-  twitter: { card: 'summary_large_image', title: shareTitle, description, image },
+  og: { title: shareTitle, description: shareDescription, site_name: BRAND.name, image },
+  twitter: { card: 'summary_large_image', title: shareTitle, description: shareDescription, image },
   icons: [],
   otherMeta: [],
   headRobots: robots,
@@ -324,7 +324,7 @@ function buildHome() {
   out('home.json', {
     route: '/',
     $meta: meta,
-    seo: seo(`${BRAND.name} — Software, jogos e experiências digitais`, BRAND.description, '/'),
+    seo: seo(BRAND.share.title, BRAND.description, '/', BRAND.assets.ogImage, null, BRAND.share.description),
     document: { data: {} },
     screenReaderText: {
       h1: [`${BRAND.name}: software, jogos e experiências digitais.`],

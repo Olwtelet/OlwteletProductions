@@ -3,6 +3,7 @@
 //                                                           sequence team atlas cases veil (default: all)
 // Sources (never edited by this script):
 //   assets-src/brand/olwtelet-logo-source.png        the owner's attachment (1024², white mark on black)
+//   assets-src/brand/og-monument.png                 the mark as a building, for the sharing image (og-art.mjs, Blender)
 //   src/content/brand-mark.ts                        the same mark as vector faces (IoU 0.9946 with the attachment)
 //   src/content/brand.ts                             names, projects, categories, statuses
 //   assets-src/projects/filmes-hd-online-gratis/*    captures of the live site (2026-11-16 and 2026-12-23, see that folder's
@@ -18,6 +19,7 @@ import { createRequire } from 'node:module';
 import { BRAND, PROJECTS, KINDS, CATEGORIES, STATUS_LABEL } from '../../src/content/brand.ts';
 import { MARK_FACES, MARK_VIEWBOX, MARK_PATH } from '../../src/content/brand-mark.ts';
 import { nameMask, renderFilmes } from './filmes-art.mjs';
+import { finishMonument, MONUMENT } from './og-art.mjs';
 import { renderVeil, veilArt } from './veil-art.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -349,20 +351,18 @@ async function measure(font, s, ls) {
 }
 
 // ------------------------------------------------------------------------------------------------ og / 404 / footer
+/** The sharing image: the mark as a building (rendered by og-art.mjs, which needs Blender; this does not), between the two
+ *  words of the site's own loader, set as the loader sets them. */
 async function taskOg() {
-  const w = 1200, h = 630;
-  const mh = 400;
-  const ops = [
-    { t: 'fill', c: '#000000' },
-    { t: 'markFlat', x: 104, y: (h - mh) / 2, h: mh, c: '#FFFFFF' },
-    { t: 'text', s: 'OLWTELET\nPRODUCTIONS', x: 500, y: 272, lh: 80, font: "900 82px 'Helvetica Now'", c: '#FFFFFF', ls: -1.5 },
-    { t: 'text', s: BRAND.signature, x: 503, y: 410, font: "400 32px 'Helvetica Now'", c: '#BDBDBD' },
-    { t: 'text', s: BRAND.location.label.toUpperCase(), x: 503, y: 520, font: `700 18px ${MONO()}`, c: '#8A8A8A', ls: 1 },
-  ];
-  const buf = await scene(w, h, ops);
-  const f = P('public/brand/og.png');
+  const w = 1200, h = 630, margin = 88;
+  const word = { t: 'text', y: 317, font: "700 46px 'Helvetica Now'", c: '#FFFFFF', ls: -0.28, base: 'middle' };
+  const words = await scene(w, h, [
+    { ...word, s: BRAND.loaderWords[0], x: margin },
+    { ...word, s: BRAND.loaderWords[1], x: w - margin, align: 'right' },
+  ]);
+  const f = P('public', BRAND.assets.ogImage);
   ensure(f);
-  await sharp(buf).png({ compressionLevel: 9 }).toFile(f);
+  await sharp(await finishMonument(sharp, P(MONUMENT), w, h)).composite([{ input: words }]).jpeg({ quality: 90, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(f);
   note(f);
 }
 async function taskNotFound() {

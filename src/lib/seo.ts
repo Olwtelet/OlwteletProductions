@@ -17,6 +17,9 @@ import type { Project, SeoRecord } from './types';
 export const SITE_ORIGIN: string | null = configuredOrigin();
 export const SITE_NAME = BRAND.name;
 export const DEFAULT_OG_IMAGE = BRAND.assets.ogImage;
+/** every sharing image of the site has this size (scripts/brand/build-brand-assets.mjs); declared, so an app can lay the
+ *  card out before the image arrives */
+const OG_SIZE = { width: 1200, height: 630, type: 'image/jpeg' };
 
 /** The tab title of every route: always TAB_TITLE, as `absolute`, so no template or page name is ever added. */
 const TAB: Metadata['title'] = { absolute: TAB_TITLE };
@@ -73,7 +76,7 @@ export function metadataFromSeo(seo: SeoRecord): Metadata {
       ...(og.title ? { title: og.title } : {}),
       ...(og.description ? { description: og.description } : {}),
       ...(canonical ? { url: canonical } : {}),
-      ...(image ? { images: [{ url: image, alt: og.title || BRAND.name }] } : {}),
+      ...(image ? { images: [{ url: image, ...OG_SIZE, alt: og.image === DEFAULT_OG_IMAGE ? BRAND.share.imageAlt : og.title || BRAND.name }] } : {}),
     };
   }
   const tw = seo.twitter || {};

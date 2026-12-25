@@ -16,6 +16,13 @@ export const BRAND = {
   tagline: 'Estúdio independente em Brasília: software, jogos e experiências digitais.',
   description:
     'Espaço de criação independente de Isaac Rodrigues (Olwtelet), em Brasília: projetos próprios de software, jogos e aplicações web.',
+  /** What a shared link to the home says (Open Graph, Twitter), next to assets.ogImage: the mark as a building at night,
+   *  lit from inside, with someone at the door. The tab title and the search description stay TAB_TITLE and `description`. */
+  share: {
+    title: 'Tem luz acesa na Olwtelet Productions',
+    description: 'Pode entrar. Neste estúdio independente de Brasília, Isaac Rodrigues faz software, jogos e experiências digitais.',
+    imageAlt: 'O símbolo da Olwtelet Productions como um prédio à noite, aceso por dentro, com uma pessoa na porta',
+  },
   locale: 'pt-BR',
   ogLocale: 'pt_BR',
   creator: {
@@ -52,7 +59,7 @@ export const BRAND = {
     markWhitePng: '/brand/olwtelet-mark-white-512.png',
     markBlackPng: '/brand/olwtelet-mark-black-512.png',
     logoPng: '/brand/olwtelet-logo-1024.png',
-    ogImage: '/brand/og.png',
+    ogImage: '/brand/og-olwtelet.jpg',
     notFound: '/brand/404.jpg',
     footerImages: ['/brand/footer-mark-porcelain.png', '/brand/footer-mark-signal.png'],
   },
