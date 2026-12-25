@@ -1743,6 +1743,29 @@ Build local `t-oKchvuHbD1uuv_wNVSf`. Imagens em `docs/evidence/olwtelet/filmes-a
   - máscara, trilha, imagem de compartilhamento e quadro do grid iguais aos do repositório;
   - home e página do projeto sem erro no console.
 
+## Prévia do link compartilhado (25/12/2026)
+
+Pedido do proprietário: a imagem que aparece ao mandar o link, com foco total em estética e a cara do site, e um título e
+uma descrição que combinem com ela.
+
+- **A arte** (`public/brand/og-olwtelet.jpg`, 1200×630, 65 KB): o símbolo como um prédio à noite, aceso por dentro, com
+  alguém na porta. O desenho do "A" é a projeção de um sólido: laje, lâmina, viga, bloco e degraus fecham numa construção só.
+  Ele foi modelado no Blender com a câmera do próprio desenho, então a silhueta continua sendo a marca.
+  - **Do site**: o preto, a malha da home gravada no piso, e as palavras separadas pelo símbolo, como na abertura.
+  - **Da marca**: a cópia vermelha à esquerda e a ciano à direita do símbolo viraram luz, atrás de cada lado do prédio.
+  - **Nenhum material de terceiros**: modelo, luz e texturas são feitos por código (`scripts/brand/og-monument.py`).
+- **O texto** (`BRAND.share`, em `src/content/brand.ts`): "Tem luz acesa na Olwtelet Productions" e "Pode entrar. Neste
+  estúdio independente de Brasília, Isaac Rodrigues faz software, jogos e experiências digitais." Vale para a home. O título
+  da aba e a descrição para busca continuam os mesmos.
+- **Onde aparece**: a home com imagem e texto novos; Companhia, contato, política e Novidades com a imagem nova e o título de
+  cada página. Os projetos mantêm as imagens próprias.
+- **Metadados**: as imagens agora declaram tamanho, tipo e texto alternativo. O endereço antigo, `/brand/og.png`, redireciona
+  para o novo, para os links já enviados.
+- **Escolha**: três críticos independentes avaliaram a primeira versão (luz, marca e tamanho pequeno) e a cena foi refeita com
+  o que apontaram. O título e a descrição saíram de 12 propostas.
+- **Verificação**: conferida nos tamanhos do Discord, do WhatsApp, do X e no recorte quadrado, em simulação
+  (`docs/evidence/olwtelet/link-compartilhado/antes-depois.webp`). Build local `_OO9qyXHW2J9DOpUrTVeP`.
+
 ## Aplicações do logo
 
 Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
@@ -1754,7 +1777,7 @@ Prancha: `docs/evidence/olwtelet/aplicacoes-do-logo.jpg`.
 | Favicon / ícones | `src/app/favicon.ico` (16/32/48), `src/app/icon.svg`, `src/app/apple-icon.png`, `public/brand/icon-{192,512}.png`, `icon-maskable-512.png` |
 | PNG transparentes | `public/brand/olwtelet-mark-{white,black}[-{512,256,128,64}].png` (alpha da luminância do anexo, recorte óptico de 3 %) |
 | SVG | `public/brand/olwtelet-mark{,-white,-black}.svg` |
-| Compartilhamento | `public/brand/og.png`, `og-filmes-hd-online-gratis.jpg`, `og-veil.jpg` |
+| Compartilhamento | `public/brand/og-olwtelet.jpg`, `og-filmes-hd-online-gratis.jpg`, `og-veil.jpg` |
 | Loader / intro / partículas | `public/assets/intro/**`, `public/assets/models/olwtelet-mark.glb`, `public/assets/images/particle.jpg` (gerado) |
 | 404 | `public/brand/404.jpg` |
 
@@ -1964,8 +1987,8 @@ Resultados da lista:
 
 ### Disponibilidade local
 
-O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `t-oKchvuHbD1uuv_wNVSf`
-em http://localhost:3000, gerado com a página nova do Filmes HD Online Grátis de 23/12/2026, a partir do branch publicado
+O servidor de produção (`scripts/start-production.cmd`, `next start -p 3000`) serve o build `_OO9qyXHW2J9DOpUrTVeP`
+em http://localhost:3000, gerado com a prévia nova do link compartilhado de 25/12/2026, a partir do branch publicado
 `olwtelet-productions`. O HTML servido traz o mesmo `"b"` que `.next/BUILD_ID`.
 
 ## Pendências de publicação (decisão do proprietário)
