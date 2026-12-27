@@ -14,8 +14,10 @@ import FilmesChannels from './slices/filmes/FilmesChannels';
 import FilmesChart from './slices/filmes/FilmesChart';
 import FilmesConverge from './slices/filmes/FilmesConverge';
 import FilmesTicket from './slices/filmes/FilmesTicket';
+import VeilDealer from './slices/veil/VeilDealer';
 import VeilDoubt from './slices/veil/VeilDoubt';
-import { VeilChair, VeilComic, VeilCourt, VeilEnd } from './slices/veil/VeilSlices';
+import { VeilChair, VeilComic, VeilEnd } from './slices/veil/VeilSlices';
+import VeilTable from './slices/veil/VeilTable';
 
 type SliceProps = { slice: PrismicData; index: number; slices: PrismicData[]; context: Record<string, unknown> };
 
@@ -27,7 +29,8 @@ const COMPONENTS: Record<string, ComponentType<SliceProps>> = {
   // Olwtelet: blocks drawn for one project (Veil), in the game's own visual language
   veil_doubt: VeilDoubt,
   veil_comic: VeilComic,
-  veil_court: VeilCourt,
+  veil_dealer: VeilDealer,
+  veil_table: VeilTable,
   veil_chair: VeilChair,
   veil_end: VeilEnd,
   // Olwtelet: and for Filmes HD Online Grátis, around the site's own opening

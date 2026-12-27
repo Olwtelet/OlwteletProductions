@@ -137,7 +137,7 @@ export const PROJECTS: readonly BrandProject[] = [
     status: 'published',
     kind: 'jogo',
     categories: ['blefe', 'multijogador', 'navegador'],
-    summary: 'Um jogo de blefe em tempo real para navegador: declare, duvide e sobreviva à corte com duas influências e nenhuma certeza.',
+    summary: 'Um jogo de blefe em tempo real para navegador, de 2 a 10 pessoas: declare, duvide e sobreviva à corte com duas influências e nenhuma certeza.',
     url: 'https://veilgame.pages.dev/',
     urlLabel: 'veilgame.pages.dev',
     // the game's own canvas and ivory (its identity, "Corte")

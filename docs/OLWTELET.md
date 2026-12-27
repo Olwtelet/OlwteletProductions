@@ -88,7 +88,8 @@ os da réplica e se encostavam:
   SITE" para o endereço público, as três luzes na mão do visitante, a programação na carta de barras e as telas do site
   (rodada de 23/12/2026, abaixo).
 - `/projetos/veil`: página própria no estilo do jogo, com "JOGAR" para o endereço público, uma rodada de blefe para o
-  visitante, uma partida em quadros e as seis cartas (rodada de 23/12/2026, abaixo).
+  visitante, uma partida em quadros, a dealer nas cinco luzes e a mesa que o visitante monta (rodadas de 23 e 26/12/2026,
+  abaixo).
 - Os 140 projetos antigos, as rotas de vagas, as páginas de políticas antigas e o espelho de mídia (`public/remote`,
   ~1,9 GB) saíram. As URLs antigas respondem 404.
 
@@ -1765,6 +1766,66 @@ uma descrição que combinem com ela.
   o que apontaram. O título e a descrição saíram de 12 propostas.
 - **Verificação**: conferida nos tamanhos do Discord, do WhatsApp, do X e no recorte quadrado, em simulação
   (`docs/evidence/olwtelet/link-compartilhado/antes-depois.webp`). Build local `_OO9qyXHW2J9DOpUrTVeP`.
+
+## Veil atualizado (26/12/2026)
+
+Pedido do proprietário: ele atualizou o Veil, e o site precisa mostrar o jogo como está.
+
+### O que mudou no jogo
+
+A versão publicada em https://veilgame.pages.dev/ passou do commit `6791436` para o `65ebe98`: página principal refeita,
+quatro sigilos e duas facções, uma dealer animada na mesa, trilha na partida e ranqueado com expansões fixas. O jogo também
+deixou de dizer que as cartas não saem do servidor, por decisão do proprietário. A frase saiu daqui também, da página e da
+publicação de lançamento.
+
+### A página `/projetos/veil`
+
+- **Capa**: a cena de abertura da nova página principal, com a frase "A verdade custa uma carta". Vale também para Estúdio,
+  contato e Novidades.
+- **Duvide desta página** (`VeilDoubt`): a primeira rodada é a mesa clássica. Da segunda em diante, cada rodada sorteia quem
+  ocupa as duas vagas, com oito declarações possíveis. A regra da Aposta (quem descobre o blefe leva as moedas) aparece no
+  resultado.
+- **A mesma frase, duas vezes** (`VeilComic`): a mesma história, refeita na mesa nova. No blefe descoberto, a mesa inteira
+  muda de luz.
+- **Ela dá as cartas** (`VeilDealer`, novo): as cinco pinturas da dealer têm o mesmo desenho. A página as sobrepõe e corta em
+  faixas a 12°: uma figura só, em cinco luzes. Escolher uma luz abre a faixa dela no quadro inteiro.
+- **Monte a mesa** (`VeilTable`, no lugar de "Seis sigilos"): os dez sigilos, com as duas vagas que mudam de dono e as
+  facções. O texto diz quando a mesa montada é a clássica e quando é a do ranqueado.
+- **A mesa inteira no celular** e **A corte está aberta**: telas novas, e os modos como estão hoje.
+
+### Outros pontos do site
+
+- **Home**: o card mostra a mão erguida que jura, da página principal do jogo.
+- **Compartilhamento**: `/brand/og-veil-corte.jpg`. O endereço antigo responde 308.
+- **Novidades**: "Veil ganha quatro personagens, dois lados e uma dealer" (26/12/2026). "Veil está no ar" continua com as imagens
+  do lançamento e aponta para a atualização.
+- **Imagens**: `/api/img` responde com cache de um ano, e quem já visitou o site veria as antigas. As novas ficam em
+  `public/projects/veil/2026-12-26/`. A tarefa `veil-launch` refaz só as do lançamento.
+
+### O que ficou de fora
+
+Os cinco fundos de coleção do perfil são imagens de anime de terceiros, e o registro do jogo os proíbe em divulgação. A dealer
+aparece porque é parte da mesa. O direito de uso da personagem é assunto do proprietário, como no jogo.
+
+### Verificação
+
+Build local `ClOkg6mt1IS24jWU_VQlW`. Página inteira em `docs/evidence/olwtelet/veil-atualizado/`.
+
+- **Código**: tipos sem erros, lint com 0 erros e 57 avisos (os mesmos de antes), build sem avisos.
+- **Página** (`veil-page.mjs`, novo): 0 falhas em 18 pontos.
+  - 120 rodadas de "Duvide desta página", por mouse, teclado e toque, coerentes com a regra e com o baralho anunciado.
+  - As 24 mesas de "Monte a mesa" e as cinco luzes, por botão, teclado e clique na imagem.
+  - De 320 a 2560 px, nada passa da janela, e a página não se move quando uma resposta ou escolha troca um texto.
+  - Texto em 150% e 200% sem colisão, e o alto contraste do Windows mostra o que está escolhido.
+- **Imagens** (`image-audit.mjs`): nenhuma quebrada nem resposta de erro nas páginas que mostram o Veil.
+- **Música** (`audio-tracks.mjs`): os 7 casos aprovados. A verificação leva quase dois minutos: se um limite de tempo a
+  interrompe, ela termina com "Page crashed", que não é defeito da página (conferido também na versão anterior).
+- **Site** (`verify-olwtelet.mjs`): 0 falhas em home, Veil, contato e Companhia (1440) e em home, Veil e contato (390).
+  Títulos das abas certos em todas as rotas (`tab-title.mjs`).
+- **Revisão independente**: quatro revisores (fatos do jogo, código, visual e acessibilidade, texto). Os apontamentos
+  confirmados foram corrigidos. Os principais: o bloqueio que faltava em Extorquir e Desordem, a página que se movia no
+  celular ao responder, o alto contraste, o texto ampliado, e "sigilo" usado sem explicação.
+- **Não verificado**: Safari, Firefox, celular de verdade e leitor de tela.
 
 ## Aplicações do logo
 

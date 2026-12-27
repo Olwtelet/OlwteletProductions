@@ -75,6 +75,18 @@
   text-wrap: pretty;
 }
 
+/* one cell for every text a block may show (Steady.tsx) */
+.Steady {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.Steady > * {
+  grid-area: 1 / 1;
+}
+.Unseen {
+  visibility: hidden;
+}
+
 /* ---------------------------------------------------------------- plates (buttons and links) */
 .Plates {
   display: flex;
@@ -129,6 +141,19 @@
 .Plate:active::before {
   box-shadow: 0 0 0 var(--plate-shadow, var(--ivory));
   translate: 6px 6px;
+}
+.Plate[aria-pressed="true"] {
+  color: var(--canvas);
+}
+.Plate[aria-pressed="true"]::before {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+@media (hover: hover) {
+  .Plate[aria-pressed="true"]:hover::before {
+    box-shadow: none;
+    translate: none;
+  }
 }
 .Plate:focus-visible {
   outline: none;
@@ -193,8 +218,15 @@
   mask: var(--sigil) center / contain no-repeat;
   width: 22px;
 }
-.CallNote {
+.CallNote,
+.CallTable {
   max-width: 32em;
+}
+.CallTable {
+  border-top: 2px solid var(--canvas);
+  font-size: 1rem;
+  line-height: 1.35;
+  padding-top: 12px;
 }
 .Hand {
   display: flex;
@@ -248,6 +280,19 @@
   transform: rotate(-32deg);
   width: 140%;
 }
+@media (max-width: 349px) {
+  .Shout {
+    font-size: 1.75rem;
+  }
+  .Call .Plates {
+    column-gap: 12px;
+  }
+  .Call .Plate {
+    font-size: 1.0625rem;
+    font-stretch: 72%;
+    padding-inline: 4px;
+  }
+}
 @media (min-width: 1024px) {
   .Table {
     gap: 72px;
@@ -261,6 +306,22 @@
   .Plate {
     flex: 1 1 auto;
     padding-inline: 20px;
+  }
+  /* the longest action, "Compartilhamento", in one line of the narrowest card, and the two answers side by side */
+  .Shout {
+    font-stretch: 66%;
+    hyphenate-limit-chars: 14 6 5;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .Call .Plates {
+    column-gap: 16px;
+  }
+  .Call .Plate {
+    flex: 1 1 0;
+    font-stretch: 84%;
+    min-width: min-content;
+    padding-inline: 8px;
   }
   .Slot {
     flex-basis: 150px;
@@ -315,29 +376,21 @@
   display: block;
   margin-bottom: 6px;
 }
-/* one panel a row: no slanted cut, so the canvas margin the right-hand panels carry for it (100 of 2280 px) stays out */
-@media (max-width: 799px) {
-  .Panels > li:nth-child(even) .Shot img {
-    margin-left: -4.588%;
-    max-width: none;
-    width: 104.588%;
-  }
-}
 @media (min-width: 800px) {
-  /* two panels a row, their gutter cut at 12°: a panel's cut is 12° over its own height (h = w × 0.671), so each row
+  /* two panels a row, their gutter cut at 12°: a panel's cut is 12° over its own height (h = w × 0.706), so each row
      holds 2 widths less one cut */
   .Panels {
     --gutter: 14px;
-    --slant: 14.27%;
+    --slant: 15.02%;
     display: flex;
     flex-wrap: wrap;
     gap: clamp(40px, 4.4vw, 72px) 0;
   }
   .Panels > li {
-    width: calc((100% - var(--gutter)) / 1.8573);
+    width: calc((100% - var(--gutter)) / 1.8498);
   }
   .Panels > li:nth-child(even) {
-    margin-left: calc((100% - var(--gutter)) / 1.8573 * -0.1427 + var(--gutter));
+    margin-left: calc((100% - var(--gutter)) / 1.8498 * -0.1502 + var(--gutter));
   }
   .Panels > li:nth-child(odd) .Shot {
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
@@ -350,26 +403,120 @@
   }
 }
 
-/* ---------------------------------------------------------------- the six sigils */
+/* ---------------------------------------------------------------- the dealer: one figure, five lights */
+.Stage {
+  /* how far a 12° cut leans from the middle of the stage to its edge: tan(12°) × height / 2, in % of the width */
+  --lean: 10.63%;
+  --gap: 5px;
+  /* where the strips meet, at half the stage's height */
+  --cut-1: 27%;
+  --cut-2: 42%;
+  --cut-3: 57%;
+  --cut-4: 74%;
+  aspect-ratio: 1;
+  background: var(--canvas);
+  border-block: 4px solid var(--ivory);
+  cursor: pointer;
+  margin-inline: -20px;
+  margin-top: clamp(32px, 4vw, 64px);
+  overflow: hidden;
+  position: relative;
+}
+.Light {
+  inset: 0;
+  position: absolute;
+  transition: clip-path 0.5s cubic-bezier(0.3, 0, 0.15, 1);
+}
+.Light > img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 0;
+}
+.Lights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 32px;
+}
+.Lights .Plate {
+  flex: 1 1 auto;
+}
+.LightText {
+  margin-top: 28px;
+  max-width: 38em;
+}
+.LightText .Name {
+  display: block;
+  margin-bottom: 8px;
+}
+@media (min-width: 768px) {
+  .Stage {
+    --lean: 5.98%;
+    --cut-1: 29.5%;
+    --cut-2: 41%;
+    --cut-3: 52%;
+    --cut-4: 67%;
+    aspect-ratio: 16 / 9;
+  }
+  .Light > img {
+    object-position: 50% 6%;
+  }
+}
+@media (min-width: 1024px) {
+  .Stage {
+    margin-inline: -24px;
+  }
+}
+@media (min-width: 1969px) {
+  .Stage {
+    margin-inline: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- the table the visitor sets */
 .CourtHead {
   display: grid;
   gap: 18px;
 }
-.Court {
-  display: grid;
-  gap: 44px 22px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* the layout follows the room the text has: widths in rem, so a larger text size takes fewer columns */
+.BoardBox {
+  container-type: inline-size;
   margin-top: clamp(36px, 4.4vw, 72px);
+}
+.Board {
+  display: grid;
+  gap: 40px 18px;
+  grid-template-areas:
+    "regente regente regente diplomata diplomata diplomata"
+    "vaga-regente vaga-regente vaga-regente vaga-diplomata vaga-diplomata vaga-diplomata"
+    "fixo-0 fixo-0 fixo-1 fixo-1 fixo-2 fixo-2"
+    "lados lados lados lados lados lados";
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.Seat {
+  min-width: 0;
 }
 .Card {
   aspect-ratio: 3 / 4;
-  background: var(--surface);
+  background: var(--canvas) url(/projects/veil/cartas/verso.svg) center / cover;
   box-shadow:
     0 0 0 3px var(--ivory),
     0 0 0 6px var(--canvas);
   margin: 3px;
+  overflow: hidden;
 }
-.Court .Name {
+.Dealt {
+  animation: deal 0.32s cubic-bezier(0.3, 0, 0.15, 1);
+}
+@keyframes deal {
+  from {
+    clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+}
+.Seat .Name {
   margin-top: 20px;
 }
 .Powers {
@@ -386,14 +533,286 @@
 .Powers dd {
   text-wrap: balance;
 }
-@media (min-width: 720px) {
-  .Court {
+.Chooser {
+  align-content: start;
+  border: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.Chooser legend {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  padding: 0;
+}
+.Option {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  isolation: isolate;
+  min-height: 52px;
+  padding: 5px 12px 5px 14px;
+  position: relative;
+}
+.Option::before,
+.Switch::before {
+  border: 2px solid color-mix(in srgb, var(--ivory) 45%, transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+  transform: skewX(-12deg);
+  z-index: -1;
+}
+.Option input,
+.Switch input {
+  cursor: pointer;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+/* the two cuts of the face, straight from the card */
+.Eyes {
+  background-position: 50% 37%;
+  background-size: 84px auto;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  flex: none;
+  height: 38px;
+  width: 58px;
+}
+.OptionName {
+  font-family: Veil Anybody, Impact, sans-serif;
+  font-size: 1.125rem;
+  font-stretch: 84%;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.Option:has(input:checked) {
+  color: var(--canvas);
+}
+.Option:has(input:checked)::before {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+.Option:has(input:focus-visible)::before,
+.Switch:has(input:focus-visible)::before {
+  outline: 3px solid var(--spark);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .Option:hover::before,
+  .Switch:hover::before {
+    border-color: var(--ivory);
+  }
+}
+.Sides {
+  align-content: start;
+  display: grid;
+  gap: 20px;
+}
+.Switch {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 16px;
+  isolation: isolate;
+  justify-self: start;
+  min-height: 58px;
+  padding: 8px 26px 8px 20px;
+  position: relative;
+}
+/* a slot and a playing piece, both cut at 12° */
+.SwitchTrack {
+  background: color-mix(in srgb, var(--ivory) 22%, transparent);
+  flex: none;
+  height: 26px;
+  position: relative;
+  transform: skewX(-12deg);
+  width: 54px;
+}
+.SwitchTrack::after {
+  background: var(--ivory);
+  content: "";
+  inset: 4px auto 4px 4px;
+  position: absolute;
+  transition: translate 0.16s ease-out;
+  width: 20px;
+}
+.Switch input:checked + .SwitchTrack {
+  background: var(--crimson);
+}
+.Switch input:checked + .SwitchTrack::after {
+  translate: 26px 0;
+}
+/* six people around the table: with sides, one yes and one no; without them, six empty places */
+.People {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.People > li {
+  align-items: center;
+  border: 2px dashed color-mix(in srgb, var(--ivory) 32%, transparent);
+  color: transparent;
+  display: flex;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 46px;
+}
+.People .Sigil {
+  height: 20px;
+  width: 20px;
+}
+.People[data-sides] > li {
+  border: 2px solid var(--ivory);
+  color: var(--ivory);
+}
+.People[data-sides] > li:nth-child(odd) {
+  background: var(--ivory);
+  color: var(--canvas);
+}
+.Sides > div {
+  max-width: 40em;
+}
+.ThisTable {
+  border-top: 4px solid var(--ivory);
+  padding-top: 16px;
+}
+/* phones: the faces and names of the seats give way, and three cards a row need the width for their texts */
+@container (max-width: 35rem) {
+  .Board {
+    column-gap: 14px;
+  }
+  .Seat__Fixed .Name {
+    font-size: 1.125rem;
+  }
+  .Chooser legend {
+    font-size: 0.9375rem;
+  }
+  .Option {
+    gap: 8px;
+    padding-inline: 10px 6px;
+  }
+  .Eyes {
+    background-size: 62px auto;
+    height: 30px;
+    width: 42px;
+  }
+  .OptionName {
+    font-size: 1.0625rem;
+    font-stretch: 72%;
+  }
+}
+@container (max-width: 19.5rem) {
+  .Eyes {
+    display: none;
+  }
+  .People {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* a phone with large text: one card a row */
+@container (max-width: 16.5rem) {
+  .Board {
+    grid-template-areas:
+      "regente"
+      "vaga-regente"
+      "diplomata"
+      "vaga-diplomata"
+      "fixo-0"
+      "fixo-1"
+      "fixo-2"
+      "lados";
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .Card {
+    max-width: 240px;
+  }
+}
+@container (min-width: 44rem) {
+  .People {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@container (min-width: 60rem) {
+  .Board {
+    column-gap: clamp(20px, 2vw, 36px);
+    grid-template-areas:
+      "regente fixo-0 fixo-1 fixo-2 diplomata"
+      "vaga-regente lados lados lados vaga-diplomata";
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .Sides {
+    padding-inline: clamp(0px, 2vw, 40px);
+  }
+  .People {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (min-width: 1280px) {
-  .Court {
+/* five narrow columns */
+@container (min-width: 60rem) and (max-width: 71rem) {
+  .Option {
+    gap: 8px;
+    padding-inline: 12px 6px;
+  }
+  .Eyes {
+    background-size: 62px auto;
+    width: 42px;
+  }
+  .OptionName {
+    font-size: 1.0625rem;
+    font-stretch: 72%;
+  }
+}
+@container (min-width: 76rem) {
+  .People {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+/* Windows' high contrast paints every background the same: the choices are told with its own highlight */
+@media (forced-colors: active) {
+  .Option:has(input:checked),
+  .Plate[aria-pressed="true"] {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  .Option:has(input:checked)::before,
+  .Plate[aria-pressed="true"]::before {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .SwitchTrack {
+    border: 1px solid ButtonText;
+  }
+  .SwitchTrack::after,
+  .Switch input:checked + .SwitchTrack {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  .Switch input:checked + .SwitchTrack {
+    background: Highlight;
+  }
+  .Sigil {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .People:not([data-sides]) > li {
+    font-size: 0;
+  }
+  .People:not([data-sides]) .Sigil {
+    visibility: hidden;
   }
 }
 
@@ -496,7 +915,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .Flip,
-  .Plate::before {
+  .Light,
+  .Plate::before,
+  .SwitchTrack::after {
     transition: none;
+  }
+  .Dealt {
+    animation: none;
   }
 }

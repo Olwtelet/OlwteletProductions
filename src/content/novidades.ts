@@ -61,10 +61,75 @@ export interface NewsPost {
 }
 
 const FILMES = '/projects/filmes-hd-online-gratis';
+/** the launch post keeps the pictures of its own date; an update brings its own folder */
 const VEIL = '/projects/veil';
+const VEIL_UPDATE = `${VEIL}/2026-12-26`;
 
 /** Newest first: the first post is the lead of the index. */
 export const NEWS_POSTS: readonly NewsPost[] = [
+  {
+    slug: 'veil-novos-personagens',
+    title: 'Veil ganha quatro personagens, dois lados e uma dealer',
+    project: 'veil',
+    kind: 'atualizacao',
+    date: '2026-12-26',
+    standfirst: 'Três dias depois do lançamento, o jogo de blefe da Olwtelet Productions cresceu. Quem abre a mesa escolhe os personagens que entram, as pessoas podem ter um lado, e há alguém dando as cartas.',
+    cover: {
+      src: `${VEIL_UPDATE}/capa.jpg`,
+      width: 2400,
+      height: 1350,
+      alt: 'A corte do Veil debruçada sobre quem chega, com uma carta de costas caindo na mesa e a frase "A verdade custa uma carta"',
+      caption: 'O desenho da nova página principal do jogo.',
+    },
+    body: [
+      { type: 'heading', text: 'Dez sigilos, cinco por mesa' },
+      {
+        type: 'paragraph',
+        text: 'No Veil, os personagens se chamam sigilos, e cada pessoa declara os que tem ou finge ter. Mecenas, Alquimista, Arlequim e Tribuno se juntam aos seis de antes, e toda mesa continua com cinco. Lâmina, Corsário e Guardiã estão sempre nela. No lugar do Regente pode entrar o Mecenas ou o Alquimista. No do Diplomata, o Inquisidor, o Arlequim ou o Tribuno. Quem abre a mesa escolhe.',
+      },
+      {
+        type: 'paragraph',
+        text: 'O Mecenas recebe 3 moedas e entrega 1. O Alquimista recebe tantas moedas quantas já tem, até 5, mas quem descobre o blefe leva todas as dele. O Arlequim mexe na mão de alguém. O Tribuno cobra de cada pessoa uma moeda ou uma carta.',
+      },
+      { type: 'heading', text: 'Vigília e Conjura' },
+      {
+        type: 'paragraph',
+        text: 'Com as facções ligadas, a mesa tem dois lados, a Vigília e a Conjura. Quem começa escolhe o seu, e os lados se alternam em volta da mesa. Enquanto houver dois, aliado não ataca aliado, mas pode contestar. Pagando, dá para mudar de lado ou mudar o lado de alguém. A vitória continua sendo de uma pessoa só.',
+      },
+      {
+        type: 'figure',
+        wide: true,
+        image: { src: `${VEIL_UPDATE}/d-mesa-com-faccoes.jpg`, width: 2400, height: 1500, alt: 'Mesa do Veil com facções: Teo declara Cooperação e alega Mecenas, e Iris decide entre Contestar e Permitir', caption: 'Uma mesa com facções, da cadeira de Iris, depois que alguém pagou para mudar o lado dela: três pessoas na Conjura e uma na Vigília.' },
+      },
+      {
+        type: 'paragraph',
+        text: 'Tudo isso é opcional na mesa privada, e o convite já mostra o que está valendo antes de a pessoa sentar. O ranqueado passou a usar sempre a mesma mesa: facções, Regente e Inquisidor.',
+      },
+      { type: 'heading', text: 'Quem dá as cartas' },
+      {
+        type: 'paragraph',
+        text: 'Makicoser é a dealer da partida. Ela embaralha, dá as cartas, recolhe as perdidas e reage às jogadas com gestos. Em um Assassinato, em um blefe descoberto, quando alguém sai e no golpe final, ela e a mesa inteira mudam de luz.',
+      },
+      {
+        type: 'figure',
+        image: { src: `${VEIL_UPDATE}/luz-mascara.jpg`, width: 1600, height: 1200, alt: 'Makicoser em prata e violeta, com meia máscara de porcelana rachada no rosto e o céu partido como espelho', caption: 'A Máscara: um blefe acabou de ser descoberto.' },
+      },
+      {
+        type: 'pair',
+        images: [
+          { src: `${VEIL_UPDATE}/m-convite.jpg`, width: 780, height: 1688, alt: 'Veil no celular: convite para uma mesa com Mecenas no lugar do Regente, Arlequim no lugar do Diplomata e facções' },
+          { src: `${VEIL_UPDATE}/m-blefe-descoberto.jpg`, width: 780, height: 1688, alt: 'Veil no celular: "Iris perde uma influência. Blefe descoberto", com a dealer em luz violeta' },
+        ],
+        caption: 'No celular: o convite, com as expansões da mesa, e um blefe descoberto.',
+      },
+      { type: 'paragraph', text: 'A página principal do jogo também foi refeita, e a partida tem trilha própria: uma valsa para piano e cordas, que fica mais tensa quando alguém está perto de cair.' },
+      { type: 'note', text: 'A capa e a dealer são desenhos do próprio jogo. As telas são da versão publicada em 26 de dezembro de 2026, em partidas de demonstração com jogadores fictícios.' },
+    ],
+    links: [
+      { text: 'Jogar em veilgame.pages.dev', href: 'https://veilgame.pages.dev/', external: true },
+      { text: 'Ver o projeto', href: '/projetos/veil' },
+    ],
+  },
   {
     slug: 'veil-no-ar',
     title: 'Veil está no ar',
@@ -102,11 +167,7 @@ export const NEWS_POSTS: readonly NewsPost[] = [
         type: 'figure',
         image: { src: `${VEIL}/d-mesa-privada.jpg`, width: 2400, height: 1500, alt: 'Mesa privada do Veil com o código da mesa e quatro pessoas sentadas', caption: 'A mesa privada, antes de a partida começar.' },
       },
-      { type: 'heading', text: 'A carta não sai do servidor' },
-      {
-        type: 'paragraph',
-        text: 'Em um jogo de blefe, o segredo é a regra. A identidade das influências fica no servidor até o momento em que a partida manda revelar, e nenhuma outra tela a recebe antes disso.',
-      },
+      { type: 'heading', text: 'No computador e no celular' },
       {
         type: 'pair',
         images: [
@@ -116,10 +177,11 @@ export const NEWS_POSTS: readonly NewsPost[] = [
         caption: 'No celular: a hora de contestar e a influência perdida por quem blefou.',
       },
       { type: 'paragraph', text: 'O Veil roda no navegador do computador e do celular. Para jogar é preciso entrar com uma conta Google. Nada é cobrado.' },
-      { type: 'note', text: 'A capa usa os desenhos do próprio jogo. As telas são capturas da versão publicada em dezembro de 2026, em partidas de demonstração com jogadores fictícios.' },
+      { type: 'note', text: 'A capa usa os desenhos do próprio jogo. As telas são da versão publicada em 23 de dezembro de 2026, em partidas de demonstração com jogadores fictícios.' },
     ],
     links: [
       { text: 'Jogar em veilgame.pages.dev', href: 'https://veilgame.pages.dev/', external: true },
+      { text: 'Ler sobre a atualização de 26 de dezembro', href: '/novidades/veil-novos-personagens' },
       { text: 'Ver o projeto', href: '/projetos/veil' },
     ],
   },

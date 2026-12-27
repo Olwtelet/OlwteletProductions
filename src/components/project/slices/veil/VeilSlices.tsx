@@ -1,6 +1,5 @@
 // Veil's still blocks of the case study (texts and pictures come from scripts/brand/build-content.mjs, veilData):
 //   VeilComic  the same declaration made twice in one match, as a printed page of four panels
-//   VeilCourt  the six sigils, with what each declares and blocks
 //   VeilChair  the same moments on another player's phone, and the kinds of table
 //   VeilEnd    the last screen of a match in two chairs, and the links to play
 import type { PrismicData } from '@/lib/types';
@@ -31,49 +30,6 @@ export function VeilComic({ slice }: { slice: PrismicData }) {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-export function VeilCourt({ slice }: { slice: PrismicData }) {
-  const { title, description, sigils } = slice.primary as { title: string; description: string; sigils: Array<{ id: string; name: string; declares: string | null; blocks: string | null; note: string | null }> };
-  return (
-    <section className={s.Veil} data-slice-type={slice.slice_type}>
-      <div className={s.CourtHead}>
-        <h2 className={s.Title}>{title}</h2>
-        <p className={s.Lede}>{description}</p>
-      </div>
-      <ul className={s.Court}>
-        {sigils.map(({ id, name, declares, blocks, note }) => (
-          <li key={id}>
-            <div className={s.Card}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/projects/veil/cartas/${id}.svg`} width={240} height={320} alt="" loading="lazy" decoding="async" />
-            </div>
-            <h3 className={s.Name}>{name}</h3>
-            <dl className={s.Powers}>
-              {declares && (
-                <div>
-                  <dt>Declara</dt>
-                  <dd>{declares}</dd>
-                </div>
-              )}
-              {blocks && (
-                <div>
-                  <dt>Bloqueia</dt>
-                  <dd>{blocks}</dd>
-                </div>
-              )}
-              {note && (
-                <div>
-                  <dt>Variante</dt>
-                  <dd>{note}</dd>
-                </div>
-              )}
-            </dl>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

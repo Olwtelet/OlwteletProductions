@@ -77,6 +77,7 @@ const PAGES = [
   ['novidades', '/novidades'],
   ['post-filmes', '/novidades/filmes-hd-online-gratis-no-ar'],
   ['post-veil', '/novidades/veil-no-ar'],
+  ['post-veil-personagens', '/novidades/veil-novos-personagens'],
 ];
 for (const [view, w, h, mobile] of [
   ['desktop', 1440, 900, false],

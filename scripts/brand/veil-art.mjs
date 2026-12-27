@@ -1,14 +1,33 @@
 // Veil: the site's own compositions with the game's vectors (assets-src/projects/veil/vetores, copied from the game's
-// repository, never edited here). Used by build-brand-assets.mjs (tasks `veil` and `atlas`).
-//   hero   2400×1350  the court in a fan, one card face down in the middle (project page, Novidades, contact, Estúdio)
-//   og     1200×630   sharing image: signature, phrase of the published home page and three cards
-//   tile   1200×1200  work-grid thumbnail
+// repository, never edited here). Used by build-brand-assets.mjs (tasks `veil`, `veil-launch` and `atlas`).
+//   cover  2400×1350  the opening of the game's home page: the court leaning over whoever arrives, and its headline
+//                     (project page, Novidades, contact, Estúdio)
+//   og     1200×630   sharing image: the same scene and headline, with the signature
+//   tile   1200×1200  work-grid thumbnail: the raised hand that swears, a crown from afar, with a card behind it
+//   launch 2400×1350  the cover of the launch (2026-12-23): the first six cards in a fan. Only the launch post shows it
 // Rules of the game's identity ("Corte") kept here: flat inks, hard shadows with no blur, a halftone, 12° cuts, no
 // gradients, the signature never distorted, crimson and gold only as fills.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const INK = { canvas: '#0F1015', surface: '#1B1C25', ivory: '#F5EFE0', crimson: '#E52227', gold: '#F0AC2C' };
+
+/** The scenes of the game's home page (vetores/pagina-principal): each file and the box it takes in its scene, in the
+ *  scene's own units (x, y, width, height), as the game's own tables give them; back to front. */
+const COURT = [
+  ['abertura-luz', -1500, 0, 3000, 500],
+  ['vazio', -10, 0, 640, 380],
+  ['capuz-manto', -640, -60, 660, 330],
+  ['diplomata', 230, -10, 1270, 580],
+  ['corsario', -1500, -10, 1270, 580],
+  ['quem-fala', -1500, 360, 3000, 340],
+  ['capuz-frente', -450, -10, 540, 410],
+];
+const HAND = [
+  ['veludo', -40, -240, 1000, 1200],
+  ['carta-atras-da-mao', -40, -10, 1040, 970],
+  ['mao-erguida', -40, -10, 1040, 970],
+];
 
 export function veilArt(ROOT) {
   const dir = path.join(ROOT, 'assets-src/projects/veil/vetores');
@@ -28,6 +47,13 @@ export function veilArt(ROOT) {
   const halftone = (h, size, c) =>
     `<div style="position:absolute;left:0;right:0;bottom:0;height:${h}px;background:${c};-webkit-mask:url(${svg('veil-halftone')}) repeat-x left bottom/${size}px ${h}px"></div>`;
   const shards = (name, x, y, w, r = 0) => `<img src="${svg(name)}" style="position:absolute;left:${x - w / 2}px;top:${y - w / 2}px;width:${w}px;height:${w}px;transform:rotate(${r}deg)">`;
+
+  /** a scene of the home page, `u` pixels a unit, with its zero at (x, y) */
+  const scene = (layers, u, x, y) =>
+    layers.map(([name, lx, ly, lw, lh]) => `<img src="${svg(`pagina-principal/${name}`)}" style="position:absolute;left:${x + lx * u}px;top:${y + ly * u}px;width:${lw * u}px;height:${lh * u}px">`).join('');
+  /** the headline of the game's home page, the middle words hollow as there; renderVeil() opens its width axis to `width` */
+  const headline = (x, y, size, width) =>
+    `<h1 data-width="${width}" style="left:${x}px;top:${y}px;font-size:${size}px;white-space:nowrap;text-transform:uppercase;letter-spacing:0.004em">A verdade <span style="color:transparent;letter-spacing:0.012em;-webkit-text-stroke:${Math.max(2, size * 0.022).toFixed(1)}px ${INK.ivory};paint-order:stroke">custa uma</span> carta.</h1>`;
 
   const page = (w, h, body) => `<!doctype html><meta charset="utf-8"><style>
     @font-face{font-family:Anybody;src:url(${uri(path.join(fonts, 'anybody-latin-black-italic-variable.woff2'), 'font/woff2')}) format('woff2');font-weight:900;font-stretch:50% 150%;font-style:italic}
@@ -59,7 +85,8 @@ export function veilArt(ROOT) {
       .join('');
 
   return {
-    hero: {
+    cover: { w: 2400, h: 1350, html: page(2400, 1350, scene(COURT, 2.02, 1212, -14) + headline(76, 1076, 214, 2240)) },
+    launch: {
       w: 2400,
       h: 1350,
       html: page(
@@ -77,23 +104,10 @@ export function veilArt(ROOT) {
       html: page(
         1200,
         630,
-        rays(880, 330) +
-          halftone(210, 210, INK.crimson) +
-          shards('veil-shards', 880, 300, 720, 8) +
-          fan(['carta-lamina', 'veil-card-back', 'carta-regente'], { cx: 890, cy: 330, radius: 800, step: 12.5, w: 226, back: 1.12 }) +
-          `<img src="${svg('veil-lockup-horizontal-dark')}" style="position:absolute;left:56px;top:60px;width:300px">` +
-          `<h1 style="left:58px;top:270px;width:470px;font-size:72px;font-stretch:76%">Toda verdade aqui é uma escolha.</h1>`,
+        scene(COURT, 0.98, 604, -16) + `<img src="${svg('veil-lockup-horizontal-dark')}" style="position:absolute;left:52px;top:458px;width:134px">` + headline(50, 512, 105, 1096),
       ),
     },
-    tile: {
-      w: 1200,
-      h: 1200,
-      html: page(
-        1200,
-        1200,
-        rays(600, 600) + shards('veil-shards', 600, 560, 1180, 8) + card('veil-card-back', { x: 480, y: 620, w: 440, r: -13, z: 2 }) + card('carta-regente', { x: 690, y: 600, w: 470, r: 7, shadow: INK.crimson, z: 3 }),
-      ),
-    },
+    tile: { w: 1200, h: 1200, html: page(1200, 1200, scene(HAND, 1.42, -168, -6)) },
   };
 }
 
@@ -105,6 +119,17 @@ export async function renderVeil(browser, { w, h, html }) {
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all([...document.images].map((i) => i.decode()));
+      for (const h of document.querySelectorAll('h1[data-width]')) {
+        await document.fonts.load(`italic 900 ${getComputedStyle(h).fontSize} Anybody`);
+        let [low, high] = [50, 150];
+        for (let i = 0; i < 12; i++) {
+          const mid = (low + high) / 2;
+          h.style.fontStretch = `${mid}%`;
+          if (h.getBoundingClientRect().width > Number(h.dataset.width)) high = mid;
+          else low = mid;
+        }
+        h.style.fontStretch = `${low}%`;
+      }
     });
     return await page.screenshot({ type: 'png' });
   } finally {

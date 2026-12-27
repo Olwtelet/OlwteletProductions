@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-labelledby="t d">
+  <title id="t">Veil — carta Tribuno</title>
+  <desc id="d">Desenho vetorial autoral do Veil, sem asset externo. Figura original em planos chapados, com os dois cortes da logo no lugar dos olhos. O canto traz o emblema e, quando a ação tem quantidade, o número dela. Usa só as tintas de color.arte.</desc>
+  <path fill="#F5EFE0" d="M0 0H240V320H0Z"/>
+  <g fill="none" stroke="#0F1015" stroke-linecap="round" stroke-dasharray="0 10">
+  <path d="M 4 2H240" stroke-width="8.8"/>
+  <path d="M 9 10.6H240" stroke-width="8.2"/>
+  <path d="M 4 19.2H240" stroke-width="7.7"/>
+  <path d="M 9 27.8H240" stroke-width="7.1"/>
+  <path d="M 4 36.4H240" stroke-width="6.6"/>
+  <path d="M 9 45H240" stroke-width="6"/>
+  <path d="M 4 53.6H240" stroke-width="5.5"/>
+  <path d="M 9 62.2H240" stroke-width="4.9"/>
+  <path d="M 4 70.8H240" stroke-width="4.3"/>
+  <path d="M 9 79.4H240" stroke-width="3.8"/>
+  <path d="M 4 88H240" stroke-width="3.2"/>
+  <path d="M 9 96.6H240" stroke-width="2.7"/>
+  <path d="M 4 105.2H240" stroke-width="2.1"/>
+  <path d="M 9 113.8H240" stroke-width="1.6"/>
+  <path d="M 4 122.4H240" stroke-width="1"/>
+  </g>
+  <path fill="#8E1016" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M -10 112 70 128 48 152 74 182 -10 196Z"/>
+  <path fill="#F0AC2C" d="M -10 136 58 146 48 152 56 162 -10 170Z"/>
+  <path fill="#E52227" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 150 170 250 120 250 330 -10 330 -10 230Z"/>
+  <g transform="translate(22 -2) rotate(16 196 60) scale(.92)">
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 180 20 212 20 224 34 230 78 244 94 244 104 148 104 148 94 162 78 168 34Z"/>
+  <path fill="#A9690B" d="M 196 20 212 20 224 34 230 78 244 94 244 104 196 104Z"/>
+  <path fill="#0F1015" d="M 184 108 208 108 202 122 190 122Z"/>
+  <path fill="#0F1015" d="M 213.2 45.6 198.4 73.2 174.8 82 185.2 65.2Z"/>
+  </g>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 150 262 192 214 190 168 206 158 232 170 240 226 214 276 190 306Z"/>
+  <path fill="#F5EFE0" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 198 172 186 152 190 128 206 120 228 126 236 150 226 174Z"/>
+  <path fill="none" stroke="#0F1015" stroke-width="4" stroke-linejoin="miter" d="M197 130 201 148M211 126 214 146M224 130 226 148"/>
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="4" stroke-linejoin="miter" d="M 186 176 236 180 234 192 188 188Z"/>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M -6 326 2 262 58 226 168 226 214 262 226 326Z"/>
+  <path fill="#F5EFE0" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 30 240 70 222 176 326 104 326Z"/>
+  <path fill="#CFC6B0" d="M 56 228 70 222 176 326 146 326Z"/>
+  <path fill="#F5EFE0" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 72 112 156 112 162 160 140 204 114 220 88 204 66 160Z"/>
+  <path fill="#CFC6B0" d="M 114 112 156 112 162 160 140 204 114 220Z"/>
+  <path fill="#0F1015" d="M 66 128 162 128 160 150 140 164 118 146 94 166 70 154Z"/>
+  <path fill="#E52227" d="M 114.7 129.1 99.4 154.3 75.1 162.8 85.5 147.1Z"/>
+  <path fill="#F0AC2C" d="M 160.7 126.2 145.5 154.5 121.3 163.5 132 146.3Z"/>
+  <path fill="#0F1015" d="M 98 186 132 182 128 204 104 204Z"/>
+  <path fill="#E52227" d="M 106 197 126 196 122 204 108 204Z"/>
+  <path fill="#E52227" stroke="#0F1015" stroke-width="5" stroke-linejoin="miter" d="M 60 118 66 82 60 66 40 84 28 62 52 34 98 24 142 44 164 86 164 118Z"/>
+  <path fill="#8E1016" d="M 114 31 142 44 164 86 164 118 114 118Z"/>
+  <path fill="#8E1016" d="M 60 66 40 84 28 62 56 48Z"/>
+  <path fill="#0F1015" d="M 56 106 168 106 170 124 54 124Z"/>
+  <path fill="#F0AC2C" d="M 90.5 117.7 86.7 121.5 81.3 121.5 77.5 117.7 77.5 112.3 81.3 108.5 86.7 108.5 90.5 112.3Z"/>
+  <g transform="translate(34 270) rotate(-10) scale(1)">
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="4" stroke-linejoin="miter" d="M -14 70 -16 18 -24 4 -16 -2 -10 6 -12 -22 -4 -22 -2 -2 0 -28 8 -28 8 -2 12 -22 19 -20 16 16 14 70Z"/>
+  </g>
+  <path fill="#0F1015" d="M 44.5 242.9 36.9 250.5 26.1 250.5 18.5 242.9 18.5 232.1 26.1 224.5 36.9 224.5 44.5 232.1Z"/>
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="4" stroke-linejoin="miter" d="M 41 239.4 33.4 247 22.6 247 15 239.4 15 228.6 22.6 221 33.4 221 41 228.6Z"/>
+  <path fill="#0F1015" d="M 34.9 228.2 29.6 237.5 20.9 239.7 25.1 234Z"/>
+  <g transform="translate(96 286) rotate(4) scale(1)">
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="4" stroke-linejoin="miter" d="M -14 70 -16 18 -24 4 -16 -2 -10 6 -12 -22 -4 -22 -2 -2 0 -28 8 -28 8 -2 12 -22 19 -20 16 16 14 70Z"/>
+  </g>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="4.5" stroke-linejoin="miter" d="M 85.9 226.1 115.6 230.3 110.1 269.9 80.4 265.7Z"/>
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="3" stroke-linejoin="miter" d="M 88.5 229.5 112.2 232.8 107.5 266.5 83.8 263.2Z"/>
+  <path fill="#E52227" d="M 101.7 243.4 95.5 251 87 252.7 91.2 248Z"/>
+  <path fill="#F0AC2C" d="M 110.6 242.7 103.6 252.2 94.4 254.3 99.1 248.6Z"/>
+  <path fill="#F5EFE0" d="M 91.5 238.2 96 236 100 233.7 103.2 237 106.9 240.4 104.9 242.1 93 240.4Z"/>
+  <path fill="#F5EFE0" d="M 89.1 255.6 92.8 259 96 262.3 100 260 104.5 257.8 103 255.6 91.1 253.9Z"/>
+  <g transform="translate(160 282) rotate(-4) scale(1)">
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="4" stroke-linejoin="miter" d="M -14 70 -16 18 -24 4 -16 -2 -10 6 -12 -22 -4 -22 -2 -2 0 -28 8 -28 8 -2 12 -22 19 -20 16 16 14 70Z"/>
+  </g>
+  <path fill="#0F1015" d="M 176.5 252.9 168.9 260.5 158.1 260.5 150.5 252.9 150.5 242.1 158.1 234.5 168.9 234.5 176.5 242.1Z"/>
+  <path fill="#F0AC2C" stroke="#0F1015" stroke-width="4" stroke-linejoin="miter" d="M 173 249.4 165.4 257 154.6 257 147 249.4 147 238.6 154.6 231 165.4 231 173 238.6Z"/>
+  <path fill="#0F1015" d="M 166.9 238.2 161.6 247.5 152.8 249.7 157.1 244Z"/>
+  <g transform="translate(214 276) rotate(10) scale(1)">
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="4" stroke-linejoin="miter" d="M -14 70 -16 18 -24 4 -16 -2 -10 6 -12 -22 -4 -22 -2 -2 0 -28 8 -28 8 -2 12 -22 19 -20 16 16 14 70Z"/>
+  </g>
+  <path fill="#0F1015" stroke="#0F1015" stroke-width="4.5" stroke-linejoin="miter" d="M 212.3 215 241.4 222.2 231.7 261 202.6 253.8Z"/>
+  <path fill="#0F1015" stroke="#F5EFE0" stroke-width="3" stroke-linejoin="miter" d="M 214.5 218.6 237.8 224.4 229.5 257.4 206.2 251.6Z"/>
+  <path fill="#E52227" d="M 226.1 233.8 219.2 240.7 210.6 241.5 215.2 237.2Z"/>
+  <path fill="#F0AC2C" d="M 235 234.1 227.1 242.8 217.8 243.8 223.1 238.7Z"/>
+  <path fill="#F5EFE0" d="M 216.6 227.6 221.3 225.9 225.5 224 228.3 227.6 231.7 231.3 229.5 232.9 217.8 230Z"/>
+  <path fill="#F5EFE0" d="M 212.3 244.7 215.7 248.4 218.5 252 222.7 250.1 227.4 248.4 226.2 246 214.5 243.1Z"/>
+  <g color="#F0AC2C">
+  <path fill="#0F1015" d="M 0 0H70L52 92 0 104Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="3" d="M 66 0 49 90 0 101"/>
+  <g fill="currentColor" transform="translate(12 13) scale(.82)">
+  <path fill-rule="evenodd" d="M20 2H28V7L35 11 38 29 44 36V39H4V36L10 29 13 11 20 7ZM29 14 23 26 16 30 20 21ZM18 42H30L27 47H21Z"/>
+  </g>
+  <g fill="none" stroke="#F5EFE0" stroke-width="5.5" stroke-linejoin="miter">
+  <path transform="translate(21 58)" d="M3 5 9 2 6 20"/>
+  </g>
+  </g>
+</svg>

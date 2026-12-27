@@ -1,6 +1,6 @@
 // Olwtelet Productions: generates every brand asset of the site from the owner's sources.
 //   node scripts/brand/build-brand-assets.mjs [task …]      tasks: logo icons og notfound footer intro particles
-//                                                           sequence team atlas cases veil (default: all)
+//                                                           sequence team atlas cases veil veil-launch (default: all)
 // Sources (never edited by this script):
 //   assets-src/brand/olwtelet-logo-source.png        the owner's attachment (1024², white mark on black)
 //   assets-src/brand/og-monument.png                 the mark as a building, for the sharing image (og-art.mjs, Blender)
@@ -8,7 +8,8 @@
 //   src/content/brand.ts                             names, projects, categories, statuses
 //   assets-src/projects/filmes-hd-online-gratis/*    captures of the live site (2026-11-16 and 2026-12-23, see that folder's
 //                                                    README); the opening is drawn by its own scene (filmes-art.mjs)
-//   assets-src/projects/veil/*                       the game's vectors and captures (2026-12-23, see that folder's README)
+//   assets-src/projects/veil/*                       the game's vectors, paintings and captures (2026-12-23 and 2026-12-26,
+//                                                    see that folder's README)
 // Raster logo files come from the attachment itself (luminance → alpha, optical crop). Vector files, renders and
 // small icons come from the vector faces. Renders use Chrome (Playwright) with the site's own font files for text.
 import fs from 'node:fs';
@@ -582,41 +583,60 @@ async function taskCases() {
   note(P('public/brand/og-filmes-hd-online-gratis.jpg'));
 }
 
-// Veil: compositions with the game's own vectors (veil-art.mjs), the cards of the page as single files (art + frame) and
-// the captures of the published version (assets-src/projects/veil/README.md)
+// Veil: compositions with the game's own vectors (veil-art.mjs), the cards of the page as single files (art + frame), the
+// dealer's five lights and the captures of the published version (assets-src/projects/veil/README.md).
+// /api/img answers with a one-year immutable cache, so a new version of the pictures never reuses an address: each round has
+// a folder with its date (VEIL_ROUND, also in build-content.mjs). The files at the root belong to the launch post
+// (task `veil-launch`), which keeps the pictures of its own date.
 const VEIL_SRC = P('assets-src/projects/veil');
-export const VEIL_CARDS = ['regente', 'lamina', 'corsario', 'diplomata', 'guardia', 'inquisidor'];
+const VEIL_OUT = P('public/projects/veil');
+const VEIL_ROUND = '2026-12-26';
+export const VEIL_CARDS = ['regente', 'mecenas', 'alquimista', 'lamina', 'corsario', 'guardia', 'diplomata', 'inquisidor', 'arlequim', 'tribuno'];
+// flat reds next to ink: full chroma, or the edges bleed
+const inkJpeg = (quality) => ({ quality, mozjpeg: true, chromaSubsampling: '4:4:4' });
 async function taskVeil() {
-  const out = P('public/projects/veil');
-  fs.rmSync(out, { recursive: true, force: true });
+  const src = path.join(VEIL_SRC, VEIL_ROUND);
+  const out = path.join(VEIL_OUT, VEIL_ROUND);
+  for (const dir of [out, path.join(VEIL_OUT, 'cartas'), path.join(VEIL_OUT, 'sigilos'), path.join(VEIL_OUT, 'faccoes')]) fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   await renderer();
-  // flat reds next to ink: full chroma, or the edges bleed
-  const jpeg = (quality) => ({ quality, mozjpeg: true, chromaSubsampling: '4:4:4' });
   const art = veilArt(ROOT);
-  await sharp(await renderVeil(browser, art.hero)).jpeg(jpeg(86)).toFile(path.join(out, 'veil-capa.jpg'));
-  await sharp(await renderVeil(browser, art.og)).jpeg(jpeg(86)).toFile(P('public/brand/og-veil.jpg'));
+  await sharp(await renderVeil(browser, art.cover)).jpeg(inkJpeg(86)).toFile(path.join(out, 'capa.jpg'));
+  await sharp(await renderVeil(browser, art.og)).jpeg(inkJpeg(86)).toFile(P('public/brand/og-veil-corte.jpg'));
 
   const vector = (name) => fs.readFileSync(path.join(VEIL_SRC, 'vetores', `${name}.svg`), 'utf8');
   const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<(title|desc)[\s\S]*?<\/\1>\s*/g, '');
   const frame = inner(vector('veil-card-frame'));
   const single = (name, framed) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">${inner(vector(name))}${framed ? `<g color="#F0AC2C">${frame}</g>` : ''}</svg>\n`;
   for (const id of VEIL_CARDS) {
-    write(path.join(out, 'cartas', `${id}.svg`), single(`carta-${id}`, true));
-    write(path.join(out, 'sigilos', `${id}.svg`), vector(`sigil-${id}`));
+    write(path.join(VEIL_OUT, 'cartas', `${id}.svg`), single(`carta-${id}`, true));
+    write(path.join(VEIL_OUT, 'sigilos', `${id}.svg`), vector(`sigil-${id}`));
   }
-  write(path.join(out, 'cartas/verso.svg'), single('veil-card-back', false));
+  write(path.join(VEIL_OUT, 'cartas/verso.svg'), single('veil-card-back', false));
+  for (const id of ['vigilia', 'conjura']) write(path.join(VEIL_OUT, 'faccoes', `${id}.svg`), vector(`faccao-${id}`));
 
-  // the four panels: the table and the hand, without the site's header nor the empty right side (2280×1530 of 2880×1800).
-  // The right-hand panels are cut along their left edge on the page: a margin of the game's own canvas keeps the cut off
-  // the cards
-  const panel = (from, margin) => sharp(path.join(VEIL_SRC, `${from}.jpg`)).extract({ left: 0, top: 270, width: 2280 - margin, height: 1530 }).extend({ left: margin, background: '#0F1015' });
-  const captures = [['d-declara-com-regente', 0], ['d-contestacao-perdida', 100], ['d-declara-sem-regente', 0], ['d-blefe-descoberto', 100]];
-  for (const [k, [from, margin]] of captures.entries()) await panel(from, margin).jpeg(jpeg(84)).toFile(path.join(out, `quadro-${k + 1}.jpg`));
-  for (const n of ['d-mesa-privada', 'd-vitoria']) await sharp(path.join(VEIL_SRC, `${n}.jpg`)).resize({ width: 2400 }).jpeg(jpeg(84)).toFile(path.join(out, `${n}.jpg`));
-  for (const n of ['m-contestar', 'm-influencia-revelada', 'm-derrota']) await sharp(path.join(VEIL_SRC, `${n}.jpg`)).jpeg(jpeg(86)).toFile(path.join(out, `${n}.jpg`));
-  note(out);
-  note(P('public/brand/og-veil.jpg'));
+  // the four panels: the dealer, the sheet of the play and the hand, without the site's header (2200×1554 of 2880×1800).
+  // The page cuts the right-hand panels along their left edge (a slanted gutter): they carry 132 px more there, the
+  // picture's own edge drawn out, so the cut stays off names and cards. The last one starts further right, where the cards
+  // to choose from are
+  const panels = [['d-declara-com-regente', 0, 0], ['d-contestacao-perdida', 0, 132], ['d-declara-sem-regente', 0, 0], ['d-blefe-descoberto', 684, 132]];
+  for (const [k, [from, left, room]] of panels.entries()) await sharp(path.join(src, `${from}.jpg`)).extract({ left, top: 246, width: 2200 - room, height: 1554 }).extend({ left: room, extendWith: 'copy' }).jpeg(inkJpeg(84)).toFile(path.join(out, `quadro-${k + 1}.jpg`));
+  // the dealer's lights, all painted over the same drawing: the page cuts them into one another, so they stay registered
+  for (const light of ['dia', 'algoz', 'mascara', 'luto', 'aurora']) await sharp(path.join(src, `makicoser-${light}.webp`)).jpeg(inkJpeg(88)).toFile(path.join(out, `luz-${light}.jpg`));
+  for (const n of ['d-mesa-com-faccoes', 'd-vitoria']) await sharp(path.join(src, `${n}.jpg`)).resize({ width: 2400 }).jpeg(inkJpeg(84)).toFile(path.join(out, `${n}.jpg`));
+  for (const n of ['m-contestar', 'm-blefe-descoberto', 'm-convite', 'm-derrota']) await sharp(path.join(src, `${n}.jpg`)).jpeg(inkJpeg(86)).toFile(path.join(out, `${n}.jpg`));
+  note(VEIL_OUT);
+  note(P('public/brand/og-veil-corte.jpg'));
+}
+/** the pictures of the launch post (/novidades/veil-no-ar), of the version published on 2026-12-23 */
+async function taskVeilLaunch() {
+  await renderer();
+  const from = (n) => path.join(VEIL_SRC, `${n}.jpg`);
+  const to = (n) => path.join(VEIL_OUT, `${n}.jpg`);
+  await sharp(await renderVeil(browser, veilArt(ROOT).launch)).jpeg(inkJpeg(86)).toFile(to('veil-capa'));
+  await sharp(from('d-declara-sem-regente')).extract({ left: 0, top: 270, width: 2280, height: 1530 }).jpeg(inkJpeg(84)).toFile(to('quadro-3'));
+  await sharp(from('d-mesa-privada')).resize({ width: 2400 }).jpeg(inkJpeg(84)).toFile(to('d-mesa-privada'));
+  for (const n of ['m-contestar', 'm-influencia-revelada']) await sharp(from(n)).jpeg(inkJpeg(86)).toFile(to(n));
 }
 
 // ------------------------------------------------------------------------------------------------ work-grid atlas
@@ -641,7 +661,7 @@ async function taskAtlas() {
       // the opening of the site at rest, in its poster format: the name in three lines and the seven bars
       buf = await sharp((await renderFilmes(chromium, ROOT, ['tile'])).tile).resize(MC, MC).png().toBuffer();
     } else {
-      // Veil: the Regente and a card face down, with the game's vectors
+      // Veil: the raised hand of the game's home page, with its vectors
       await renderer();
       buf = await sharp(await renderVeil(browser, veilArt(ROOT).tile)).resize(MC, MC).png().toBuffer();
     }
@@ -729,7 +749,7 @@ async function taskAtlas() {
 }
 
 // ------------------------------------------------------------------------------------------------ main
-const TASKS = { sprite: taskSprite, logo: taskLogo, icons: taskIcons, og: taskOg, notfound: taskNotFound, footer: taskFooter, intro: taskIntro, particles: taskParticles, sequence: taskSequence, team: taskTeam, cases: taskCases, veil: taskVeil, atlas: taskAtlas };
+const TASKS = { sprite: taskSprite, logo: taskLogo, icons: taskIcons, og: taskOg, notfound: taskNotFound, footer: taskFooter, intro: taskIntro, particles: taskParticles, sequence: taskSequence, team: taskTeam, cases: taskCases, veil: taskVeil, 'veil-launch': taskVeilLaunch, atlas: taskAtlas };
 const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(TASKS);
 try {
   for (const t of want) {

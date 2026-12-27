@@ -21,7 +21,7 @@ const out = (f, obj) => {
 };
 const NOW = '2026-11-16T00:00:00+0000';
 /** the day a project's page changed, when it is not NOW */
-const UPDATED = { veil: '2026-12-23T00:00:00+0000', 'filmes-hd-online-gratis': '2026-12-23T00:00:00+0000' };
+const UPDATED = { veil: '2026-12-26T00:00:00+0000', 'filmes-hd-online-gratis': '2026-12-23T00:00:00+0000' };
 const meta = { generator: 'scripts/brand/build-content.mjs', source: 'src/content/brand.ts', note: 'Olwtelet Productions content (pt-BR).' };
 
 // ------------------------------------------------------------------------------------------------ rich-text helpers
@@ -145,26 +145,33 @@ async function filmesData(p) {
   };
 }
 
-// Veil: the texts restate the game's published pages (veilgame.pages.dev, "/" and "/rules", read on 2026-12-23) and what its
+// Veil: the texts restate the game's published pages (veilgame.pages.dev, "/" and "/rules", read on 2026-12-26) and what its
 // screens show. The characters' powers are the game's rules, word for word where they are short.
 const VEIL = '/projects/veil';
+/** the pictures of the current version; a new round takes a new folder (build-brand-assets.mjs, VEIL_ROUND) */
+const VEIL_NOW = `${VEIL}/2026-12-26`;
+// `seat`: the two places of the table that change hands; their holder is the first of its candidates
 const VEIL_SIGILS = [
-  { id: 'regente', name: 'Regente', the: 'o Regente', declares: 'Taxas: recebe 3 moedas', blocks: 'Ajuda Externa', note: null },
-  { id: 'lamina', name: 'Lâmina', the: 'a Lâmina', declares: 'Assassinar: paga 3 moedas', blocks: null, note: null },
-  { id: 'corsario', name: 'Corsário', the: 'o Corsário', declares: 'Extorquir: toma até 2 moedas', blocks: 'Extorsão', note: null },
-  { id: 'diplomata', name: 'Diplomata', the: 'o Diplomata', declares: 'Trocar: compra 2 cartas e devolve 2', blocks: 'Extorsão', note: null },
-  { id: 'guardia', name: 'Guardiã', the: 'a Guardiã', declares: null, blocks: 'Assassinato', note: null },
-  { id: 'inquisidor', name: 'Inquisidor', the: 'o Inquisidor', declares: 'Trocar 1 carta ou Investigar', blocks: 'Extorsão', note: 'entra no lugar do Diplomata' },
+  { id: 'regente', name: 'Regente', the: 'o Regente', seat: 'regente', declares: 'Taxas: recebe 3 moedas', blocks: 'Ajuda Externa' },
+  { id: 'mecenas', name: 'Mecenas', the: 'o Mecenas', seat: 'regente', declares: 'Cooperação: recebe 3 moedas e entrega 1', blocks: 'Ajuda Externa' },
+  { id: 'alquimista', name: 'Alquimista', the: 'o Alquimista', seat: 'regente', declares: 'Aposta: recebe quantas moedas já tem, até 5', blocks: 'Ajuda Externa' },
+  { id: 'lamina', name: 'Lâmina', the: 'a Lâmina', declares: 'Assassinar: paga 3 moedas, e alguém perde uma influência', blocks: null },
+  { id: 'corsario', name: 'Corsário', the: 'o Corsário', declares: 'Extorquir: toma até 2 moedas', blocks: 'Extorsão' },
+  { id: 'guardia', name: 'Guardiã', the: 'a Guardiã', declares: null, blocks: 'Assassinato' },
+  { id: 'diplomata', name: 'Diplomata', the: 'o Diplomata', seat: 'diplomata', declares: 'Trocar: compra 2 cartas e devolve 2', blocks: 'Extorsão' },
+  { id: 'inquisidor', name: 'Inquisidor', the: 'o Inquisidor', seat: 'diplomata', declares: 'Trocar 1 carta ou Investigar', blocks: 'Extorsão' },
+  { id: 'arlequim', name: 'Arlequim', the: 'o Arlequim', seat: 'diplomata', declares: 'Desordem: mexe na mão de alguém', blocks: 'Extorsão e Desordem' },
+  { id: 'tribuno', name: 'Tribuno', the: 'o Tribuno', seat: 'diplomata', declares: 'Compartilhamento: moeda ou carta de cada um', blocks: 'Extorsão' },
 ];
 const veilImage = async (file, alt) => {
-  const url = `${VEIL}/${file}.jpg`;
+  const url = `${VEIL_NOW}/${file}.jpg`;
   const [width, height] = await dims(url);
   return { url, width, height, alt };
 };
 const veilSlice = (type, primary) => ({ variation: 'default', version: 'initial', items: [], primary, id: `${type}$veil`, slice_type: type, slice_label: null });
 
 async function veilData(p) {
-  const hero = `${VEIL}/veil-capa.jpg`;
+  const hero = `${VEIL_NOW}/capa.jpg`;
   const [w, h] = await dims(hero);
   return {
     launch_date: null,
@@ -185,15 +192,15 @@ async function veilData(p) {
         alternate_media: { link_type: 'Any' },
         summary: [para(p.summary)],
         media_overscale: false,
-        alt_tag: 'Os seis sigilos do Veil abertos em leque, com uma carta fechada no centro',
+        alt_tag: 'A corte do Veil debruçada sobre quem chega, contra a luz: um chapéu com lenço, um capuz vermelho, uma cartola e uma meia máscara. Uma carta de costas cai na mesa, sobre a frase "A verdade custa uma carta"',
       },
     ],
     about: [
       {
         description: [
-          para('Veil é um jogo de blefe em tempo real da Olwtelet Productions, jogado no navegador. Cada pessoa começa com duas influências ocultas. No seu turno, escolhe uma ação, e as mais fortes pertencem a personagens: para usar uma delas, basta declarar que tem a carta.'),
+          para('Veil é um jogo de blefe em tempo real da Olwtelet Productions, jogado no navegador, de 2 a 10 pessoas. Cada pessoa começa com duas influências ocultas. No seu turno, escolhe uma ação, e as mais fortes pertencem a personagens: para usar uma delas, basta declarar que tem a carta.'),
           para('Qualquer pessoa pode contestar. Se a declaração era falsa, quem declarou perde uma influência. Se era verdadeira, perde quem duvidou. Sem as duas influências, a pessoa sai da corte, e a última na mesa vence.'),
-          para('A mecânica segue a tradição dos jogos de mesa de blefe com papéis ocultos. A corte é do Veil: seis personagens desenhados como quadrinho impresso, com tinta chapada, contorno grosso, retícula e dois cortes no lugar dos olhos.'),
+          para('A mecânica segue a tradição dos jogos de mesa de blefe com papéis ocultos. A corte é do Veil: dez personagens desenhados como quadrinho impresso, com tinta chapada, contorno grosso, retícula e dois cortes no lugar dos olhos.'),
         ],
       },
     ],
@@ -202,64 +209,89 @@ async function veilData(p) {
     slices: [
       veilSlice('veil_doubt', {
         title: 'Duvide desta página.',
-        description: 'Ela tem duas cartas fechadas e acaba de declarar uma ação. Como no Veil, não precisa ter a carta para isso.',
-        sigils: VEIL_SIGILS.filter((x) => x.id !== 'inquisidor').map(({ id, name, the }) => ({ id, name, the })),
+        description: 'Ela tem duas cartas fechadas e acaba de declarar uma ação. Como no Veil, não precisa ter a carta para isso. A cada rodada, muda quem está no baralho.',
+        sigils: VEIL_SIGILS.map(({ id, name, the, seat }) => ({ id, name, the, seat })),
+        // the first one opens the page
         claims: [
           { sigil: 'regente', action: 'Taxas', effect: 'Se ninguém contestar, ela recebe 3 moedas.', passed: 'A página recebe 3 moedas.' },
-          { sigil: 'corsario', action: 'Extorquir', effect: 'Se ninguém contestar, ela toma até 2 moedas suas.', passed: 'A página toma 2 moedas suas.' },
+          { sigil: 'mecenas', action: 'Cooperação', effect: 'Se ninguém contestar, ela recebe 3 moedas e entrega 1 a você.', passed: 'A página recebe 3 moedas, e 1 delas é sua.' },
+          { sigil: 'alquimista', action: 'Aposta', effect: 'Se ninguém contestar, ela recebe tantas moedas quantas já tem, até 5. Se for blefe, quem contestou leva todas as dela.', passed: 'O Tesouro paga a Aposta da página.', caught: 'As moedas dela são suas.' },
+          { sigil: 'corsario', action: 'Extorquir', effect: 'Se ninguém contestar nem bloquear, ela toma até 2 moedas suas.', passed: 'Sem bloqueio, a página toma até 2 moedas suas.' },
           { sigil: 'diplomata', action: 'Trocar', effect: 'Se ninguém contestar, ela compra 2 cartas do baralho e devolve 2.', passed: 'A página troca de cartas com o baralho.' },
+          { sigil: 'inquisidor', action: 'Investigar', effect: 'Se ninguém contestar, você mostra uma carta só a ela, e ela decide se você a troca.', passed: 'A página vê uma carta sua.' },
+          { sigil: 'arlequim', action: 'Desordem', effect: 'Se ninguém contestar nem bloquear, ela olha uma carta do baralho e uma sua, sorteada, e pode ficar com uma das duas.', passed: 'Sem bloqueio, a página mexe na sua mão.' },
+          { sigil: 'tribuno', action: 'Compartilhamento', effect: 'Se ninguém contestar, cada pessoa entrega a ela 1 moeda ou 1 carta.', passed: 'Você entrega 1 moeda ou 1 carta à página.' },
         ],
       }),
       veilSlice('veil_comic', {
         title: 'A mesma frase, duas vezes.',
         description: 'Quatro quadros de uma partida, vistos da cadeira de Iris. O que a mesa ouve é igual nas duas declarações. O que muda está na mão.',
         panels: [
-          { image: await veilImage('quadro-1', 'Mesa do Veil: "Você declara Taxas", com as cartas Lâmina e Regente na mão de Iris'), lead: 'Iris tem o Regente.', text: 'Declara Taxas, e é verdade: a carta está na mão, ao lado da Lâmina.' },
-          { image: await veilImage('quadro-2', 'Mesa do Veil: "Corvo perde uma influência. Contestação perdida", com Lâmina e Guardiã na mão de Iris'), lead: 'Corvo contesta e erra.', text: 'Perde uma influência. O Regente mostrado volta ao baralho, e a Guardiã entra no lugar dele.' },
-          { image: await veilImage('quadro-3', 'Mesa do Veil: "Você declara Taxas" outra vez, com Lâmina e Guardiã na mão de Iris'), lead: 'Na vez seguinte, Iris repete.', text: 'Declara Taxas de novo, com as mesmas palavras. O Regente já não está na mão.' },
-          { image: await veilImage('quadro-4', 'Mesa do Veil: "Você perde uma influência. Blefe descoberto", com a escolha entre revelar Lâmina ou Guardiã'), lead: 'Corvo contesta outra vez.', text: 'Blefe descoberto. Agora é Iris quem escolhe a influência que vai perder.' },
+          { image: await veilImage('quadro-1', 'Mesa do Veil: "Você declara Taxas", com as cartas Lâmina e Regente na mão de Iris. Atrás da folha, a dealer faz girar três moedas sobre a palma'), lead: 'Iris tem o Regente.', text: 'Declara Taxas, e é verdade: a carta está na mão, ao lado da Lâmina.' },
+          { image: await veilImage('quadro-2', 'Mesa do Veil: "Corvo perde uma influência", com o Regente de Iris à mostra. A cena escureceu, e a dealer fechou a mão'), lead: 'Corvo contesta e erra.', text: 'Perde uma influência. O Regente mostrado volta ao baralho, e a Guardiã entra no lugar dele.' },
+          { image: await veilImage('quadro-3', 'Mesa do Veil: "Você declara Taxas" outra vez, com Lâmina e Guardiã na mão de Iris. A dealer faz o mesmo gesto'), lead: 'Na vez seguinte, Iris repete.', text: 'Declara Taxas de novo, com as mesmas palavras. O Regente já não está na mão.' },
+          { image: await veilImage('quadro-4', 'Mesa do Veil: "Você perde uma influência. Blefe descoberto", com a escolha entre revelar Lâmina ou Guardiã. A mesa ficou violeta, e a dealer tem meia máscara no rosto'), lead: 'Corvo contesta outra vez.', text: 'Blefe descoberto, e a mesa inteira muda de luz. Agora é Iris quem escolhe a influência que vai perder.' },
         ],
       }),
-      veilSlice('veil_court', {
-        title: 'Seis sigilos.',
-        description: 'Cada um dá uma ação, um bloqueio ou os dois. Nenhum impede alguém de dizer que tem outro.',
-        sigils: VEIL_SIGILS.map(({ id, name, declares, blocks, note }) => ({ id, name, declares, blocks, note })),
+      veilSlice('veil_dealer', {
+        title: 'Ela dá as cartas.',
+        description: 'Makicoser é a dealer da partida. Embaralha, dá as cartas, recolhe as perdidas e reage às jogadas com gestos. Em quatro momentos, vira outra.',
+        alt: 'Makicoser, a dealer do Veil, de coroa de hastes douradas e cabelo branco, cortada em cinco faixas inclinadas. Cada faixa a mostra em uma luz: a tarde, o Algoz, a Máscara, o Luto e a Aurora',
+        rest: { name: 'Cinco luzes, a mesma pessoa.', text: 'Escolha uma. Ela não fala e nunca conta o que a mesa não mostra: diante de quem não foi contestado, faz o mesmo gesto para a verdade e para o blefe.' },
+        lights: [
+          { id: 'dia', name: 'A tarde', image: await veilImage('luz-dia', ''), alt: 'Makicoser de coroa dourada e cabelo branco, diante do mar ao entardecer', text: 'É como ela passa a partida. Olha para quem tem a decisão e, quando a mesa demora, solta uma agulha da coroa e a faz girar sobre a palma.' },
+          { id: 'algoz', name: 'O Algoz', image: await veilImage('luz-algoz', ''), alt: 'Makicoser com uma lança na mão, o rosto na sombra da coroa e o céu em brasa', text: 'Alguém declarou um Assassinato. O céu queima, uma lança aparece na mão dela, e ela encara a mesa sem piscar até a jogada se resolver.' },
+          { id: 'mascara', name: 'A Máscara', image: await veilImage('luz-mascara', ''), alt: 'Makicoser em prata e violeta, com meia máscara de porcelana rachada e o céu partido como espelho', text: 'Um blefe foi descoberto. A mentira aparece no rosto dela em porcelana, sorri para a mesa, racha e estilhaça.' },
+          { id: 'luto', name: 'O Luto', image: await veilImage('luz-luto', ''), alt: 'Makicoser de véu de renda e manto de penas pretas, diante de um eclipse', text: 'Alguém saiu da corte. O sol se eclipsa, o véu desce, e a carta que caiu vira uma chama que ela apaga entre dois dedos.' },
+          { id: 'aurora', name: 'A Aurora', image: await veilImage('luz-aurora', ''), alt: 'Makicoser com asas feitas das lâminas da coroa, em luz dourada', text: 'É o golpe final. As lâminas da coroa se abrem em asas, e a mão dela desce e parte a tela ao meio.' },
+        ],
+      }),
+      veilSlice('veil_table', {
+        title: 'Monte a mesa.',
+        description: 'Os personagens do Veil são os sigilos. São dez, e cada um dá uma ação, um bloqueio ou os dois. Toda mesa usa cinco: Lâmina, Corsário e Guardiã estão sempre nela, as outras duas vagas podem mudar de dono, e a mesa pode ter dois lados.',
+        sigils: VEIL_SIGILS.map(({ id, name, seat, declares, blocks }) => ({ id, name, seat, declares, blocks })),
+        start: { regente: 'mecenas', diplomata: 'arlequim', factions: true },
+        // MODULOS_DA_CLASSIFICADA in the game's contract
+        ranked: { regente: 'regente', diplomata: 'inquisidor', factions: true },
+        factions: {
+          title: 'Facções',
+          names: ['Vigília', 'Conjura'],
+          on: 'Quem começa escolhe a Vigília ou a Conjura, e os lados se alternam em volta da mesa. Enquanto houver dois lados, aliado não ataca aliado, mas pode contestar. Pagando, dá para mudar de lado ou mudar o lado de alguém. Vence uma pessoa só.',
+          off: 'Sem facções, é cada um por si.',
+        },
       }),
       veilSlice('veil_chair', {
         title: 'A mesa inteira no celular.',
-        paragraphs: [
-          'Cada pessoa vê a partida da própria cadeira. As suas cartas ficam no servidor até a regra mandar revelar, e nenhuma outra tela as recebe antes disso.',
-          'Para jogar é preciso entrar com uma conta Google. Nada é cobrado.',
-        ],
+        paragraphs: ['Cada pessoa vê a partida da própria cadeira. Aqui, a segunda declaração de Iris na tela de Corvo, antes e depois da dúvida.', 'Para jogar é preciso entrar com uma conta Google. Nada é cobrado.'],
         tables: [
-          { name: 'Mesa privada', text: 'Clássico de 2 a 6 pessoas, aberto com um código ou um link.' },
-          { name: 'Outras regras', text: 'Duelo com escolha para 2 pessoas, mesas de 7 a 10 e a variante com o Inquisidor.' },
-          { name: 'Ranqueado', text: 'Clássico de 3 a 6 pessoas, com relógio rápido.' },
+          { name: 'Mesa privada', text: 'De 2 a 10 pessoas, com um código ou um link. O convite já mostra as expansões da mesa.' },
+          { name: 'Duelo', text: 'Duas pessoas, e cada uma escolhe em segredo a primeira influência.' },
+          { name: 'Ranqueado', text: 'De 3 a 6 pessoas, com relógio rápido, facções e o Inquisidor no lugar do Diplomata.' },
         ],
         phones: [
-          { image: await veilImage('m-contestar', 'Veil no celular: Iris declara Taxas, com os botões Contestar e Permitir'), caption: 'A segunda declaração de Iris, na tela de Corvo.' },
-          { image: await veilImage('m-influencia-revelada', 'Veil no celular: a carta Lâmina de Iris cortada ao meio sobre a mesa'), caption: 'A Lâmina de Iris, cortada depois do blefe.' },
+          { image: await veilImage('m-contestar', 'Veil no celular: Iris declara Taxas, com os botões Contestar e Permitir'), caption: 'Corvo decide se acredita.' },
+          { image: await veilImage('m-blefe-descoberto', 'Veil no celular: "Iris perde uma influência. Blefe descoberto", com a dealer em luz violeta e meia máscara'), caption: 'Contestou, e era blefe.' },
         ],
       }),
       veilSlice('veil_end', {
         title: 'A corte está aberta.',
-        description: 'Toda partida termina com uma pessoa só na mesa. O Veil já pode ser jogado, no computador ou no celular.',
+        description: 'Toda partida termina com uma pessoa só na mesa. O Veil pode ser jogado agora, no computador ou no celular.',
         links: [
           { text: 'Jogar Veil', href: p.url },
           { text: 'Ler as regras', href: `${p.url}rules` },
         ],
         screens: [
-          await veilImage('d-vitoria', 'Fim de partida no computador de Iris: "Vitória. Resta apenas você. A corte é sua", com as insígnias conquistadas'),
-          await veilImage('m-derrota', 'O mesmo fim de partida no celular de Corvo: "Derrota. Iris venceu"'),
+          await veilImage('d-vitoria', 'Fim de partida no computador de Iris: "Vitória. Resta apenas você. A corte é sua", com a dealer de asas douradas atrás do cartaz'),
+          await veilImage('m-derrota', 'O mesmo fim de partida no celular de Corvo: "Derrota. Iris venceu", com a dealer de olhos fechados'),
         ],
       }),
       copySlice('imagens', 'Sobre as imagens', [
-        'A capa e as cartas desta página usam os desenhos do próprio jogo. As telas são capturas da versão publicada em dezembro de 2026, em partidas de demonstração com jogadores fictícios.',
+        'A capa, as cartas e a dealer desta página são desenhos do próprio jogo. As telas são da versão publicada em 26 de dezembro de 2026, em partidas de demonstração com jogadores fictícios.',
       ]),
     ],
     meta_title: null,
     meta_description: p.summary,
-    meta_image: img('/brand/og-veil.jpg', 1200, 630, 'Veil'),
+    meta_image: img('/brand/og-veil-corte.jpg', 1200, 630, 'Veil: a verdade custa uma carta'),
   };
 }
 
@@ -424,9 +456,9 @@ async function buildAbout() {
   const studioCarousel = [
     await imgOf(`${CASE}/luzes.jpg`, 'Filmes HD Online Grátis: as três luzes da abertura, separadas, na página do projeto'),
     await imgOf(`${CASE}/d-sessao-18.jpg`, 'Filmes HD Online Grátis: ficha técnica'),
-    await imgOf('/projects/veil/veil-capa.jpg', 'Veil: os seis sigilos em leque'),
+    await imgOf(`${VEIL_NOW}/capa.jpg`, 'Veil: a corte debruçada sobre quem chega'),
     await imgOf(`${CASE}/d-programacao.jpg`, 'Filmes HD Online Grátis: programação'),
-    await imgOf('/projects/veil/d-vitoria.jpg', 'Veil: fim de partida'),
+    await imgOf(`${VEIL_NOW}/d-vitoria.jpg`, 'Veil: fim de partida'),
     await imgOf(`${CASE}/d-sobre.jpg`, 'Filmes HD Online Grátis: página Sobre'),
   ];
   sectionN = 0;
@@ -441,7 +473,7 @@ async function buildAbout() {
     }),
     row('studio-veil', '02', 'Veil', 'Publicado.\n\nJogo de blefe em tempo real para navegador. Cada pessoa tem duas influências ocultas, e declarar uma carta não exige tê-la.', {
       link: { text: 'Ver o projeto', href: projectPath('veil') },
-      image: await imgOf('/projects/veil/veil-capa.jpg', 'Veil'),
+      image: await imgOf(`${VEIL_NOW}/capa.jpg`, 'Veil'),
     }),
     cols('Criador', `Por trás da ${BRAND.name} está ${BRAND.creator.name}, desenvolvedor de software em ${BRAND.location.city} que assina como ${BRAND.creator.pseudonym}. Estuda ${BRAND.creator.studies} e trabalha com ${BRAND.creator.work}, com interesse em ${BRAND.creator.interests[0]}, ${BRAND.creator.interests[1]} e ${BRAND.creator.interests[2]}.`, { id: 'studio-criador' }),
     { variation: 'default', version: 'initial', items: [], primary: { departments: [{ department: { id: DEPARTMENT.id, type: 'department', uid: DEPARTMENT.uid, link_type: 'Document', isBroken: false } }] }, id: 'team_section$olwtelet', slice_type: 'team_section', slice_label: null },
@@ -479,7 +511,7 @@ async function buildAbout() {
   const processCarousel = [
     await imgOf(`${CASE}/d-sessao.jpg`, 'Filmes HD Online Grátis: página de sessão'),
     await imgOf(`${CASE}/d-sessao-70.jpg`, 'Filmes HD Online Grátis: bloco "Na sala"'),
-    await imgOf('/projects/veil/quadro-1.jpg', 'Veil: uma declaração na mesa'),
+    await imgOf(`${VEIL_NOW}/quadro-1.jpg`, 'Veil: uma declaração na mesa'),
     await imgOf(`${CASE}/d-sessao-86.jpg`, 'Filmes HD Online Grátis: rodapé com RSS'),
     await imgOf(`${CASE}/d-home.jpg`, 'Filmes HD Online Grátis: página inicial'),
   ];
@@ -527,7 +559,7 @@ function buildContact() {
     step_1_veil_enquiry_eyebrow: 'Veil',
     step_1_veil_enquiry_description: 'Quero falar sobre o Veil.',
     step_1_veil_bg_video: null,
-    step_1_veil_bg_image: '/projects/veil/veil-capa.jpg',
+    step_1_veil_bg_image: `${VEIL_NOW}/capa.jpg`,
     step_1_veil_href: `mailto:${BRAND.contact.email}?subject=Veil`,
     step_1_partnerships_enquiry_eyebrow: 'Outros assuntos',
     step_1_partnerships_enquiry_desc: 'Só quero dizer olá.',
